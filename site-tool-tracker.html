@@ -497,6 +497,40 @@
       .topbar { flex-wrap: wrap; }
       .page-sub { display: none; }
     }
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--bg-panel);
+      color: var(--accent);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 50;
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--accent);
+      color: #0b0f14;
+    }
   </style>
 </head>
 <body>
@@ -593,7 +627,7 @@
   <footer>
     Changes are saved automatically in this browser. Use <strong>Export CSV</strong> to download the updated sheet.
   </footer>
-
+<button class="scroll-top-btn" id="scrollTopBtn" title="Back to top" aria-label="Back to top">&uarr;</button>
   <script>
     const STORAGE_KEY = 'joi_excel_tool_tracker_v1';
 
@@ -951,6 +985,17 @@
     });
 
     render();
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 250) {
+        scrollTopBtn.classList.add('show');
+      } else {
+        scrollTopBtn.classList.remove('show');
+      }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   </script>
 </body>
 </html>
