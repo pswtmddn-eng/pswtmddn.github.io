@@ -119,7 +119,7 @@
   </main>
 
   <script>
-const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbyUFWlVcW53pDVWF31Xl84nB2Vjt7LdJHSE1qXhfBcQwbh1gKceAuZOyChgJppPmnt5wg/exec';  
+const sheet = SpreadsheetApp.openById('1gFBhtMh0h-xZ6nij8-MjqBH7sr6AxBjClfQxubntUzs').getSheetByName(SHEET_NAME);  
     const KEY = 'joi_price_catalog_v3';
     const CATEGORIES = ['ALL', 'TIMBER & BOARD', 'INSULATION', 'AGGREGATES & BLOCKS', 'PLASTERING & TILING', 'ROOFING & PLUMBING', 'FIXINGS & SEALANTS'];
 
