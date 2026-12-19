@@ -64,4 +64,25 @@
     .live-btn {
       display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.38rem 0.65rem;
       border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input);
-      color: var(--text-secondary); text-decoration: none; font-size: 0.76rem; font-weight:
+      color: var(--text-secondary); text-decoration: none; font-size: 0.76rem; font-weight: 700;
+    }
+    .live-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .date-sub { display: block; font-size: 0.68rem; color: var(--text-muted); margin-top: 0.2rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="./index.html" class="back-btn">&larr; Hub</a>
+      <div>
+        <div class="page-title">COMPARING PRICE</div>
+        <div class="page-sub">JOI MATE &middot; MOD-02</div>
+      </div>
+    </div>
+    <div>
+      <input type="file" id="csvInput" accept=".csv" style="display:none;">
+      <button class="btn btn-primary" onclick="document.getElementById('csvInput').click()">Import Invoice CSV</button>
+    </div>
+  </header>
+
+  <main>
