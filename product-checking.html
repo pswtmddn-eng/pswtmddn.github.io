@@ -86,3 +86,202 @@
   </header>
 
   <main>
+    <div class="search-panel">
+      <label class="search-label" for="searchInput">🔍 Quick Product Search (just type a keyword)</label>
+      <input type="text" id="searchInput" class="search-input" placeholder="e.g. PLASTER, TIMBER, PIR, CT1, CEMENT, SAND, SCREW, PIPE..." autofocus>
+      <div class="cat-bar" id="catBar"></div>
+    </div>
+
+    <div class="panel">
+      <div class="table-meta">
+        <span id="countText">Showing 0 items</span>
+        <span>All prices Ex. VAT (from Oct–Dec 2026 Invoices &amp; Quotes)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>LAWSONS</th>
+              <th>MGN</th>
+              <th>Best (Account)</th>
+              <th>Screwfix</th>
+              <th>Toolstation</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const KEY = 'joi_price_catalog_v3';
+    const CATEGORIES = ['ALL', 'TIMBER & BOARD', 'INSULATION', 'AGGREGATES & BLOCKS', 'PLASTERING & TILING', 'ROOFING & PLUMBING', 'FIXINGS & SEALANTS'];
+
+    const DEFAULT_CATALOG = [
+      { cat: 'TIMBER & BOARD', name: '47x100mm (4x2) C24 Treated Timber 3.0m', lawsons: 4.89, lDate: '2026-12', mgn: 4.95, mDate: '2026-12 (£1.65/m)' },
+      { cat: 'TIMBER & BOARD', name: '47x100mm (4x2) C24 Treated Timber 3.6m', lawsons: 5.87, lDate: '2026-12', mgn: 5.94, mDate: '2026-12 (£1.65/m)' },
+      { cat: 'TIMBER & BOARD', name: '47x150mm (6x2) C24 Treated Timber 3.0m', lawsons: 7.33, lDate: '2026-10', mgn: 9.45, mDate: '2026-10 (£3.15/m)' },
+      { cat: 'TIMBER & BOARD', name: '47x150mm (6x2) C24 Treated Timber 6.0m', lawsons: null, lDate: '', mgn: 18.22, mDate: '2026-12' },
+      { cat: 'TIMBER & BOARD', name: '47x175mm (7x2) C24 Treated Timber (per m)', lawsons: null, lDate: '', mgn: 3.05, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '47x200mm (8x2) C24 Treated Timber (per m)', lawsons: null, lDate: '', mgn: 3.15, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '47x75mm (3x2) Treated Timber (per m)', lawsons: null, lDate: '', mgn: 1.50, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '47x50mm (2x2) Treated Timber (per m)', lawsons: null, lDate: '', mgn: 1.25, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '25x50mm (2x1) Treated Batten (per m)', lawsons: null, lDate: '', mgn: 0.79, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '25x38mm (1.5x1) Treated Batten (per m)', lawsons: null, lDate: '', mgn: 0.55, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '18mm OSB3 Board 2440x1220mm (8x4)', lawsons: null, lDate: '', mgn: 18.50, mDate: '2026-11' },
+      { cat: 'TIMBER & BOARD', name: '11mm OSB3 Board 2440x1220mm (8x4)', lawsons: null, lDate: '', mgn: 14.85, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '18mm EGGER OSB TG4E 2400x600mm', lawsons: null, lDate: '', mgn: 10.30, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '18mm Hardwood Ext Plywood B/BB 2440x1220mm', lawsons: null, lDate: '', mgn: 21.29, mDate: '2026-12' },
+      { cat: 'TIMBER & BOARD', name: '5.5mm Hardwood Ext Plywood B/BB 2440x1220mm', lawsons: null, lDate: '', mgn: 12.15, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '12.5mm Standard Plasterboard T/E 2400x1200mm', lawsons: 8.27, lDate: '2026-10', mgn: 8.49, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '12.5mm Moisture Resistant Plasterboard T/E', lawsons: 15.95, lDate: '2026-10', mgn: 11.99, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '12.5mm Fire Rated Plasterboard T/E 2400x1200mm', lawsons: null, lDate: '', mgn: 11.99, mDate: '2026-11' },
+      { cat: 'TIMBER & BOARD', name: '6mm HardieBacker 250 Tile Backer 1200x800mm', lawsons: null, lDate: '', mgn: 9.99, mDate: '2026-11' },
+      { cat: 'TIMBER & BOARD', name: '12mm HardieBacker 500 Tile Backer 1200x800mm', lawsons: null, lDate: '', mgn: 10.99, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: '6mm A1 Non-Combustible Fire Board 2400x1200mm', lawsons: null, lDate: '', mgn: 20.11, mDate: '2026-10' },
+      { cat: 'INSULATION', name: '100mm PIR Insulation Board 2400x1200mm', lawsons: 33.59, lDate: '2026-12', mgn: 34.84, mDate: '2026-12' },
+      { cat: 'INSULATION', name: '50mm PIR Insulation Board 2400x1200mm', lawsons: null, lDate: '', mgn: 21.50, mDate: '2026-11' },
+      { cat: 'INSULATION', name: '100mm Superglass 44 Multi Loft Roll 12.12m2', lawsons: null, lDate: '', mgn: 29.95, mDate: '2026-10' },
+      { cat: 'INSULATION', name: '200mm URSA Loft Roll Insulation 6.27m2', lawsons: null, lDate: '', mgn: 30.00, mDate: '2026-11' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'General Purpose / Multicem Cement 25kg Bag', lawsons: 5.99, lDate: '2026-12', mgn: 5.99, mDate: '2026-12' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Washed Coarse Sharp Sand Bulk Bag', lawsons: 48.28, lDate: '2026-12', mgn: null, mDate: '' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'MOT Type 1 Sub Base Bulk Bag', lawsons: 49.95, lDate: '2026-12', mgn: 55.00, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Soft Building Sand Bulk Bag', lawsons: null, lDate: '', mgn: 45.00, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Plastering Sand Bulk Bag', lawsons: null, lDate: '', mgn: 58.00, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Ballast Bulk Bag', lawsons: null, lDate: '', mgn: 40.00, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Soft Building / Plastering Sand 25kg Mini Bag', lawsons: null, lDate: '', mgn: 2.99, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: '100mm Solid Dense 7N Concrete Block', lawsons: 1.50, lDate: '2026-12', mgn: null, mDate: '' },
+      { cat: 'AGGREGATES & BLOCKS', name: '100mm Celcon Standard Block 3.6N', lawsons: 1.49, lDate: '2026-10', mgn: null, mDate: '' },
+      { cat: 'AGGREGATES & BLOCKS', name: '100mm Medium Dense Concrete Block 7.3N', lawsons: null, lDate: '', mgn: 1.69, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Red Class B Engineering Brick 65mm', lawsons: 0.38, lDate: '2026-10', mgn: 0.41, mDate: '2026-10' },
+      { cat: 'AGGREGATES & BLOCKS', name: 'Stratford Reclaim Imperial Yellow Facing Brick', lawsons: null, lDate: '', mgn: 0.99, mDate: '2026-10' },
+      { cat: 'PLASTERING & TILING', name: 'Thistle Multi Finish Plaster 25kg', lawsons: null, lDate: '', mgn: 9.55, mDate: '2026-10' },
+      { cat: 'PLASTERING & TILING', name: 'Gypsum Plasterboard Adhesive 25kg', lawsons: null, lDate: '', mgn: 11.55, mDate: '2026-11' },
+      { cat: 'PLASTERING & TILING', name: 'Gtec Universal Bonding Compound 25kg', lawsons: 14.24, lDate: '2026-10', mgn: 11.98, mDate: '2026-10' },
+      { cat: 'PLASTERING & TILING', name: 'TradeFlex Fast Set Flex Tile Adhesive 20kg', lawsons: null, lDate: '', mgn: 10.99, mDate: '2026-10' },
+      { cat: 'PLASTERING & TILING', name: 'Easyflex Slow Set Flex Tile Adhesive 20kg', lawsons: null, lDate: '', mgn: 10.99, mDate: '2026-10' },
+      { cat: 'PLASTERING & TILING', name: 'Durabase Anti Crack Tile Matting (per 1m)', lawsons: null, lDate: '', mgn: 9.85, mDate: '2026-10' },
+      { cat: 'ROOFING & PLUMBING', name: '110mm Black Soil Pipe 3m', lawsons: 17.32, lDate: '2026-12', mgn: 13.00, mDate: '2026-12' },
+      { cat: 'ROOFING & PLUMBING', name: '40mm Solvent Waste Pipe 3m Black', lawsons: null, lDate: '', mgn: 5.50, mDate: '2026-12' },
+      { cat: 'ROOFING & PLUMBING', name: 'Roofing Breathable Membrane 1.5m x 50m', lawsons: null, lDate: '', mgn: 50.00, mDate: '2026-10' },
+      { cat: 'ROOFING & PLUMBING', name: 'Roofing Breathable Membrane 1m x 50m', lawsons: null, lDate: '', mgn: 35.00, mDate: '2026-12' },
+      { cat: 'ROOFING & PLUMBING', name: 'Rigid Roofing Felt Support Tray 1.5m', lawsons: null, lDate: '', mgn: 2.89, mDate: '2026-12' },
+      { cat: 'ROOFING & PLUMBING', name: 'V2 Concrete Roof Tile Slate Grey', lawsons: null, lDate: '', mgn: 0.95, mDate: '2026-10' },
+      { cat: 'ROOFING & PLUMBING', name: 'Eternit Acme Plain Tile Mixed Brindle', lawsons: 0.67, lDate: '2026-12', mgn: null, mDate: '' },
+      { cat: 'ROOFING & PLUMBING', name: '240mm Code 3 Lead Flashing Roll 6m', lawsons: null, lDate: '', mgn: 62.65, mDate: '2026-12' },
+      { cat: 'ROOFING & PLUMBING', name: '600mm Code 3 Lead Flashing Roll 6m', lawsons: null, lDate: '', mgn: 155.25, mDate: '2026-12' },
+      { cat: 'FIXINGS & SEALANTS', name: 'CT1 Sealant & Adhesive White 290ml', lawsons: null, lDate: '', mgn: 10.99, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: 'CT1 Sealant & Adhesive Anthracite 290ml', lawsons: null, lDate: '', mgn: 9.99, mDate: '2026-12' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Black Drywall Screws 3.5x38mm (Box 1000)', lawsons: 11.88, lDate: '2026-10', mgn: 11.12, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: '5.0x50mm Wood Screws (Tub 1000)', lawsons: null, lDate: '', mgn: 20.00, mDate: '2026-11' },
+      { cat: 'FIXINGS & SEALANTS', name: '5.0x100mm Chipboard Screws (Tub 1000)', lawsons: null, lDate: '', mgn: 45.00, mDate: '2026-11' },
+      { cat: 'FIXINGS & SEALANTS', name: '1st Fix Gun Nails Viper 63x2.8mm (3300)', lawsons: null, lDate: '', mgn: 51.95, mDate: '2026-12' },
+      { cat: 'FIXINGS & SEALANTS', name: '1st Fix Gun Nails Viper 50x2.8mm (3300)', lawsons: null, lDate: '', mgn: 35.00, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Simpson 47mm Standard Jiffy Joist Hanger', lawsons: null, lDate: '', mgn: 0.75, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Simpson 100mm Standard Jiffy Joist Hanger', lawsons: null, lDate: '', mgn: 1.15, mDate: '2026-11' },
+      { cat: 'FIXINGS & SEALANTS', name: 'PVA 5L (BDAC5)', lawsons: null, lDate: '', mgn: 9.95, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: '503 SBR Bond 5L', lawsons: null, lDate: '', mgn: 18.50, mDate: '2026-10' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Self Adhesive Scrim Tape 50mm x 90m', lawsons: null, lDate: '', mgn: 3.99, mDate: '2026-10' }
+    ];
+
+    let catalog = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT_CATALOG;
+    let activeCat = 'ALL';
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(catalog)); }
+
+    function renderCats() {
+      document.getElementById('catBar').innerHTML = CATEGORIES.map(c => `
+        <button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = catalog.filter(item => {
+        const matchCat = activeCat === 'ALL' || item.cat === activeCat;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('countText').textContent = `Showing ${filtered.length} of ${catalog.length} items`;
+
+      const body = document.getElementById('tableBody');
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:2rem;">No matching products found.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = filtered.map(r => {
+        const hasL = r.lawsons !== null && !isNaN(r.lawsons);
+        const hasM = r.mgn !== null && !isNaN(r.mgn);
+        let best = '-';
+        let lBest = false, mBest = false;
+        if (hasL && hasM) {
+          if (r.lawsons <= r.mgn) { best = 'LAWSONS'; lBest = true; }
+          else { best = 'MGN'; mBest = true; }
+        } else if (hasL) { best = 'LAWSONS'; lBest = true; }
+        else if (hasM) { best = 'MGN'; mBest = true; }
+
+        const qEnc = encodeURIComponent(r.name);
+        return `
+          <tr>
+            <td>
+              <strong>${r.name}</strong><br>
+              <span class="cat-tag">${r.cat}</span>
+            </td>
+            <td>
+              ${hasL ? (lBest ? `<span class="best-price">£${Number(r.lawsons).toFixed(2)}</span>` : `£${Number(r.lawsons).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
+              ${r.lDate ? `<span class="date-sub">${r.lDate}</span>` : ''}
+            </td>
+            <td>
+              ${hasM ? (mBest ? `<span class="best-price">£${Number(r.mgn).toFixed(2)}</span>` : `£${Number(r.mgn).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
+              ${r.mDate ? `<span class="date-sub">${r.mDate}</span>` : ''}
+            </td>
+            <td><strong style="color:${best === '-' ? '#64748b' : '#10b981'};">${best}</strong></td>
+            <td><a class="live-btn" target="_blank" href="https://www.screwfix.com/search?search=${qEnc}">Check ↗</a></td>
+            <td><a class="live-btn" target="_blank" href="https://www.toolstation.com/search?q=${qEnc}">Check ↗</a></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.setCat = (c) => { activeCat = c; renderCats(); renderTable(); };
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+
+    document.getElementById('csvInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        let updated = 0;
+        lines.slice(1).forEach(line => {
+          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+          if (cols.length < 4) return;
+          const [cat, name, sup, priceStr, dateStr] = cols;
+          const price = parseFloat(priceStr);
+          if (!name || isNaN(price)) return;
+
+          let item = catalog.find(i => i.name.toLowerCase() === name.toLowerCase());
+          if (!item) {
+            item = { cat: (cat || 'TIMBER & BOARD').toUpperCase(), name, lawsons: null, lDate: '', mgn: null, mDate: '' };
+            catalog.push(item);
+          }
+          if (sup.toUpperCase().includes('LAWSON')) { item.lawsons = price; item.lDate = dateStr || ''; }
+          if (sup.toUpperCase().includes('MGN')) { item.mgn = price; item.mDate = dateStr || ''; }
+          updated++;
+        });
+        save(); renderTable();
+        alert(`Updated ${updated} invoice price entries.`);
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    renderCats();
+    renderTable();
+  </script>
+</body>
+</html>
