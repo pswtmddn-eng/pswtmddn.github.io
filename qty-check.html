@@ -424,5 +424,125 @@
 
     calcAll();
   </script>
+  <div style="border:1px solid #cbd5e1; border-radius:10px; padding:16px; max-width:520px; background:#fff;">
+  <h4 style="margin:0 0 12px 0;">팀버 길이 조합 계산기 (2.4 / 3.0 / 3.6m)</h4>
+
+  <!-- 입력: 필요한 총 길이 & 1m당 단가 -->
+  <div style="display:flex; gap:10px; margin-bottom:12px;">
+    <div style="flex:1;">
+      <label style="font-size:12px; color:#475569;">필요 총 길이 (m)</label>
+      <input id="needMeters" type="number" step="0.1" value="10"
+        style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+    </div>
+    <div style="flex:1;">
+      <label style="font-size:12px; color:#475569;">1m당 단가 (£)</label>
+      <input id="unitPriceM" type="number" step="0.01" value="2.50"
+        style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+    </div>
+  </div>
+
+  <!-- 사용할 규격 체크박스 -->
+  <div style="margin-bottom:12px; font-size:14px;">
+    <span style="color:#475569; margin-right:8px;">사용할 규격 체크:</span>
+    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="timber-len" value="2.4" checked> 2.4m</label>
+    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="timber-len" value="3.0" checked> 3.0m</label>
+    <label style="cursor:pointer;"><input type="checkbox" class="timber-len" value="3.6" checked> 3.6m</label>
+  </div>
+
+  <!-- 계산 버튼 -->
+  <button type="button" onclick="calculateTimberCombos()"
+    style="width:100%; padding:10px; background:#0f172a; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
+    경우의 수 계산하기
+  </button>
+
+  <!-- 결과 영역 -->
+  <div id="timber-results" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+</div>
+
+<script>
+function calculateTimberCombos() {
+  const target = parseFloat(document.getElementById('needMeters').value);
+  const pricePerM = parseFloat(document.getElementById('unitPriceM').value) || 0;
+  const checked = [...document.querySelectorAll('.timber-len:checked')].map(el => parseFloat(el.value));
+  const resultDiv = document.getElementById('timber-results');
+
+  if (!target || target <= 0) {
+    resultDiv.innerHTML = '<div style="color:#dc2626; font-size:13px;">필요 총 길이를 올바르게 입력해 주세요.</div>';
+    return;
+  }
+  if (checked.length === 0) {
+    resultDiv.innerHTML = '<div style="color:#dc2626; font-size:13px;">2.4m, 3.0m, 3.6m 중 최소 1개는 체크해 주세요.</div>';
+    return;
+  }
+
+  // 소수점 오차 방지를 위해 cm 단위(정수)로 변환
+  const targetCm = Math.round(target * 100);
+  const lensCm = checked.map(l => Math.round(l * 100));
+  const combos = [];
+
+  // 재귀로 모든 조합 탐색
+  function find(idx, currentCounts, currentSum) {
+    if (currentSum >= targetCm) {
+      const wasteCm = currentSum - targetCm;
+      const totalMeters = currentSum / 100;
+      const totalPrice = totalMeters * pricePerM;
+      const totalQty = currentCounts.reduce((a, b) => a + b, 0);
+
+      // 가장 큰 길이 1개라도 빼면 부족한 유효 조합만 저장 (불필요한 중복 제거)
+      const isMinimal = currentCounts.every((cnt, i) => cnt === 0 || (currentSum - lensCm[i]) < targetCm);
+      if (isMinimal) {
+        combos.push({
+          counts: [...currentCounts],
+          totalMeters,
+          waste: wasteCm / 100,
+          totalPrice,
+          totalQty
+        });
+      }
+      return;
+    }
+    if (idx === lensCm.length) return;
+
+    const maxCnt = Math.ceil((targetCm - currentSum) / lensCm[idx]);
+    for (let c = 0; c <= maxCnt; c++) {
+      currentCounts[idx] = c;
+      find(idx + 1, currentCounts, currentSum + c * lensCm[idx]);
+    }
+    currentCounts[idx] = 0;
+  }
+
+  find(0, new Array(lensCm.length).fill(0), 0);
+
+  // 정렬: 자투리 적은 순 → 본수(Qty) 적은 순
+  combos.sort((a, b) => (a.waste - b.waste) || (a.totalQty - b.totalQty));
+
+  // 상위 10개만 깔끔하게 표시
+  const showList = combos.slice(0, 10);
+  resultDiv.innerHTML = showList.map((item, i) => {
+    const label = item.counts
+      .map((cnt, idx) => cnt > 0 ? `${checked[idx]}m × ${cnt}본` : null)
+      .filter(Boolean)
+      .join(' + ');
+
+    const isBest = i === 0;
+    return `
+      <div style="border:1.5px solid ${isBest ? '#16a34a' : '#e2e8f0'}; background:${isBest ? '#f0fdf4' : '#f8fafc'};
+                  border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:bold; font-size:14px;">
+            ${label} ${isBest ? '<span style="color:#16a34a; font-size:12px;">(추천)</span>' : ''}
+          </div>
+          <div style="font-size:12px; color:#475569;">
+            총 ${item.totalMeters.toFixed(1)}m · 자투리 ${item.waste.toFixed(1)}m · 총 ${item.totalQty}본
+          </div>
+        </div>
+        <div style="font-weight:bold; font-size:15px; color:#0f172a;">
+          £${item.totalPrice.toFixed(2)}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+</script>
 </body>
 </html>
