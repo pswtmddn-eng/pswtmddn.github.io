@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quotation Check | JOI MATE</title>
+  <title>QTY Check | JOI MATE</title>
   <style>
     :root {
       --bg-base: #0b0f14; --bg-panel: #121820; --bg-input: #0e1319;
       --border: #232d3b; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
       --green: #10b981; --green-soft: rgba(16, 185, 129, 0.14);
-      --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.14);
-      --blue: #3b82f6; --blue-soft: rgba(59, 130, 246, 0.14);
       --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -20,166 +18,411 @@
       background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
     }
     .topbar {
-      background: rgba(18,24,32,0.94); border-bottom: 1px solid var(--border);
+      background: rgba(18,24,32,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.5rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 20;
     }
     .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
     .back-btn:hover { border-color: var(--accent); color: var(--accent); }
     .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
     .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
-    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
-    .panel-title { font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem; align-items: end; }
-    .field label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; }
-    .field input, .field select { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.58rem 0.75rem; border-radius: 6px; font-size: 0.86rem; outline: none; }
+
+    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      padding: 0.58rem 0.95rem; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg-panel); color: var(--text-secondary); font-size: 0.76rem; font-weight: 800;
+      letter-spacing: 0.04em; cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text-primary); }
+    .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; margin-bottom: 1.25rem; }
+    .panel-title { font-size: 0.8rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; }
+    .field label { display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .field input, .field select {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
+      padding: 0.65rem 0.8rem; border-radius: 7px; font-size: 0.92rem; outline: none;
+    }
     .field input:focus, .field select:focus { border-color: var(--accent); }
-    .btn { padding: 0.58rem 0.95rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+    .result-box {
+      margin-top: 1.25rem; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.15rem;
+    }
+    .result-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .result-head h3 { font-size: 0.85rem; font-weight: 800; color: var(--green); letter-spacing: 0.06em; text-transform: uppercase; }
+    .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.7rem; }
+    .res-item { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 7px; padding: 0.8rem; }
+    .res-label { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.25rem; }
+    .res-val { font-size: 1.25rem; font-weight: 800; color: var(--text-primary); }
+    .res-sub { font-size: 0.72rem; color: var(--text-secondary); margin-top: 0.2rem; }
+
+    .btn { padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-primary); font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
-    .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; min-width: 720px; }
-    thead th { text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.8rem 0.85rem; background: #0e1319; border-bottom: 1px solid var(--border); }
-    tbody td { padding: 0.8rem 0.85rem; font-size: 0.86rem; border-bottom: 1px solid var(--border); }
-    tbody tr:last-child td { border-bottom: none; }
-    .badge { display: inline-block; padding: 0.25rem 0.55rem; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
-    .b-fair { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
-    .b-high { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
-    .b-good { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
-    .b-new  { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(245,158,11,0.3); }
-    .muted { color: var(--text-muted); font-size: 0.78rem; }
+    .note { font-size: 0.74rem; color: var(--text-muted); margin-top: 0.85rem; line-height: 1.45; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a href="./index.html" class="back-btn">&larr; Hub</a>
     <div>
-      <div class="page-title">QUOTATION CHECK</div>
-      <div class="page-sub">JOI MATE &middot; MOD-03</div>
+      <div class="page-title">QTY CHECK</div>
+      <div class="page-sub">JOI MATE &middot; MOD-04</div>
     </div>
   </header>
 
   <main>
-    <div class="panel">
-      <div class="panel-title">Check New Quote Against Recent Invoices</div>
-      <div class="form-row">
+    <div class="tab-bar" id="tabBar">
+      <button class="tab-btn active" data-tab="stud">STUD WALL</button>
+      <button class="tab-btn" data-tab="joist">CEILING JOIST</button>
+      <button class="tab-btn" data-tab="board">PLASTERBOARD</button>
+      <button class="tab-btn" data-tab="screed">SCREED</button>
+      <button class="tab-btn" data-tab="mot">MOT / HARDCORE</button>
+      <button class="tab-btn" data-tab="tile">TILE</button>
+      <button class="tab-btn" data-tab="bnb">BEAM &amp; BLOCK</button>
+      <button class="tab-btn" data-tab="masonry">MASONRY</button>
+    </div>
+
+    <!-- 1. STUD WALL -->
+    <section class="panel" id="tab-stud">
+      <div class="panel-title">Stud Wall Calculator</div>
+      <div class="form-grid">
+        <div class="field"><label>Wall Length (m)</label><input type="number" step="0.1" id="swLen" value="4.0"></div>
+        <div class="field"><label>Wall Height (m)</label><input type="number" step="0.1" id="swH" value="2.4"></div>
         <div class="field">
-          <label for="qSupplier">Supplier</label>
-          <select id="qSupplier"><option value="LAWSONS">LAWSONS</option><option value="MGN">MGN</option></select>
-        </div>
-        <div class="field" style="grid-column: span 2;">
-          <label for="qName">Product Name / Spec</label>
-          <input type="text" id="qName" placeholder="e.g. Gyproc Plasterboard 12.5mm 2400x1200">
+          <label>Stud Centres (mm)</label>
+          <select id="swSpacing"><option value="400">400 mm</option><option value="600" selected>600 mm</option></select>
         </div>
         <div class="field">
-          <label for="qPrice">Quoted Unit Price (£)</label>
-          <input type="number" id="qPrice" step="0.01" placeholder="e.g. 10.50">
+          <label>Noggings (Rows)</label>
+          <select id="swNog"><option value="0">0 Row</option><option value="1" selected>1 Row</option><option value="2">2 Rows</option></select>
         </div>
         <div class="field">
-          <label for="qPeriod">Compare Period</label>
-          <select id="qPeriod">
-            <option value="30">Last 1 Month</option>
-            <option value="90" selected>Last 3 Months</option>
-            <option value="180">Last 6 Months</option>
-            <option value="9999">All History</option>
+          <label>Waste Allowance</label>
+          <select id="swWaste"><option value="1.05">5%</option><option value="1.10" selected>10%</option><option value="1.15">15%</option></select>
+        </div>
+      </div>
+      <div class="result-box" id="res-stud"></div>
+    </section>
+
+    <!-- 2. CEILING JOIST -->
+    <section class="panel hidden" id="tab-joist">
+      <div class="panel-title">Ceiling Joist Calculator</div>
+      <div class="form-grid">
+        <div class="field"><label>Room Length / Span Run (m)</label><input type="number" step="0.1" id="cjRun" value="4.8"></div>
+        <div class="field"><label>Joist Span Width (m)</label><input type="number" step="0.1" id="cjSpan" value="3.6"></div>
+        <div class="field">
+          <label>Joist Centres (mm)</label>
+          <select id="cjSpacing"><option value="400" selected>400 mm</option><option value="600">600 mm</option></select>
+        </div>
+        <div class="field">
+          <label>Noggings / Struts (Rows)</label>
+          <select id="cjNog"><option value="0">0 Row</option><option value="1" selected>1 Row</option><option value="2">2 Rows</option></select>
+        </div>
+      </div>
+      <div class="result-box" id="res-joist"></div>
+    </section>
+
+    <!-- 3. PLASTERBOARD -->
+    <section class="panel hidden" id="tab-board">
+      <div class="panel-title">Plasterboarding Calculator (2400 x 1200 = 2.88m&sup2;)</div>
+      <div class="form-grid">
+        <div class="field"><label>Total Area (m&sup2;)</label><input type="number" step="0.5" id="pbArea" value="25"></div>
+        <div class="field">
+          <label>Board Type</label>
+          <select id="pbType">
+            <option value="T/E Standard Board">T/E (Tapered Edge)</option>
+            <option value="S/E Square Edge Board">S/E (Square Edge)</option>
+            <option value="Fire Board (Pink)">Fire Board</option>
+            <option value="Moisture Board (Green)">Moisture Board</option>
+            <option value="Cement / HardieBacker Board">Cement Board</option>
           </select>
         </div>
-        <button class="btn btn-primary" id="checkBtn">Check Price</button>
+        <div class="field">
+          <label>Layers</label>
+          <select id="pbLayers"><option value="1" selected>Single Layer (1)</option><option value="2">Double Layer (2)</option></select>
+        </div>
+        <div class="field">
+          <label>Waste Allowance</label>
+          <select id="pbWaste"><option value="1.10" selected>10%</option><option value="1.15">15%</option></select>
+        </div>
       </div>
-    </div>
+      <div class="result-box" id="res-board"></div>
+    </section>
 
-    <div class="panel">
-      <div class="panel-title">Quote Check Results</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Product</th><th>Supplier</th><th>Quoted (£)</th><th>Recent Avg (£)</th><th>Diff</th><th>Verdict</th><th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="resultBody">
-            <tr><td colspan="7" class="muted" style="text-align:center;padding:1.5rem;">Enter a new quote item above to compare.</td></tr>
-          </tbody>
-        </table>
+    <!-- 4. SCREED -->
+    <section class="panel hidden" id="tab-screed">
+      <div class="panel-title">Screed Calculator (4:1 Sand &amp; Cement &middot; Jumbo Bags)</div>
+      <div class="form-grid">
+        <div class="field"><label>Floor Area (m&sup2;)</label><input type="number" step="0.5" id="scArea" value="30"></div>
+        <div class="field"><label>Depth / Thickness (mm)</label><input type="number" step="5" id="scDepth" value="65"></div>
+        <div class="field">
+          <label>Waste Allowance</label>
+          <select id="scWaste"><option value="1.10" selected>10%</option><option value="1.15">15%</option></select>
+        </div>
       </div>
-    </div>
+      <div class="result-box" id="res-screed"></div>
+    </section>
 
-    <div class="panel">
-      <div class="panel-title">Saved Invoice History (LAWSONS / MGN)</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Product</th><th>Supplier</th><th>Unit Price (Ex. VAT)</th><th>Date</th></tr>
-          </thead>
-          <tbody id="historyBody"></tbody>
-        </table>
+    <!-- 5. MOT / HARDCORE -->
+    <section class="panel hidden" id="tab-mot">
+      <div class="panel-title">MOT Type 1 / Hardcore Calculator (Jumbo Bags)</div>
+      <div class="form-grid">
+        <div class="field"><label>Area (m&sup2;)</label><input type="number" step="0.5" id="motArea" value="25"></div>
+        <div class="field"><label>Compacted Depth (mm)</label><input type="number" step="10" id="motDepth" value="150"></div>
+        <div class="field">
+          <label>Material</label>
+          <select id="motType">
+            <option value="MOT Type 1">MOT Type 1</option>
+            <option value="Hardcore / Crushed Concrete">Hardcore</option>
+          </select>
+        </div>
       </div>
-    </div>
+      <div class="result-box" id="res-mot"></div>
+    </section>
+
+    <!-- 6. TILE -->
+    <section class="panel hidden" id="tab-tile">
+      <div class="panel-title">Tile Work Calculator (3 Standard Sizes)</div>
+      <div class="form-grid">
+        <div class="field"><label>Area (m&sup2;)</label><input type="number" step="0.5" id="tlArea" value="18"></div>
+        <div class="field">
+          <label>Standard Tile Size</label>
+          <select id="tlSize">
+            <option value="0.09">300 x 300 mm (0.09 m&sup2;)</option>
+            <option value="0.18" selected>600 x 300 mm (0.18 m&sup2;)</option>
+            <option value="0.36">600 x 600 mm (0.36 m&sup2;)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Waste Allowance</label>
+          <select id="tlWaste"><option value="1.10" selected>10%</option><option value="1.15">15%</option><option value="1.20">20%</option></select>
+        </div>
+      </div>
+      <div class="result-box" id="res-tile"></div>
+    </section>
+
+    <!-- 7. BEAM & BLOCK -->
+    <section class="panel hidden" id="tab-bnb">
+      <div class="panel-title">Beam &amp; Block Floor Calculator</div>
+      <div class="form-grid">
+        <div class="field"><label>Floor Area (m&sup2;)</label><input type="number" step="0.5" id="bbArea" value="40"></div>
+        <div class="field">
+          <label>Block Orientation</label>
+          <select id="bbType">
+            <option value="8.6" selected>Standard 440mm gap (~8.6 blocks/m&sup2;)</option>
+            <option value="10.0">Heavy / Double Beam (~10 blocks/m&sup2;)</option>
+          </select>
+        </div>
+      </div>
+      <div class="result-box" id="res-bnb"></div>
+    </section>
+
+    <!-- 8. MASONRY -->
+    <section class="panel hidden" id="tab-masonry">
+      <div class="panel-title">Masonry Work Calculator (Jumbo Sand Bags)</div>
+      <div class="form-grid">
+        <div class="field"><label>Wall Area (m&sup2;)</label><input type="number" step="0.5" id="msArea" value="20"></div>
+        <div class="field">
+          <label>Masonry Unit</label>
+          <select id="msType">
+            <option value="brick">Standard Brick (60 / m&sup2;)</option>
+            <option value="block100" selected>100mm Block (10 / m&sup2;)</option>
+            <option value="block140">140mm Block (10 / m&sup2;)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Waste Allowance</label>
+          <select id="msWaste"><option value="1.05" selected>5%</option><option value="1.10">10%</option></select>
+        </div>
+      </div>
+      <div class="result-box" id="res-masonry"></div>
+    </section>
   </main>
 
   <script>
-    const KEY = 'joi_invoice_history_v1';
-    const DEFAULTS = [
-      { name: 'Gyproc Plasterboard 12.5mm 2400x1200', supplier: 'LAWSONS', price: 9.60, date: '2026-11-28' },
-      { name: 'Gyproc Plasterboard 12.5mm 2400x1200', supplier: 'MGN', price: 9.85, date: '2026-10-14' },
-      { name: 'CLS Timber 3x2 (38x63mm) 2.4m', supplier: 'LAWSONS', price: 3.40, date: '2026-12-02' },
-      { name: 'CLS Timber 3x2 (38x63mm) 2.4m', supplier: 'MGN', price: 3.35, date: '2026-11-10' }
-    ];
+    const copyTexts = {};
 
-    let history = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULTS;
-    let results = [];
-    function save() { localStorage.setItem(KEY, JSON.stringify(history)); }
-
-    function renderHistory() {
-      const rows = [...history].sort((a, b) => b.date.localeCompare(a.date));
-      document.getElementById('historyBody').innerHTML = rows.map(r => `
-        <tr><td><strong>${r.name}</strong></td><td>${r.supplier}</td><td>£${Number(r.price).toFixed(2)}</td><td class="muted">${r.date}</td></tr>
-      `).join('');
+    function renderResult(id, title, items, note = '') {
+      copyTexts[id] = `${title}\n` + items.map(i => `- ${i.label}: ${i.val}${i.sub ? ' (' + i.sub + ')' : ''}`).join('\n');
+      document.getElementById(id).innerHTML = `
+        <div class="result-head">
+          <h3>${title}</h3>
+          <button class="btn" onclick="copyRes('${id}')">Copy Result</button>
+        </div>
+        <div class="result-grid">
+          ${items.map(i => `
+            <div class="res-item">
+              <div class="res-label">${i.label}</div>
+              <div class="res-val">${i.val}</div>
+              ${i.sub ? `<div class="res-sub">${i.sub}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${note ? `<div class="note">${note}</div>` : ''}
+      `;
     }
 
-    function renderResults() {
-      document.getElementById('resultBody').innerHTML = results.map((r, i) => `
-        <tr>
-          <td><strong>${r.name}</strong></td><td>${r.supplier}</td><td>£${r.quoted.toFixed(2)}</td>
-          <td>${r.avg !== null ? '£' + r.avg.toFixed(2) : '-'}</td>
-          <td>${r.diffPct !== null ? (r.diffPct > 0 ? '+' : '') + r.diffPct.toFixed(1) + '%' : '-'}</td>
-          <td><span class="badge ${r.badgeClass}">${r.verdict}</span></td>
-          <td><button class="btn" onclick="saveToHistory(${i})">Save</button></td>
-        </tr>
-      `).join('');
-    }
-
-    window.saveToHistory = (i) => {
-      const r = results[i];
-      history.unshift({ name: r.name, supplier: r.supplier, price: r.quoted, date: new Date().toISOString().slice(0, 10) });
-      save(); renderHistory();
+    window.copyRes = async (id) => {
+      await navigator.clipboard.writeText(copyTexts[id] || '');
+      alert('Copied to clipboard!');
     };
 
-    document.getElementById('checkBtn').addEventListener('click', () => {
-      const supplier = document.getElementById('qSupplier').value;
-      const name = document.getElementById('qName').value.trim();
-      const quoted = parseFloat(document.getElementById('qPrice').value);
-      const days = parseInt(document.getElementById('qPeriod').value, 10);
-      if (!name || isNaN(quoted)) return;
+    function calcAll() {
+      // 1. STUD WALL
+      const swLen = +document.getElementById('swLen').value || 0;
+      const swH = +document.getElementById('swH').value || 0;
+      const swSp = (+document.getElementById('swSpacing').value) / 1000;
+      const swNog = +document.getElementById('swNog').value;
+      const swW = +document.getElementById('swWaste').value;
 
-      const now = new Date();
-      const kw = name.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
-      const matches = history.filter(h => (now - new Date(h.date)) / 86400000 <= days && kw.some(w => h.name.toLowerCase().includes(w)));
+      const studs = Math.ceil(swLen / swSp) + 1;
+      const platesM = swLen * 2;
+      const nogsM = swLen * swNog;
+      const totalTimberM = (studs * swH + platesM + nogsM) * swW;
+      const len24 = Math.ceil(totalTimberM / 2.4);
+      const len30 = Math.ceil(totalTimberM / 3.0);
 
-      let avg = null, diffPct = null, verdict = 'NEW', badgeClass = 'b-new';
-      if (matches.length > 0) {
-        avg = matches.reduce((s, m) => s + Number(m.price), 0) / matches.length;
-        diffPct = ((quoted - avg) / avg) * 100;
-        if (diffPct <= -3) { verdict = 'GOOD'; badgeClass = 'b-good'; }
-        else if (diffPct <= 5) { verdict = 'FAIR'; badgeClass = 'b-fair'; }
-        else { verdict = 'HIGH'; badgeClass = 'b-high'; }
+      renderResult('res-stud', 'Stud Wall Estimate', [
+        { label: 'Vertical Studs', val: `${studs} pcs`, sub: `${swH.toFixed(1)}m each` },
+        { label: 'Top + Bottom Plates', val: `${platesM.toFixed(1)} m`, sub: `2 runs` },
+        { label: 'Noggings', val: `${nogsM.toFixed(1)} m`, sub: `${swNog} row(s)` },
+        { label: 'Total Timber (incl. waste)', val: `${totalTimberM.toFixed(1)} m`, sub: `≈ ${len24}x (2.4m) or ${len30}x (3.0m)` }
+      ], 'Tip: Add extra studs manually for door/window openings (king/jack studs).');
+
+      // 2. CEILING JOIST
+      const cjRun = +document.getElementById('cjRun').value || 0;
+      const cjSpan = +document.getElementById('cjSpan').value || 0;
+      const cjSp = (+document.getElementById('cjSpacing').value) / 1000;
+      const cjNog = +document.getElementById('cjNog').value;
+
+      const joists = Math.ceil(cjRun / cjSp) + 1;
+      const wallPlatesM = cjRun * 2;
+      const cjNogsM = cjRun * cjNog;
+      const hangers = joists * 2;
+
+      renderResult('res-joist', 'Ceiling Joist Estimate', [
+        { label: 'Ceiling Joists', val: `${joists} pcs`, sub: `${cjSpan.toFixed(1)}m span each` },
+        { label: 'Wall Plates', val: `${wallPlatesM.toFixed(1)} m`, sub: `2 sides` },
+        { label: 'Noggings / Struts', val: `${cjNogsM.toFixed(1)} m`, sub: `${cjNog} row(s)` },
+        { label: 'Joist Hangers', val: `${hangers} pcs`, sub: `2 per joist` }
+      ]);
+
+      // 3. PLASTERBOARD
+      const pbArea = +document.getElementById('pbArea').value || 0;
+      const pbType = document.getElementById('pbType').value;
+      const pbLayers = +document.getElementById('pbLayers').value;
+      const pbW = +document.getElementById('pbWaste').value;
+      const totalPbArea = pbArea * pbLayers * pbW;
+      const boards = Math.ceil(totalPbArea / 2.88);
+      const screwsBox = Math.ceil((boards * 30) / 1000);
+      const tapeRolls = Math.ceil(boards / 12);
+
+      renderResult('res-board', `Plasterboard (${pbType})`, [
+        { label: 'Boards (2400x1200)', val: `${boards} sheets`, sub: `${pbLayers} layer(s)` },
+        { label: 'Drywall Screws', val: `${screwsBox} box(es)`, sub: `Box of 1000` },
+        { label: 'Scrim Tape', val: `${tapeRolls} roll(s)`, sub: `90m rolls` }
+      ], pbType.includes('Cement') ? 'Note: Standard cement boards (e.g. HardieBacker 1200x800) are smaller; adjust sheet count accordingly.' : '');
+
+      // 4. SCREED
+      const scArea = +document.getElementById('scArea').value || 0;
+      const scDepth = (+document.getElementById('scDepth').value || 0) / 1000;
+      const scW = +document.getElementById('scWaste').value;
+      const scVol = scArea * scDepth * scW;
+      const jumboSand = Math.ceil((scVol * 1.6) / 0.85);
+      const cementBags = Math.ceil((scVol * 1.6 * 1000) / 4 / 25);
+
+      renderResult('res-screed', 'Screed Estimate (4:1 Mix)', [
+        { label: 'Volume (incl. waste)', val: `${scVol.toFixed(2)} m³` },
+        { label: 'Sharp Sand (Jumbo Bag)', val: `${jumboSand} bag(s)`, sub: `~850kg Bulk Bag` },
+        { label: 'Cement (25kg Bags)', val: `${cementBags} bag(s)`, sub: `25kg Multicem` }
+      ], 'Based on typical ~850kg jumbo bag yield and 4:1 sand-to-cement ratio.');
+
+      // 5. MOT / HARDCORE
+      const motArea = +document.getElementById('motArea').value || 0;
+      const motDepth = (+document.getElementById('motDepth').value || 0) / 1000;
+      const motType = document.getElementById('motType').value;
+      const motVol = motArea * motDepth * 1.2; // compaction allowance ~20%
+      const motTonnes = motVol * 1.85;
+      const motBags = Math.ceil(motTonnes / 0.85);
+
+      renderResult('res-mot', `${motType} Estimate`, [
+        { label: 'Compacted Volume', val: `${(motArea * motDepth).toFixed(2)} m³`, sub: `~20% compaction added` },
+        { label: 'Estimated Weight', val: `${motTonnes.toFixed(2)} tonnes` },
+        { label: `${motType} (Jumbo Bag)`, val: `${motBags} bag(s)`, sub: `~850kg Bulk Bag` }
+      ]);
+
+      // 6. TILE
+      const tlArea = +document.getElementById('tlArea').value || 0;
+      const tlSize = +document.getElementById('tlSize').value;
+      const tlW = +document.getElementById('tlWaste').value;
+      const tiles = Math.ceil((tlArea * tlW) / tlSize);
+      const adhesive = Math.ceil((tlArea * 5) / 20);
+      const grout = Math.ceil((tlArea * 0.5) / 5);
+
+      renderResult('res-tile', 'Tile Work Estimate', [
+        { label: 'Tiles Required', val: `${tiles} pcs`, sub: `incl. waste` },
+        { label: 'Tile Adhesive (20kg)', val: `${adhesive} bag(s)`, sub: `~5kg/m² average` },
+        { label: 'Grout (5kg)', val: `${grout} bag(s)` }
+      ]);
+
+      // 7. BEAM & BLOCK
+      const bbArea = +document.getElementById('bbArea').value || 0;
+      const bbRate = +document.getElementById('bbType').value;
+      const bbBlocks = Math.ceil(bbArea * bbRate * 1.05);
+      const estBeamsM = Math.ceil(bbArea * 1.9);
+
+      renderResult('res-bnb', 'Beam & Block Estimate', [
+        { label: 'Infill Blocks (100mm)', val: `${bbBlocks} pcs`, sub: `incl. 5% waste` },
+        { label: 'Approx. Beam Run', val: `~${estBeamsM} m`, sub: `Confirm with structural drawing` }
+      ]);
+
+      // 8. MASONRY
+      const msArea = +document.getElementById('msArea').value || 0;
+      const msType = document.getElementById('msType').value;
+      const msW = +document.getElementById('msWaste').value;
+      let units = 0, sandBags = 0, cemBags = 0, unitLabel = '';
+      if (msType === 'brick') {
+        unitLabel = 'Standard Bricks';
+        units = Math.ceil(msArea * 60 * msW);
+        sandBags = Math.ceil((msArea * 45) / 850);
+        cemBags = Math.ceil((msArea * 9) / 25);
+      } else {
+        unitLabel = msType === 'block100' ? '100mm Blocks' : '140mm Blocks';
+        units = Math.ceil(msArea * 10 * msW);
+        const sandPerM2 = msType === 'block100' ? 16 : 22;
+        sandBags = Math.ceil((msArea * sandPerM2) / 850);
+        cemBags = Math.ceil((msArea * (sandPerM2 / 4)) / 25);
       }
-      results.unshift({ name, supplier, quoted, avg, diffPct, verdict, badgeClass });
-      renderResults();
+
+      renderResult('res-masonry', 'Masonry Estimate (4:1 Mortar)', [
+        { label: unitLabel, val: `${units} pcs` },
+        { label: 'Building Sand (Jumbo Bag)', val: `${sandBags} bag(s)`, sub: `~850kg Bulk Bag` },
+        { label: 'Cement (25kg Bags)', val: `${cemBags} bag(s)` }
+      ]);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        document.querySelectorAll('main > section.panel').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== `tab-${target}`);
+        });
+      });
     });
 
-    renderHistory();
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', calcAll);
+      el.addEventListener('change', calcAll);
+    });
+
+    calcAll();
   </script>
 </body>
 </html>
