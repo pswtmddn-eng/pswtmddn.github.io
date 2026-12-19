@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotation Check | JOI MATE</title>
+  <style>
+    :root {
+      --bg-base: #0b0f14; --bg-panel: #121820; --bg-input: #0e1319;
+      --border: #232d3b; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981; --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.14);
+      --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .topbar {
+      background: rgba(18,24,32,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 20;
+    }
+    .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    .upload-panel {
+      background: var(--bg-panel); border: 2px dashed var(--border); border-radius: 12px;
+      padding: 2.5rem 1.5rem; text-align: center; cursor: pointer; transition: all 0.15s ease; margin-bottom: 1.5rem;
+    }
+    .upload-panel:hover { border-color: var(--accent); background: #161e29; }
+    .upload-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .upload-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+    .upload-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .btn-primary {
+      margin-top: 1rem; padding: 0.65rem 1.3rem; border-radius: 8px; border: none;
+      background: var(--accent); color: #0b0f14; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; }
+    thead th { text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.8rem 0.9rem; background: #0e1319; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 0.85rem 0.9rem; font-size: 0.86rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.25rem 0.55rem; border-radius: 5px; }
+    .b-high { background: var(--red-soft); color: var(--red); }
+    .b-low { background: var(--green-soft); color: var(--green); }
+    .b-ok { background: var(--accent-soft); color: var(--accent); }
+    .b-new { background: rgba(148,163,184,0.14); color: var(--text-secondary); }
+    .hidden { display: none !important; }
+    .loading { text-align: center; padding: 2rem; color: var(--accent); font-weight: 700; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="back-btn">&larr; Hub</a>
+    <div>
+      <div class="page-title">QUOTATION CHECK</div>
+      <div class="page-sub">JOI MATE &middot; MOD-03</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="upload-panel" onclick="document.getElementById('quoteFile').click()">
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Upload New Quotation (PDF or Photo)</div>
+      <div class="upload-sub">AI automatically reads unit prices and compares against our Google Sheets DB</div>
+      <input type="file" id="quoteFile" accept=".pdf,image/*" class="hidden">
+      <button type="button" class="btn-primary">Choose File</button>
+    </div>
+
+    <div id="loadingBox" class="panel loading hidden">
+      Analyzing quotation PDF &amp; comparing against LAWSONS / MGN database... (takes ~5–10s)
+    </div>
+
+    <div id="resultPanel" class="panel hidden">
+      <div class="meta-bar">
+        <span id="quoteMeta">Supplier: -</span>
+        <span id="summaryMeta">0 items checked</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item (Quote)</th>
+              <th>Qty</th>
+              <th>Quote Unit Price</th>
+              <th>Past Best (DB)</th>
+              <th>Diff (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const SHEET_API_URL = 'https://script.google.com/a/macros/joiconstruction.co.uk/s/AKfycbx0e1g9fYxTEvY2f3DtiULUKdIG9-YtwzcY5WdaWzUCPgSyJZnDGgjGvyOKV4g9qKP9tA/exec';
+
+    document.getElementById('quoteFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      document.getElementById('loadingBox').classList.remove('hidden');
+      document.getElementById('resultPanel').classList.add('hidden');
+
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const base64 = ev.target.result.split(',')[1];
+        try {
+          const res = await fetch(SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ base64, mimeType: file.type || 'application/pdf' })
+          });
+          const data = await res.json();
+          if (data.error) throw new Error(data.error);
+          renderResults(data);
+        } catch (err) {
+          alert('Check failed: ' + err.message);
+        } finally {
+          document.getElementById('loadingBox').classList.add('hidden');
+          e.target.value = '';
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function renderResults(data) {
+      document.getElementById('resultPanel').classList.remove('hidden');
+      document.getElementById('quoteMeta').textContent = `Supplier: ${data.supplier} · Date: ${data.date || '-'}`;
+
+      const results = data.results || [];
+      const highCount = results.filter(r => r.status === 'HIGH').length;
+      document.getElementById('summaryMeta').innerHTML =
+        `${results.length} items checked · <span style="color:#ef4444;">${highCount} overpriced</span>`;
+
+      document.getElementById('resultBody').innerHTML = results.map(r => {
+        const badgeMap = {
+          HIGH: '<span class="badge b-high">HIGHER (+5%)</span>',
+          LOW: '<span class="badge b-low">CHEAPER</span>',
+          OK: '<span class="badge b-ok">SIMILAR</span>',
+          NEW: '<span class="badge b-new">NO PAST DATA</span>'
+        };
+        const diffText = r.diffPct !== null
+          ? `${r.diffPct > 0 ? '+' : ''}${r.diffPct.toFixed(1)}%`
+          : '-';
+        const refText = r.refPrice !== null
+          ? `£${Number(r.refPrice).toFixed(2)} <span style="color:#64748b;font-size:0.74rem;">(${r.refSource})</span>`
+          : '-';
+
+        return `
+          <tr>
+            <td><strong>${r.name}</strong>${r.refName && r.refName !== r.name ? `<br><span style="color:#64748b;font-size:0.72rem;">Matched: ${r.refName}</span>` : ''}</td>
+            <td>${r.qty}</td>
+            <td><strong>£${Number(r.quotePrice).toFixed(2)}</strong></td>
+            <td>${refText}</td>
+            <td style="font-weight:700;color:${r.diffPct > 5 ? '#ef4444' : r.diffPct < -2 ? '#10b981' : '#94a3b8'};">${diffText}</td>
+            <td>${badgeMap[r.status] || badgeMap.NEW}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
