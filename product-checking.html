@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price & Quote Hub | JOI MATE</title>
+  <style>
+    :root {
+      --bg-base: #0b0f14;
+      --bg-panel: #121820;
+      --bg-panel-hover: #18202b;
+      --bg-input: #0e1319;
+      --border: #232d3b;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background-color: rgba(18, 24, 32, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 1rem; }
+
+    .back-btn {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-base);
+    }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.1rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .panel-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.7rem;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .btn {
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
+    .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
+
+    .ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .ext-link {
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+    }
+    .ext-link:hover { border-color: var(--accent); color: var(--accent); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 0.8rem 0.9rem;
+      background: #0e1319;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 0.85rem 0.9rem;
+      font-size: 0.86rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .b-fair { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(59,130,246,0.3); }
+    .b-high { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+    .b-good { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+    .b-new  { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(245,158,11,0.3); }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--text-muted); font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="./index.html" class="back-btn">&larr; Hub</a>
+      <div>
+        <div class="page-title">PRICE &amp; QUOTE HUB</div>
+        <div class="page-sub">JOI MATE &middot; MOD-02 / MOD-03</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="compare">1. COMPARING PRICE</button>
+      <button class="tab-btn" data-tab="quote">2. QUOTATION CHECK (MGN / LAWSONS)</button>
+    </div>
+
+    <!-- TAB 1: COMPARING PRICE -->
+    <section id="tab-compare">
+      <div class="panel">
+        <div class="panel-title">Search Product Across 4 Suppliers</div>
+        <div class="form-row">
+          <div class="field" style="grid-column: span 2;">
+            <label for="cmpQuery">Product Name / Spec</label>
+            <input type="text" id="cmpQuery" placeholder="e.g. Plasterboard 12.5mm, CLS 3x2, CT1 White">
+          </div>
+          <button class="btn btn-primary" id="cmpSearchBtn">Search &amp; Open Links</button>
+        </div>
+        <div class="ext-links" id="extLinks"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Saved Invoice History (LAWSONS / MGN)</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Supplier</th>
+                <th>Unit Price (Ex. VAT)</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUOTATION CHECK -->
+    <section id="tab-quote" class="hidden">
+      <div class="panel">
+        <div class="panel-title">Check New Quote Against Recent Invoices</div>
+        <div class="form-row">
+          <div class="field">
+            <label for="qSupplier">Supplier</label>
+            <select id="qSupplier">
+              <option value="LAWSONS">LAWSONS</option>
+              <option value="MGN">MGN</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="qName">Product Name / Spec</label>
+            <input type="text" id="qName" placeholder="e.g. Gyproc Plasterboard 12.5mm 2400x1200">
+          </div>
+          <div class="field">
+            <label for="qPrice">Quoted Unit Price (£)</label>
+            <input type="number" id="qPrice" step="0.01" placeholder="e.g. 10.50">
+          </div>
+          <div class="field">
+            <label for="qPeriod">Compare Period</label>
+            <select id="qPeriod">
+              <option value="30">Last 1 Month</option>
+              <option value="90" selected>Last 3 Months</option>
+              <option value="180">Last 6 Months</option>
+              <option value="9999">All History</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="checkQuoteBtn">Check Price</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Quote Check Results</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Supplier</th>
+                <th>Quoted (£)</th>
+                <th>Recent Avg (£)</th>
+                <th>Diff</th>
+                <th>Verdict</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="quoteResultBody">
+              <tr><td colspan="7" class="muted" style="text-align:center;padding:1.5rem;">Enter a new quote item above to compare against recent invoices.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const HISTORY_KEY = 'joi_invoice_history_v1';
+
+    const DEFAULT_HISTORY = [
+      { name: 'Gyproc Plasterboard 12.5mm 2400x1200', supplier: 'LAWSONS', price: 9.60, date: '2026-11-28' },
+      { name: 'Gyproc Plasterboard 12.5mm 2400x1200', supplier: 'MGN', price: 9.85, date: '2026-10-14' },
+      { name: 'CLS Timber 3x2 (38x63mm) 2.4m', supplier: 'LAWSONS', price: 3.40, date: '2026-12-02' },
+      { name: 'CLS Timber 3x2 (38x63mm) 2.4m', supplier: 'MGN', price: 3.35, date: '2026-11-10' },
+      { name: '22mm Copper Pipe 3m', supplier: 'MGN', price: 15.80, date: '2026-11-20' },
+      { name: 'CT1 Sealant White 290ml', supplier: 'LAWSONS', price: 11.20, date: '2026-12-05' }
+    ];
+
+    let history = loadHistory();
+    let results = [];
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return DEFAULT_HISTORY;
+    }
+
+    function saveHistory() {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-compare').classList.toggle('hidden', btn.dataset.tab !== 'compare');
+        document.getElementById('tab-quote').classList.toggle('hidden', btn.dataset.tab !== 'quote');
+      });
+    });
+
+    function renderExtLinks(query) {
+      const box = document.getElementById('extLinks');
+      if (!query) { box.innerHTML = ''; return; }
+      const q = encodeURIComponent(query);
+      box.innerHTML = `
+        <a class="ext-link" target="_blank" href="https://www.screwfix.com/search?search=${q}">Search Screwfix &rarr;</a>
+        <a class="ext-link" target="_blank" href="https://www.toolstation.com/search?q=${q}">Search Toolstation &rarr;</a>
+        <a class="ext-link" target="_blank" href="https://www.lawsons.co.uk/catalogsearch/result/?q=${q}">Search Lawsons &rarr;</a>
+        <a class="ext-link" target="_blank" href="https://www.mgnbuildersmerchants.co.uk/catalogsearch/result/?q=${q}">Search MGN &rarr;</a>
+      `;
+    }
+
+    function renderHistory(filter = '') {
+      const f = filter.trim().toLowerCase();
+      const rows = history
+        .filter(h => !f || h.name.toLowerCase().includes(f) || h.supplier.toLowerCase().includes(f))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const body = document.getElementById('historyBody');
+      if (rows.length === 0) {
+        body.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;padding:1.5rem;">No matching invoice records found.</td></tr>';
+        return;
+      }
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.supplier}</td>
+          <td>£${Number(r.price).toFixed(2)}</td>
+          <td class="muted">${r.date}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('cmpSearchBtn').addEventListener('click', () => {
+      const q = document.getElementById('cmpQuery').value.trim();
+      renderExtLinks(q);
+      renderHistory(q);
+    });
+    document.getElementById('cmpQuery').addEventListener('input', (e) => {
+      renderExtLinks(e.target.value.trim());
+      renderHistory(e.target.value);
+    });
+
+    function findRecentMatches(name, days) {
+      const now = new Date();
+      const keyWords = name.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+      return history.filter(h => {
+        const diffDays = (now - new Date(h.date)) / (1000 * 60 * 60 * 24);
+        if (diffDays > days) return false;
+        const target = h.name.toLowerCase();
+        return keyWords.some(w => target.includes(w));
+      });
+    }
+
+    function renderQuoteResults() {
+      const body = document.getElementById('quoteResultBody');
+      if (results.length === 0) return;
+      body.innerHTML = results.map((r, i) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.supplier}</td>
+          <td>£${r.quoted.toFixed(2)}</td>
+          <td>${r.avg !== null ? '£' + r.avg.toFixed(2) : '-'}</td>
+          <td>${r.diffPct !== null ? (r.diffPct > 0 ? '+' : '') + r.diffPct.toFixed(1) + '%' : '-'}</td>
+          <td><span class="badge ${r.badgeClass}">${r.verdict}</span></td>
+          <td><button class="btn" onclick="saveQuoteToHistory(${i})">Save to History</button></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('checkQuoteBtn').addEventListener('click', () => {
+      const supplier = document.getElementById('qSupplier').value;
+      const name = document.getElementById('qName').value.trim();
+      const quoted = parseFloat(document.getElementById('qPrice').value);
+      const days = parseInt(document.getElementById('qPeriod').value, 10);
+      if (!name || isNaN(quoted)) return;
+
+      const matches = findRecentMatches(name, days);
+      let avg = null, diffPct = null, verdict = 'NEW', badgeClass = 'b-new';
+
+      if (matches.length > 0) {
+        avg = matches.reduce((s, m) => s + Number(m.price), 0) / matches.length;
+        diffPct = ((quoted - avg) / avg) * 100;
+        if (diffPct <= -3) { verdict = 'GOOD'; badgeClass = 'b-good'; }
+        else if (diffPct <= 5) { verdict = 'FAIR'; badgeClass = 'b-fair'; }
+        else { verdict = 'HIGH'; badgeClass = 'b-high'; }
+      }
+
+      results.unshift({ name, supplier, quoted, avg, diffPct, verdict, badgeClass });
+      renderQuoteResults();
+    });
+
+    window.saveQuoteToHistory = (idx) => {
+      const r = results[idx];
+      history.unshift({
+        name: r.name,
+        supplier: r.supplier,
+        price: r.quoted,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      saveHistory();
+      renderHistory();
+      alert(`Saved "${r.name}" (£${r.quoted.toFixed(2)}) to invoice history.`);
+    };
+
+    renderHistory();
+  </script>
+</body>
+</html>
