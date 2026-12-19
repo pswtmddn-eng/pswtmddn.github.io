@@ -9,11 +9,13 @@
       --bg-base: #0b0f14;
       --bg-panel: #121820;
       --bg-panel-hover: #18202b;
+      --bg-input: #0e1319;
       --border: #232d3b;
       --border-strong: #334155;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.12);
       --green: #10b981;
+      --red: #ef4444;
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
@@ -38,6 +40,119 @@
       flex-direction: column;
     }
 
+    /* Login Gate Overlay */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
+
+    .login-overlay.hidden {
+      display: none;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .login-brand img {
+      height: 36px;
+      width: auto;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .login-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .login-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .login-field {
+      margin-bottom: 1rem;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-field input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.7rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .login-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 7px;
+      color: #0b0f14;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .login-btn:hover {
+      background: #fbbf24;
+    }
+
     /* Top Bar */
     .topbar {
       height: 68px;
@@ -59,7 +174,7 @@
       gap: 0.85rem;
     }
 
-   .logo-box {
+    .logo-box {
       background: transparent;
       padding: 0;
       border-radius: 6px;
@@ -106,17 +221,22 @@
       color: var(--text-secondary);
     }
 
-    .status-pill {
+    .user-pill {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.3rem 0.7rem;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 4px;
-      color: var(--green);
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .user-pill:hover {
+      background: rgba(245, 158, 11, 0.2);
     }
 
     .status-dot {
@@ -163,7 +283,6 @@
       font-size: 0.94rem;
     }
 
-    /* 6-Module Grid */
     .module-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -228,9 +347,7 @@
       font-size: 1.25rem;
     }
 
-    .module-meta {
-      text-align: right;
-    }
+    .module-meta { text-align: right; }
 
     .module-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -309,6 +426,32 @@
 </head>
 <body>
 
+  <!-- Login Overlay -->
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-box" id="loginForm">
+      <div class="login-brand">
+        <img src="./logo.jpg" alt="JOI Construction Logo">
+        <div>
+          <div class="login-title">JOI MATE</div>
+          <div class="login-sub">Staff Access Required</div>
+        </div>
+      </div>
+
+      <div class="login-field">
+        <label for="loginName">Name</label>
+        <input type="text" id="loginName" placeholder="Enter your name" required autocomplete="off">
+      </div>
+
+      <div class="login-field">
+        <label for="loginCode">Passcode</label>
+        <input type="password" id="loginCode" inputmode="numeric" placeholder="Enter passcode" required>
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="login-btn">ENTER JOI MATE</button>
+    </form>
+  </div>
+
   <header class="topbar">
     <div class="brand">
       <div class="logo-box">
@@ -321,10 +464,10 @@
     </div>
     <div class="topbar-right">
       <span class="date-display" id="currentDate"></span>
-      <div class="status-pill">
+      <button class="user-pill" id="userPill" title="Click to switch user / log out">
         <span class="status-dot"></span>
-        <span>ONLINE</span>
-      </div>
+        <span id="userGreeting">Hi, User</span>
+      </button>
     </div>
   </header>
 
@@ -336,7 +479,6 @@
     </section>
 
     <div class="module-grid">
-      <!-- 01. SITE TOOL TRACKER -->
       <a href="./site-tool-tracker.html" class="module-card">
         <div>
           <div class="card-top">
@@ -355,7 +497,6 @@
         </div>
       </a>
 
-      <!-- 02. COMPARING PRICE -->
       <a href="./product-checking.html" class="module-card">
         <div>
           <div class="card-top">
@@ -374,7 +515,6 @@
         </div>
       </a>
 
-      <!-- 03. QUOTATION CHECK -->
       <a href="./product-checking.html" class="module-card">
         <div>
           <div class="card-top">
@@ -393,7 +533,6 @@
         </div>
       </a>
 
-      <!-- 04. QTY CHECK -->
       <a href="./qty-check.html" class="module-card">
         <div>
           <div class="card-top">
@@ -412,7 +551,6 @@
         </div>
       </a>
 
-      <!-- 05. ORDER LIST GENERATOR -->
       <a href="./order-list.html" class="module-card">
         <div>
           <div class="card-top">
@@ -431,7 +569,6 @@
         </div>
       </a>
 
-      <!-- 06. SITE ADDRESS BOOK -->
       <a href="./site-book.html" class="module-card">
         <div>
           <div class="card-top">
@@ -458,8 +595,55 @@
   </footer>
 
   <script>
+    const PASSCODE = '0131';
+    const USER_KEY = 'joi_mate_user_name';
+
     const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
     document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', options).toUpperCase();
+
+    const overlay = document.getElementById('loginOverlay');
+    const greeting = document.getElementById('userGreeting');
+    const errorEl = document.getElementById('loginError');
+
+    function applyAuth() {
+      const savedName = localStorage.getItem(USER_KEY);
+      if (savedName) {
+        greeting.textContent = `Hi, ${savedName}`;
+        overlay.classList.add('hidden');
+      } else {
+        overlay.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const code = document.getElementById('loginCode').value.trim();
+
+      if (!name) {
+        errorEl.textContent = 'Please enter your name.';
+        return;
+      }
+      if (code !== PASSCODE) {
+        errorEl.textContent = 'Incorrect passcode. Please try again.';
+        document.getElementById('loginCode').value = '';
+        return;
+      }
+
+      errorEl.textContent = '';
+      localStorage.setItem(USER_KEY, name);
+      applyAuth();
+    });
+
+    document.getElementById('userPill').addEventListener('click', () => {
+      if (confirm('Switch user or log out?')) {
+        localStorage.removeItem(USER_KEY);
+        document.getElementById('loginForm').reset();
+        applyAuth();
+      }
+    });
+
+    applyAuth();
   </script>
 
 </body>
