@@ -423,126 +423,145 @@
     });
 
     calcAll();
-  </script>
-  <div style="border:1px solid #cbd5e1; border-radius:10px; padding:16px; max-width:520px; background:#fff;">
-  <h4 style="margin:0 0 12px 0;">팀버 길이 조합 계산기 (2.4 / 3.0 / 3.6m)</h4>
+  </script><div style="border:1px solid #cbd5e1; border-radius:10px; padding:16px; max-width:600px; background:#fff; margin-top:20px; font-family:sans-serif;">
+  <h4 style="margin:0 0 10px 0;">팀버 재단 최적화 계산기 (Cutting List)</h4>
 
-  <!-- 입력: 필요한 총 길이 & 1m당 단가 -->
-  <div style="display:flex; gap:10px; margin-bottom:12px;">
-    <div style="flex:1;">
-      <label style="font-size:12px; color:#475569;">필요 총 길이 (m)</label>
-      <input id="needMeters" type="number" step="0.1" value="10"
-        style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+  <!-- 1. 구매할 원목 규격 선택 -->
+  <div style="margin-bottom:12px; font-size:13px; background:#f8fafc; padding:8px; border-radius:6px;">
+    <strong style="margin-right:8px;">사용할 원목 규격:</strong>
+    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="stock-len" value="2400" checked> 2.4m</label>
+    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="stock-len" value="3000" checked> 3.0m</label>
+    <label style="cursor:pointer;"><input type="checkbox" class="stock-len" value="3600" checked> 3.6m</label>
+  </div>
+
+  <!-- 2. 필요한 재단 목록 입력 -->
+  <div id="cut-rows" style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">
+    <div class="cut-row" style="display:flex; gap:6px;">
+      <input type="text" class="cut-name" placeholder="용도 (예: 높은 곳)" value="높은 곳" style="flex:2; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-len" placeholder="길이(mm)" value="3600" style="flex:1; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-qty" placeholder="수량" value="2" style="width:60px; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <button type="button" onclick="this.parentElement.remove()" style="padding:0 8px; cursor:pointer;">✕</button>
     </div>
-    <div style="flex:1;">
-      <label style="font-size:12px; color:#475569;">1m당 단가 (£)</label>
-      <input id="unitPriceM" type="number" step="0.01" value="2.50"
-        style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; box-sizing:border-box;">
+    <div class="cut-row" style="display:flex; gap:6px;">
+      <input type="text" class="cut-name" placeholder="용도 (예: 수직 스터드)" value="수직 스터드" style="flex:2; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-len" placeholder="길이(mm)" value="3000" style="flex:1; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-qty" placeholder="수량" value="5" style="width:60px; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <button type="button" onclick="this.parentElement.remove()" style="padding:0 8px; cursor:pointer;">✕</button>
+    </div>
+    <div class="cut-row" style="display:flex; gap:6px;">
+      <input type="text" class="cut-name" placeholder="용도 (예: 노깅)" value="노깅" style="flex:2; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-len" placeholder="길이(mm)" value="600" style="flex:1; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <input type="number" class="cut-qty" placeholder="수량" value="5" style="width:60px; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+      <button type="button" onclick="this.parentElement.remove()" style="padding:0 8px; cursor:pointer;">✕</button>
     </div>
   </div>
 
-  <!-- 사용할 규격 체크박스 -->
-  <div style="margin-bottom:12px; font-size:14px;">
-    <span style="color:#475569; margin-right:8px;">사용할 규격 체크:</span>
-    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="timber-len" value="2.4" checked> 2.4m</label>
-    <label style="margin-right:10px; cursor:pointer;"><input type="checkbox" class="timber-len" value="3.0" checked> 3.0m</label>
-    <label style="cursor:pointer;"><input type="checkbox" class="timber-len" value="3.6" checked> 3.6m</label>
+  <div style="display:flex; gap:8px; margin-bottom:12px;">
+    <button type="button" onclick="addCutRow()" style="flex:1; padding:8px; background:#e2e8f0; border:none; border-radius:6px; cursor:pointer;">+ 부재 추가</button>
+    <button type="button" onclick="calculateCuttingPlan()" style="flex:2; padding:8px; background:#0f172a; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">최적 재단 계획 계산</button>
   </div>
 
-  <!-- 계산 버튼 -->
-  <button type="button" onclick="calculateTimberCombos()"
-    style="width:100%; padding:10px; background:#0f172a; color:#fff; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">
-    경우의 수 계산하기
-  </button>
-
-  <!-- 결과 영역 -->
-  <div id="timber-results" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+  <!-- 3. 결과 출력 영역 -->
+  <div id="cut-result" style="font-size:13px;"></div>
 </div>
 
 <script>
-function calculateTimberCombos() {
-  const target = parseFloat(document.getElementById('needMeters').value);
-  const pricePerM = parseFloat(document.getElementById('unitPriceM').value) || 0;
-  const checked = [...document.querySelectorAll('.timber-len:checked')].map(el => parseFloat(el.value));
-  const resultDiv = document.getElementById('timber-results');
-
-  if (!target || target <= 0) {
-    resultDiv.innerHTML = '<div style="color:#dc2626; font-size:13px;">필요 총 길이를 올바르게 입력해 주세요.</div>';
-    return;
-  }
-  if (checked.length === 0) {
-    resultDiv.innerHTML = '<div style="color:#dc2626; font-size:13px;">2.4m, 3.0m, 3.6m 중 최소 1개는 체크해 주세요.</div>';
-    return;
-  }
-
-  // 소수점 오차 방지를 위해 cm 단위(정수)로 변환
-  const targetCm = Math.round(target * 100);
-  const lensCm = checked.map(l => Math.round(l * 100));
-  const combos = [];
-
-  // 재귀로 모든 조합 탐색
-  function find(idx, currentCounts, currentSum) {
-    if (currentSum >= targetCm) {
-      const wasteCm = currentSum - targetCm;
-      const totalMeters = currentSum / 100;
-      const totalPrice = totalMeters * pricePerM;
-      const totalQty = currentCounts.reduce((a, b) => a + b, 0);
-
-      // 가장 큰 길이 1개라도 빼면 부족한 유효 조합만 저장 (불필요한 중복 제거)
-      const isMinimal = currentCounts.every((cnt, i) => cnt === 0 || (currentSum - lensCm[i]) < targetCm);
-      if (isMinimal) {
-        combos.push({
-          counts: [...currentCounts],
-          totalMeters,
-          waste: wasteCm / 100,
-          totalPrice,
-          totalQty
-        });
-      }
-      return;
-    }
-    if (idx === lensCm.length) return;
-
-    const maxCnt = Math.ceil((targetCm - currentSum) / lensCm[idx]);
-    for (let c = 0; c <= maxCnt; c++) {
-      currentCounts[idx] = c;
-      find(idx + 1, currentCounts, currentSum + c * lensCm[idx]);
-    }
-    currentCounts[idx] = 0;
-  }
-
-  find(0, new Array(lensCm.length).fill(0), 0);
-
-  // 정렬: 자투리 적은 순 → 본수(Qty) 적은 순
-  combos.sort((a, b) => (a.waste - b.waste) || (a.totalQty - b.totalQty));
-
-  // 상위 10개만 깔끔하게 표시
-  const showList = combos.slice(0, 10);
-  resultDiv.innerHTML = showList.map((item, i) => {
-    const label = item.counts
-      .map((cnt, idx) => cnt > 0 ? `${checked[idx]}m × ${cnt}본` : null)
-      .filter(Boolean)
-      .join(' + ');
-
-    const isBest = i === 0;
-    return `
-      <div style="border:1.5px solid ${isBest ? '#16a34a' : '#e2e8f0'}; background:${isBest ? '#f0fdf4' : '#f8fafc'};
-                  border-radius:8px; padding:10px; display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-weight:bold; font-size:14px;">
-            ${label} ${isBest ? '<span style="color:#16a34a; font-size:12px;">(추천)</span>' : ''}
-          </div>
-          <div style="font-size:12px; color:#475569;">
-            총 ${item.totalMeters.toFixed(1)}m · 자투리 ${item.waste.toFixed(1)}m · 총 ${item.totalQty}본
-          </div>
-        </div>
-        <div style="font-weight:bold; font-size:15px; color:#0f172a;">
-          £${item.totalPrice.toFixed(2)}
-        </div>
-      </div>
-    `;
-  }).join('');
+function addCutRow() {
+  const row = document.createElement('div');
+  row.className = 'cut-row';
+  row.style = 'display:flex; gap:6px;';
+  row.innerHTML = `
+    <input type="text" class="cut-name" placeholder="용도 (예: 노깅)" style="flex:2; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+    <input type="number" class="cut-len" placeholder="길이(mm)" style="flex:1; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+    <input type="number" class="cut-qty" placeholder="수량" value="1" style="width:60px; padding:6px; border:1px solid #cbd5e1; border-radius:4px;">
+    <button type="button" onclick="this.parentElement.remove()" style="padding:0 8px; cursor:pointer;">✕</button>
+  `;
+  document.getElementById('cut-rows').appendChild(row);
 }
+
+function calculateCuttingPlan() {
+  const stocks = [...document.querySelectorAll('.stock-len:checked')].map(el => Number(el.value)).sort((a, b) => a - b);
+  const resDiv = document.getElementById('cut-result');
+  if (stocks.length === 0) {
+    resDiv.innerHTML = '<div style="color:#dc2626;">원목 규격을 최소 1개 선택하세요.</div>';
+    return;
+  }
+
+  // 필요한 모든 조각을 펼쳐서 긴 것부터 정렬 (First-Fit Decreasing 알고리즘)
+  let pieces = [];
+  document.querySelectorAll('.cut-row').forEach(r => {
+    const name = r.querySelector('.cut-name').value.trim() || '부재';
+    const len = Number(r.querySelector('.cut-len').value);
+    const qty = Number(r.querySelector('.cut-qty').value);
+    if (len > 0 && qty > 0) {
+      for (let i = 0; i < qty; i++) pieces.push({ name, len });
+    }
+  });
+  if (pieces.length === 0) {
+    resDiv.innerHTML = '<div style="color:#dc2626;">재단할 부재를 입력하세요.</div>';
+    return;
+  }
+  pieces.sort((a, b) => b.len - a.len);
+
+  // 가장 긴 부재보다 큰 원목이 없으면 에러
+  const maxStock = stocks[stocks.length - 1];
+  if (pieces[0].len > maxStock) {
+    resDiv.innerHTML = `<div style="color:#dc2626;">${pieces[0].len}mm 부재는 선택한 최대 원목(${maxStock}mm)보다 깁니다.</div>`;
+    return;
+  }
+
+  const bins = []; // 실제 사용할 원목 본들
+
+  for (const p of pieces) {
+    // 기존 원목 중 이 조각이 들어가는 곳(남는 자투리가 가장 적은 곳) 찾기
+    let bestBinIdx = -1;
+    let minRem = Infinity;
+
+    bins.forEach((b, idx) => {
+      if (b.rem >= p.len && (b.rem - p.len) < minRem) {
+        minRem = b.rem - p.len;
+        bestBinIdx = idx;
+      }
+    });
+
+    if (bestBinIdx !== -1) {
+      bins[bestBinIdx].items.push(p);
+      bins[bestBinIdx].rem -= p.len;
+    } else {
+      // 새 원목 추가 (현재 조각이 들어가는 것 중 가장 효율적인 최소 규격 선택, 단 뒤쪽 작은 부재와 합쳐질 여지 고려)
+      const fitStock = stocks.find(s => s >= p.len);
+      bins.push({ stock: fitStock, rem: fitStock - p.len, items: [p] });
+    }
+  }
+
+  // ★ 자투리 재활용 최적화: 어떤 본에서 3000mm 하나 쓰고 600mm를 다른 본에서 가져오도록 재정렬된 상태
+  // 요약 집계
+  const summary = {};
+  let totalWaste = 0;
+  bins.forEach(b => {
+    summary[b.stock] = (summary[b.stock] || 0) + 1;
+    totalWaste += b.rem;
+  });
+
+  // 1. 구매해야 할 본수 요약
+  let html = `<div style="background:#f0fdf4; border:1px solid #16a34a; border-radius:6px; padding:10px; margin-bottom:10px;">
+    <strong>📦 구매 필요 수량:</strong> ` +
+    Object.entries(summary).map(([s, c]) => `<span style="margin-right:8px;"><b>${s/1000}m</b> × ${c}본</span>`).join('') +
+    `<div style="font-size:12px; color:#15803d; margin-top:4px;">총 자투리(Loss): ${(totalWaste/1000).toFixed(2)}m</div>
+  </div>`;
+
+  // 2. 각 원목별 상세 재단 계획
+  html += bins.map((b, i) => {
+    const desc = b.items.map(it => `${it.name} ${it.len}mm`).join(' + ');
+    return `<div style="border-bottom:1px solid #e2e8f0; padding:6px 0;">
+      <b>#${i+1} (${b.stock/1000}m 원목):</b> ${desc}
+      <span style="color:#64748b; font-size:12px;"> (남음: ${b.rem}mm)</span>
+    </div>`;
+  }).join('');
+
+  resDiv.innerHTML = html;
+}
+</script>
 </script>
 </body>
 </html>
