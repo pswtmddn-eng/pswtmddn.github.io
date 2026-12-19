@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Site Tool Tracker | JOI CONSTRUCTION LTD</title>
+  <title>Site Tool Tracker | JOI MATE</title>
   <style>
     :root {
       --bg-base: #0b0f14;
@@ -40,7 +40,6 @@
       flex-direction: column;
     }
 
-    /* Top Bar */
     .topbar {
       background-color: rgba(18, 24, 32, 0.94);
       backdrop-filter: blur(8px);
@@ -111,7 +110,6 @@
       margin-bottom: 0.6rem;
     }
 
-    /* Site Selector Bar */
     .site-bar {
       display: flex;
       flex-wrap: wrap;
@@ -137,7 +135,6 @@
       color: var(--accent);
     }
 
-    /* Category Grid */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -187,7 +184,6 @@
     .cat-name { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 0.25rem; }
     .cat-meta { font-size: 0.78rem; color: var(--text-muted); }
 
-    /* Tool List View */
     .list-header {
       display: flex;
       flex-wrap: wrap;
@@ -288,7 +284,6 @@
       background: var(--red-soft);
     }
 
-    /* Modals */
     .picker-backdrop {
       position: fixed;
       inset: 0;
@@ -385,7 +380,7 @@
       <a href="./index.html" class="back-btn">&larr; Hub</a>
       <div>
         <div class="page-title">SITE TOOL TRACKER</div>
-        <div class="page-sub">JOI CONSTRUCTION LTD</div>
+        <div class="page-sub">JOI MATE &middot; MOD-01</div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -396,17 +391,14 @@
   </header>
 
   <main>
-    <!-- Step 1: Select Site -->
     <div class="section-label">1. Select Site / Van</div>
     <div class="site-bar" id="siteBar"></div>
 
-    <!-- Step 2: Big Categories View -->
     <section id="categoryView">
       <div class="section-label">2. Select Category</div>
       <div class="cat-grid" id="catGrid"></div>
     </section>
 
-    <!-- Step 3: Tools inside Category -->
     <section id="toolsView" class="hidden">
       <div class="list-header">
         <div class="list-title-row">
@@ -419,7 +411,6 @@
     </section>
   </main>
 
-  <!-- Touch Quantity Picker Modal -->
   <div class="picker-backdrop" id="pickerBackdrop">
     <div class="picker-box">
       <div class="picker-title" id="pickerToolName">IMPACT DRILL</div>
@@ -431,7 +422,6 @@
     </div>
   </div>
 
-  <!-- Add New Tool Modal -->
   <div class="picker-backdrop" id="addModalBackdrop">
     <div class="picker-box">
       <div class="picker-title">Add New Tool</div>
@@ -713,7 +703,6 @@
       pickerTargetIdx = null;
     }
 
-    // Add Tool Modal Logic
     document.getElementById('newToolCat').innerHTML = CAT_LIST.map(c => `<option value="${c}">${c}</option>`).join('');
     document.getElementById('newToolQty').innerHTML = QUICK_NUMS.map(n => `<option value="${n}">${n}</option>`).join('');
 
