@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qty Check | JOI MATE</title>
+  <style>
+    :root {
+      --bg-base: #0b0f14; --bg-panel: #121820; --border: #232d3b;
+      --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
+      --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background-color: var(--bg-base);
+      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
+    }
+    .topbar {
+      background: rgba(18,24,32,0.94); border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem; display: flex; align-items: center; gap: 1rem; position: sticky; top: 0;
+    }
+    .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    main { flex: 1; max-width: 960px; width: 100%; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.4rem; }
+    p.desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.4rem; display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .badge { align-self: flex-start; font-size: 0.65rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(245,158,11,0.3); padding: 0.18rem 0.45rem; border-radius: 4px; text-transform: uppercase; }
+    .card h2 { font-size: 1.05rem; font-weight: 800; }
+    .card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="./index.html" class="back-btn">&larr; Hub</a>
+    <div>
+      <div class="page-title">QTY CHECK</div>
+      <div class="page-sub">MOD-04 &middot; JOI MATE</div>
+    </div>
+  </header>
+  <main>
+    <h1>Material Quantity Calculator</h1>
+    <p class="desc">Area-based calculators for site works. Detailed formulas will be added in the next step.</p>
+    <div class="grid">
+      <div class="card"><span class="badge">Coming Soon</span><h2>TIMBER</h2><p>Stud wall, joists, and decking timber quantities by area or run length.</p></div>
+      <div class="card"><span class="badge">Coming Soon</span><h2>CEMENT &amp; BALLAST</h2><p>Concrete mix ratios (1:4 / 1:6) based on length, width, and depth.</p></div>
+      <div class="card"><span class="badge">Coming Soon</span><h2>CEMENT &amp; BUILDING SAND</h2><p>Mortar and screed calculations for brickwork and rendering.</p></div>
+      <div class="card"><span class="badge">Coming Soon</span><h2>TILE WORK</h2><p>Tile count (with wastage %), adhesive bags, and grout coverage.</p></div>
+      <div class="card"><span class="badge">Coming Soon</span><h2>PLASTERBOARD WORK</h2><p>2400x1200mm board count, drywall screws, and joint tape/compound.</p></div>
+    </div>
+  </main>
+</body>
+</html>
