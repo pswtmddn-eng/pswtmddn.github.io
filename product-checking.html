@@ -70,7 +70,8 @@
       <div class="form-grid">
         <div class="field">
           <label for="pName">Product Name / Spec</label>
-          <input type="text" id="pName" placeholder="e.g. CT1 White 290ml">
+          <input type="text" id="pName" list="productSuggestions" placeholder="e.g. CT1 White 290ml" autocomplete="off">
+          <datalist id="productSuggestions"></datalist>
         </div>
         <div class="field">
           <label for="pLawsons">LAWSONS (£)</label>
@@ -131,7 +132,13 @@
       return `${content}<a class="ext-link" target="_blank" href="${url}" title="Check live price">↗</a>`;
     }
 
+    function updateSuggestions() {
+      const dl = document.getElementById('productSuggestions');
+      dl.innerHTML = rows.map(r => `<option value="${r.name.replace(/"/g, '&quot;')}"></option>`).join('');
+    }
+
     function render() {
+      updateSuggestions();
       const f = document.getElementById('searchBar').value.trim().toLowerCase();
       const body = document.getElementById('tableBody');
       const filtered = rows
@@ -174,16 +181,36 @@
       return v === '' ? null : parseFloat(v);
     };
 
+    document.getElementById('pName').addEventListener('input', (e) => {
+      const val = e.target.value.trim().toLowerCase();
+      const existing = rows.find(r => r.name.toLowerCase() === val);
+      if (existing) {
+        document.getElementById('pLawsons').value = existing.lawsons ?? '';
+        document.getElementById('pMgn').value = existing.mgn ?? '';
+        document.getElementById('pScrewfix').value = existing.screwfix ?? '';
+        document.getElementById('pToolstation').value = existing.toolstation ?? '';
+      }
+    });
+
     document.getElementById('saveBtn').addEventListener('click', () => {
       const name = document.getElementById('pName').value.trim();
       if (!name) return;
-      rows.unshift({
+
+      const newData = {
         name,
         lawsons: parseNum('pLawsons'),
         mgn: parseNum('pMgn'),
         screwfix: parseNum('pScrewfix'),
         toolstation: parseNum('pToolstation')
-      });
+      };
+
+      const existingIdx = rows.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
+      if (existingIdx !== -1) {
+        rows[existingIdx] = newData;
+      } else {
+        rows.unshift(newData);
+      }
+
       ['pName','pLawsons','pMgn','pScrewfix','pToolstation'].forEach(id => document.getElementById(id).value = '');
       save(); render();
     });
