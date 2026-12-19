@@ -13,6 +13,7 @@
       --border: #232d3b;
       --accent: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.12);
       --text-primary: #f8fafc;
@@ -99,6 +100,131 @@
       width: 100%;
       margin: 0 auto;
       padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Global Tool Finder Panel */
+    .global-search-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .global-search-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .global-search-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .global-search-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.7rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .global-search-input:focus { border-color: var(--accent); }
+
+    .global-results {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .global-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .global-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .global-tool-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .global-tool-cat {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .global-total-badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    .site-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .site-chip {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-chip strong {
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .site-chip.zero {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+      opacity: 0.55;
+    }
+
+    .site-chip.zero strong {
+      color: var(--text-muted);
+    }
+
+    .no-stock {
+      font-size: 0.8rem;
+      color: var(--text-muted);
     }
 
     .section-label {
@@ -391,7 +517,24 @@
   </header>
 
   <main>
-    <div class="section-label">1. Select Site / Van</div>
+    <!-- Global Tool Finder (All Sites Breakdown) -->
+    <section class="global-search-panel">
+      <div class="global-search-label">
+        <span>🔍 Quick Tool Finder (All Sites &amp; Vans)</span>
+        <span id="globalClearBtn" class="hidden" style="cursor:pointer;color:var(--text-secondary);">Clear ✕</span>
+      </div>
+      <div class="global-search-row">
+        <input
+          type="text"
+          id="globalSearchInput"
+          class="global-search-input"
+          placeholder="Type any tool (e.g. IMPACT DRILL, GRINDER, LADDER, SHOVEL)..."
+        >
+      </div>
+      <div id="globalResults" class="global-results hidden"></div>
+    </section>
+
+    <div class="section-label">1. Select Site / Van to Update</div>
     <div class="site-bar" id="siteBar"></div>
 
     <section id="categoryView">
@@ -405,7 +548,7 @@
           <button class="btn" id="backToCatsBtn">&larr; Categories</button>
           <h2 id="activeCatTitle" style="font-size:1.25rem;font-weight:800;letter-spacing:0.04em;">POWER TOOLS</h2>
         </div>
-        <input type="text" id="searchInput" class="search-input" placeholder="Search tool name...">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search in this category...">
       </div>
       <div class="tool-list" id="toolList"></div>
     </section>
@@ -590,6 +733,57 @@
       return arr.reduce((a, b) => a + (Number(b) || 0), 0);
     }
 
+    /* Global Tool Finder Logic */
+    function renderGlobalSearch() {
+      const input = document.getElementById('globalSearchInput');
+      const resultsBox = document.getElementById('globalResults');
+      const clearBtn = document.getElementById('globalClearBtn');
+      const q = input.value.trim().toLowerCase();
+
+      if (!q) {
+        resultsBox.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      resultsBox.classList.remove('hidden');
+
+      const matched = items.filter(i => i.name.toLowerCase().includes(q) || i.cat.toLowerCase().includes(q));
+      if (matched.length === 0) {
+        resultsBox.innerHTML = `<div class="no-stock">No tools matching "${input.value.trim()}" found.</div>`;
+        return;
+      }
+
+      resultsBox.innerHTML = matched.map(item => {
+        const total = sumArray(item.q);
+        const chips = SITES.map((site, sIdx) => {
+          const count = Number(item.q[sIdx]) || 0;
+          return `<span class="site-chip ${count === 0 ? 'zero' : ''}">${site} <strong>${count}</strong></span>`;
+        }).join('');
+
+        return `
+          <div class="global-card">
+            <div class="global-card-head">
+              <div>
+                <span class="global-tool-name">${item.name}</span>
+                <span class="global-tool-cat">${item.cat}</span>
+              </div>
+              <span class="global-total-badge">TOTAL: ${total}</span>
+            </div>
+            <div class="site-chip-grid">${chips}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('globalSearchInput').addEventListener('input', renderGlobalSearch);
+    document.getElementById('globalClearBtn').addEventListener('click', () => {
+      document.getElementById('globalSearchInput').value = '';
+      renderGlobalSearch();
+    });
+
     function renderSiteBar() {
       document.getElementById('siteBar').innerHTML = SITES.map((s, idx) => `
         <button class="site-pill ${idx === activeSiteIdx ? 'active' : ''}" onclick="selectSite(${idx})">
@@ -651,6 +845,7 @@
 
     function render() {
       renderSiteBar();
+      renderGlobalSearch();
       const catView = document.getElementById('categoryView');
       const toolsView = document.getElementById('toolsView');
       if (activeCat === null) {
