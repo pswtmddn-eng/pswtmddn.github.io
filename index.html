@@ -3,206 +3,238 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JOI CONSTRUCTION LTD</title>
+  <title>JOI CONSTRUCTION LTD | Site Operations</title>
   <style>
     :root {
-      --bg-dark: #0f1319;
-      --card-bg: #161b22;
-      --card-hover: #1c222b;
-      --joi-orange: #f59e0b;
-      --joi-orange-glow: rgba(245, 158, 11, 0.15);
-      --text-main: #f3f4f6;
-      --text-muted: #94a3b8;
-      --border: #262c36;
+      --bg-base: #0b0f14;
+      --bg-panel: #121820;
+      --bg-panel-hover: #18202b;
+      --border: #232d3b;
+      --border-strong: #334155;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --green: #10b981;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text-primary);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Hero / Header */
-    header {
-      padding: 3.5rem 1.5rem 2.5rem;
-      text-align: center;
-      background: radial-gradient(circle at 50% 30%, #1e2634 0%, var(--bg-dark) 70%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+    /* Top Operational Bar */
+    .topbar {
+      height: 68px;
+      background-color: rgba(18, 24, 32, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--joi-orange);
-      border: 1px solid var(--joi-orange);
-      border-radius: 9999px;
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      background-color: var(--joi-orange-glow);
-    }
-
-    /* Logo Frame */
-    .logo-wrapper {
-      background-color: #ffffff;
-      padding: 1rem 1.25rem 0.75rem;
-      border-radius: 12px;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
-      display: inline-flex;
-      justify-content: center;
+      padding: 0 2rem;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    .logo-img {
-      max-width: 170px;
-      width: 100%;
-      height: auto;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-box {
+      background: #ffffff;
+      padding: 4px 6px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+    }
+
+    .logo-box img {
+      height: 100%;
+      width: auto;
       display: block;
     }
 
-    h1 {
-      font-size: clamp(1.8rem, 4.5vw, 2.75rem);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-main);
+    .brand-text {
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Cards Grid (2 Columns Centered) */
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.7rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 4px;
+      color: var(--green);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Main Workspace */
     main {
       flex: 1;
-      max-width: 820px;
+      max-width: 1080px;
       width: 100%;
       margin: 0 auto;
       padding: 3.5rem 1.5rem 4rem;
     }
 
-    .nav-grid {
+    .workspace-header {
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .workspace-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .workspace-header h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .workspace-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Module Grid */
+    .module-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
       gap: 1.5rem;
     }
 
-    .card {
-      background-color: var(--card-bg);
+    .module-card {
+      background-color: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2.2rem 1.8rem;
+      border-radius: 8px;
+      padding: 2rem;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 220px;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      background-color: var(--card-hover);
-      border-color: var(--joi-orange);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    .module-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--border-strong);
+      transition: background-color 0.18s ease;
     }
 
-    .card-num {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--joi-orange);
-      letter-spacing: 0.1em;
-      margin-bottom: 0.75rem;
+    .module-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--bg-panel-hover);
+      border-color: var(--accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .card h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.75rem;
-      color: #ffffff;
+    .module-card:hover::before {
+      background-color: var(--accent);
     }
 
-    .card p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.55;
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
     }
 
-    .card-arrow {
-      margin-top: 1.75rem;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--joi-orange);
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.25);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      color: var(--accent);
     }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      font-size: 0.8rem;
-      color: #64748b;
-      letter-spacing: 0.04em;
-      border-top: 1px solid var(--border);
+    .module-meta {
+      text-align: right;
     }
-  </style>
-</head>
-<body>
 
-  <header>
-    <div class="badge">Site Operations Portal</div>
-    <div class="logo-wrapper">
-      <img 
-        src="./logo.jpg" 
-        alt="JOI Construction Logo" 
-        class="logo-img"
-      />
-    </div>
-    <h1>JOI CONSTRUCTION LTD</h1>
-  </header>
-
-  <main>
-    <div class="nav-grid">
-      <!-- 01. SITE TOOL TRACKER -->
-      <a href="./site-tool-tracker.html" class="card">
-        <div>
-          <div class="card-num">01</div>
-          <h2>SITE TOOL TRACKER</h2>
-          <p>Track site tools, equipment assignments, locations, and maintenance status across active projects.</p>
-        </div>
-        <div class="card-arrow">Open Tracker &rarr;</div>
-      </a>
-
-      <!-- 02. PRODUCT CHECKING -->
-      <a href="./product-checking.html" class="card">
-        <div>
-          <div class="card-num">02</div>
-          <h2>PRODUCT CHECKING</h2>
-          <p>Verify material specs, compare supplier quotes, and check pricing against past invoices.</p>
-        </div>
-        <div class="card-arrow">Open Checker &rarr;</div>
-      </a>
-    </div>
-  </main>
-
-  <footer>
-    &copy; 2026 JOI CONSTRUCTION LTD. All rights reserved.
-  </footer>
-
-</body>
-</html>
+    .module-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom
