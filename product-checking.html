@@ -9,8 +9,7 @@
       --bg-base: #0b0f14; --bg-panel: #121820; --bg-input: #0e1319;
       --border: #232d3b; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
       --green: #10b981; --green-soft: rgba(16, 185, 129, 0.14);
-      --red: #ef4444; --text-primary: #f8fafc;
-      --text-secondary: #94a3b8; --text-muted: #64748b;
+      --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -19,7 +18,7 @@
       background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
     }
     .topbar {
-      background: rgba(18,24,32,0.94); border-bottom: 1px solid var(--border);
+      background: rgba(18,24,32,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
       padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20;
     }
     .topbar-left { display: flex; align-items: center; gap: 1rem; }
@@ -27,30 +26,51 @@
     .back-btn:hover { border-color: var(--accent); color: var(--accent); }
     .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
     .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
-    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
-    .panel-title { font-size: 0.76rem; font-weight: 800; color: var(--text-secondary); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.9rem; }
-    .form-grid { display: grid; grid-template-columns: 2fr repeat(4, 1fr) auto; gap: 0.6rem; align-items: end; }
-    @media (max-width: 860px) { .form-grid { grid-template-columns: 1fr 1fr; } }
-    .field label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; }
-    .field input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.58rem 0.7rem; border-radius: 6px; font-size: 0.86rem; outline: none; }
-    .field input:focus { border-color: var(--accent); }
-    .btn { padding: 0.58rem 0.95rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn { padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
     .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
-    .search-bar { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.65rem 0.9rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 0.9rem; outline: none; }
-    .search-bar:focus { border-color: var(--accent); }
+
+    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
+
+    /* Search Hero */
+    .search-panel {
+      background: var(--bg-panel); border: 1px solid var(--accent); border-radius: 10px;
+      padding: 1.15rem 1.25rem; margin-bottom: 1.25rem;
+    }
+    .search-label { font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.55rem; display: block; }
+    .search-input {
+      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
+      padding: 0.8rem 1rem; border-radius: 8px; font-size: 1rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* Category Pills */
+    .cat-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .cat-pill {
+      padding: 0.42rem 0.8rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-input); color: var(--text-secondary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-pill:hover { border-color: var(--accent); color: var(--text-primary); }
+    .cat-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Table */
+    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .table-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 0.76rem; color: var(--text-muted); font-weight: 700; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; min-width: 780px; }
-    thead th { text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.8rem 0.85rem; background: #0e1319; border-bottom: 1px solid var(--border); }
-    tbody td { padding: 0.8rem 0.85rem; font-size: 0.86rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table { width: 100%; border-collapse: collapse; min-width: 740px; }
+    thead th { text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.8rem 0.9rem; background: #0e1319; border-bottom: 1px solid var(--border); }
+    tbody td { padding: 0.85rem 0.9rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
     tbody tr:last-child td { border-bottom: none; }
-    .best-price { color: var(--green); font-weight: 800; background: var(--green-soft); border-radius: 5px; padding: 0.25rem 0.5rem; display: inline-block; }
-    .ext-link { color: var(--text-muted); text-decoration: none; font-size: 0.72rem; margin-left: 0.35rem; }
-    .ext-link:hover { color: var(--accent); }
-    .del-btn { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-weight: 700; }
-    .del-btn:hover { color: var(--red); }
+    .cat-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; color: var(--text-muted); background: var(--bg-input); border: 1px solid var(--border); padding: 0.12rem 0.4rem; border-radius: 4px; margin-top: 0.25rem; }
+    .best-price { color: var(--green); font-weight: 800; background: var(--green-soft); border-radius: 5px; padding: 0.25rem 0.55rem; display: inline-block; }
+    .live-btn {
+      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.38rem 0.65rem;
+      border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-secondary); text-decoration: none; font-size: 0.76rem; font-weight: 700;
+    }
+    .live-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .date-sub { display: block; font-size: 0.68rem; color: var(--text-muted); margin-top: 0.2rem; }
   </style>
 </head>
 <body>
@@ -62,40 +82,24 @@
         <div class="page-sub">JOI MATE &middot; MOD-02</div>
       </div>
     </div>
+    <div>
+      <input type="file" id="csvInput" accept=".csv" style="display:none;">
+      <button class="btn btn-primary" onclick="document.getElementById('csvInput').click()">Import Invoice CSV</button>
+    </div>
   </header>
 
   <main>
-    <div class="panel">
-      <div class="panel-title">Add / Update Product Price Comparison</div>
-      <div class="form-grid">
-        <div class="field">
-          <label for="pName">Product Name / Spec</label>
-          <input type="text" id="pName" list="productSuggestions" placeholder="e.g. CT1 White 290ml" autocomplete="off">
-          <datalist id="productSuggestions"></datalist>
-        </div>
-        <div class="field">
-          <label for="pLawsons">LAWSONS (£)</label>
-          <input type="number" step="0.01" id="pLawsons" placeholder="0.00">
-        </div>
-        <div class="field">
-          <label for="pMgn">MGN (£)</label>
-          <input type="number" step="0.01" id="pMgn" placeholder="0.00">
-        </div>
-        <div class="field">
-          <label for="pScrewfix">Screwfix (£)</label>
-          <input type="number" step="0.01" id="pScrewfix" placeholder="0.00">
-        </div>
-        <div class="field">
-          <label for="pToolstation">Toolstation (£)</label>
-          <input type="number" step="0.01" id="pToolstation" placeholder="0.00">
-        </div>
-        <button class="btn btn-primary" id="saveBtn">Save</button>
-      </div>
+    <div class="search-panel">
+      <label class="search-label" for="searchInput">🔍 Quick Product Search (just type a keyword)</label>
+      <input type="text" id="searchInput" class="search-input" placeholder="e.g. DRILL, CT1, PLASTER, TIMBER, TAPE, SCREW, PIPE..." autofocus>
+      <div class="cat-bar" id="catBar"></div>
     </div>
 
     <div class="panel">
-      <div class="panel-title">4-Supplier Price Table (Lowest Price Highlighted)</div>
-      <input type="text" class="search-bar" id="searchBar" placeholder="Search saved products...">
+      <div class="table-meta">
+        <span id="countText">Showing 0 items</span>
+        <span>LAWSONS &amp; MGN: Invoice Ex. VAT &middot; Screwfix &amp; Toolstation: Live Link</span>
+      </div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -103,10 +107,9 @@
               <th>Product</th>
               <th>LAWSONS</th>
               <th>MGN</th>
+              <th>Best (Account)</th>
               <th>Screwfix</th>
               <th>Toolstation</th>
-              <th>Best</th>
-              <th></th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -116,107 +119,125 @@
   </main>
 
   <script>
-    const KEY = 'joi_compare_prices_v1';
-    const DEFAULTS = [
-      { name: 'Gyproc Plasterboard 12.5mm 2400x1200', lawsons: 9.60, mgn: 9.85, screwfix: 10.20, toolstation: 10.10 },
-      { name: 'CLS Timber 3x2 (38x63mm) 2.4m', lawsons: 3.40, mgn: 3.35, screwfix: null, toolstation: null },
-      { name: 'CT1 Sealant White 290ml', lawsons: 11.20, mgn: null, screwfix: 12.49, toolstation: 12.25 }
+    const KEY = 'joi_price_catalog_v2';
+    const CATEGORIES = ['ALL', 'TIMBER & BOARD', 'FIXINGS & SEALANTS', 'PLUMBING', 'TILING', 'ELECTRIC', 'TOOLS & SITE'];
+
+    // Master catalog built from common site materials (update anytime via CSV or invoices)
+    const DEFAULT_CATALOG = [
+      { cat: 'TIMBER & BOARD', name: 'Gyproc Plasterboard 12.5mm 2400x1200', lawsons: 9.60, lDate: '2026-11', mgn: 9.85, mDate: '2026-10' },
+      { cat: 'TIMBER & BOARD', name: 'CLS Timber 3x2 (38x63mm) 2.4m', lawsons: 3.40, lDate: '2026-12', mgn: 3.35, mDate: '2026-11' },
+      { cat: 'TIMBER & BOARD', name: 'CLS Timber 4x2 (38x89mm) 2.4m', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'FIXINGS & SEALANTS', name: 'CT1 Sealant White 290ml', lawsons: 11.20, lDate: '2026-12', mgn: null, mDate: '' },
+      { cat: 'FIXINGS & SEALANTS', name: 'CT1 Sealant Clear 290ml', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Masking Tape 50mm x 50m', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'FIXINGS & SEALANTS', name: 'Drywall Screws 32mm (Box 1000)', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'PLUMBING', name: '22mm Copper Pipe 3m', lawsons: null, lDate: '', mgn: 15.80, mDate: '2026-11' },
+      { cat: 'PLUMBING', name: '15mm Copper Pipe 3m', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'TILING', name: 'Tile Adhesive Fast Set 20kg', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'TILING', name: 'Tile Adhesive Slow Set 20kg', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'TOOLS & SITE', name: 'Makita Impact Drill 18V', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'TOOLS & SITE', name: 'Makita Combi Drill 18V', lawsons: null, lDate: '', mgn: null, mDate: '' },
+      { cat: 'TOOLS & SITE', name: 'SDS Plus Hammer Drill', lawsons: null, lDate: '', mgn: null, mDate: '' }
     ];
 
-    let rows = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULTS;
-    function save() { localStorage.setItem(KEY, JSON.stringify(rows)); }
+    let catalog = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT_CATALOG;
+    let activeCat = 'ALL';
 
-    function formatCell(val, isBest, url) {
-      const priceText = val !== null && !isNaN(val) ? `£${Number(val).toFixed(2)}` : '-';
-      const content = isBest && val !== null ? `<span class="best-price">${priceText}</span>` : priceText;
-      return `${content}<a class="ext-link" target="_blank" href="${url}" title="Check live price">↗</a>`;
+    function save() { localStorage.setItem(KEY, JSON.stringify(catalog)); }
+
+    function renderCats() {
+      document.getElementById('catBar').innerHTML = CATEGORIES.map(c => `
+        <button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
+      `).join('');
     }
 
-    function updateSuggestions() {
-      const dl = document.getElementById('productSuggestions');
-      dl.innerHTML = rows.map(r => `<option value="${r.name.replace(/"/g, '&quot;')}"></option>`).join('');
-    }
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = catalog.filter(item => {
+        const matchCat = activeCat === 'ALL' || item.cat === activeCat;
+        const matchQ = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
 
-    function render() {
-      updateSuggestions();
-      const f = document.getElementById('searchBar').value.trim().toLowerCase();
+      document.getElementById('countText').textContent = `Showing ${filtered.length} of ${catalog.length} items`;
+
       const body = document.getElementById('tableBody');
-      const filtered = rows
-        .map((r, i) => ({ r, i }))
-        .filter(({ r }) => !f || r.name.toLowerCase().includes(f));
+      if (filtered.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:2rem;">No matching products found.</td></tr>`;
+        return;
+      }
 
-      body.innerHTML = filtered.map(({ r, i }) => {
-        const prices = [
-          { sup: 'LAWSONS', val: r.lawsons },
-          { sup: 'MGN', val: r.mgn },
-          { sup: 'Screwfix', val: r.screwfix },
-          { sup: 'Toolstation', val: r.toolstation }
-        ].filter(p => p.val !== null && !isNaN(p.val) && p.val > 0);
+      body.innerHTML = filtered.map(r => {
+        const hasL = r.lawsons !== null && !isNaN(r.lawsons);
+        const hasM = r.mgn !== null && !isNaN(r.mgn);
+        let best = '-';
+        let lBest = false, mBest = false;
+        if (hasL && hasM) {
+          if (r.lawsons <= r.mgn) { best = 'LAWSONS'; lBest = true; }
+          else { best = 'MGN'; mBest = true; }
+        } else if (hasL) { best = 'LAWSONS'; lBest = true; }
+        else if (hasM) { best = 'MGN'; mBest = true; }
 
-        const minVal = prices.length ? Math.min(...prices.map(p => p.val)) : null;
-        const bestSup = prices.length ? prices.find(p => p.val === minVal).sup : '-';
-        const q = encodeURIComponent(r.name);
-
+        const qEnc = encodeURIComponent(r.name);
         return `
           <tr>
-            <td><strong>${r.name}</strong></td>
-            <td>${formatCell(r.lawsons, r.lawsons === minVal, `https://www.lawsons.co.uk/catalogsearch/result/?q=${q}`)}</td>
-            <td>${formatCell(r.mgn, r.mgn === minVal, `https://www.mgnbuildersmerchants.co.uk/catalogsearch/result/?q=${q}`)}</td>
-            <td>${formatCell(r.screwfix, r.screwfix === minVal, `https://www.screwfix.com/search?search=${q}`)}</td>
-            <td>${formatCell(r.toolstation, r.toolstation === minVal, `https://www.toolstation.com/search?q=${q}`)}</td>
-            <td><strong style="color:#10b981;">${bestSup}</strong></td>
-            <td><button class="del-btn" onclick="delRow(${i})">&#10005;</button></td>
+            <td>
+              <strong>${r.name}</strong><br>
+              <span class="cat-tag">${r.cat}</span>
+            </td>
+            <td>
+              ${hasL ? (lBest ? `<span class="best-price">£${Number(r.lawsons).toFixed(2)}</span>` : `£${Number(r.lawsons).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
+              ${r.lDate ? `<span class="date-sub">${r.lDate}</span>` : ''}
+            </td>
+            <td>
+              ${hasM ? (mBest ? `<span class="best-price">£${Number(r.mgn).toFixed(2)}</span>` : `£${Number(r.mgn).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
+              ${r.mDate ? `<span class="date-sub">${r.mDate}</span>` : ''}
+            </td>
+            <td><strong style="color:${best === '-' ? '#64748b' : '#10b981'};">${best}</strong></td>
+            <td><a class="live-btn" target="_blank" href="https://www.screwfix.com/search?search=${qEnc}">Check ↗</a></td>
+            <td><a class="live-btn" target="_blank" href="https://www.toolstation.com/search?q=${qEnc}">Check ↗</a></td>
           </tr>
         `;
       }).join('');
     }
 
-    window.delRow = (i) => {
-      if (!confirm('Delete this item?')) return;
-      rows.splice(i, 1); save(); render();
-    };
+    window.setCat = (c) => { activeCat = c; renderCats(); renderTable(); };
+    document.getElementById('searchInput').addEventListener('input', renderTable);
 
-    const parseNum = (id) => {
-      const v = document.getElementById(id).value.trim();
-      return v === '' ? null : parseFloat(v);
-    };
+    // Import CSV to auto-update LAWSONS / MGN prices
+    // Expected CSV columns: CATEGORY, PRODUCT, SUPPLIER (LAWSONS/MGN), PRICE, DATE
+    document.getElementById('csvInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const lines = ev.target.result.split(/\r?\n/).filter(l => l.trim());
+        let updated = 0;
+        lines.slice(1).forEach(line => {
+          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+          if (cols.length < 4) return;
+          const [cat, name, sup, priceStr, dateStr] = cols;
+          const price = parseFloat(priceStr);
+          if (!name || isNaN(price)) return;
 
-    document.getElementById('pName').addEventListener('input', (e) => {
-      const val = e.target.value.trim().toLowerCase();
-      const existing = rows.find(r => r.name.toLowerCase() === val);
-      if (existing) {
-        document.getElementById('pLawsons').value = existing.lawsons ?? '';
-        document.getElementById('pMgn').value = existing.mgn ?? '';
-        document.getElementById('pScrewfix').value = existing.screwfix ?? '';
-        document.getElementById('pToolstation').value = existing.toolstation ?? '';
-      }
-    });
-
-    document.getElementById('saveBtn').addEventListener('click', () => {
-      const name = document.getElementById('pName').value.trim();
-      if (!name) return;
-
-      const newData = {
-        name,
-        lawsons: parseNum('pLawsons'),
-        mgn: parseNum('pMgn'),
-        screwfix: parseNum('pScrewfix'),
-        toolstation: parseNum('pToolstation')
+          let item = catalog.find(i => i.name.toLowerCase() === name.toLowerCase());
+          if (!item) {
+            item = { cat: (cat || 'TOOLS & SITE').toUpperCase(), name, lawsons: null, lDate: '', mgn: null, mDate: '' };
+            catalog.push(item);
+          }
+          if (sup.toUpperCase().includes('LAWSON')) { item.lawsons = price; item.lDate = dateStr || ''; }
+          if (sup.toUpperCase().includes('MGN')) { item.mgn = price; item.mDate = dateStr || ''; }
+          updated++;
+        });
+        save(); renderTable();
+        alert(`Updated ${updated} invoice price entries.`);
+        e.target.value = '';
       };
-
-      const existingIdx = rows.findIndex(r => r.name.toLowerCase() === name.toLowerCase());
-      if (existingIdx !== -1) {
-        rows[existingIdx] = newData;
-      } else {
-        rows.unshift(newData);
-      }
-
-      ['pName','pLawsons','pMgn','pScrewfix','pToolstation'].forEach(id => document.getElementById(id).value = '');
-      save(); render();
+      reader.readAsText(file);
     });
 
-    document.getElementById('searchBar').addEventListener('input', render);
-    render();
+    renderCats();
+    renderTable();
   </script>
 </body>
 </html>
