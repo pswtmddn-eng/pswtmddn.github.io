@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Tool Tracker | JOI CONSTRUCTION LTD</title>
+  <style>
+    :root {
+      --bg-base: #0b0f14;
+      --bg-panel: #121820;
+      --bg-panel-hover: #18202b;
+      --bg-input: #0e1319;
+      --border: #232d3b;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.12);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background-color: rgba(18, 24, 32, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-base);
+      cursor: pointer;
+    }
+
+    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
+    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .topbar-actions { display: flex; gap: 0.5rem; }
+
+    .btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-primary);
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background-color: var(--accent); border-color: var(--accent); color: #0b0f14; }
+    .btn-primary:hover { background-color: #fbbf24; }
+
+    main {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+
+    /* Site Selector Bar */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .site-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .site-pill {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .site-pill:hover { border-color: var(--accent); color: var(--text-primary); }
+    .site-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Category Grid (View 1) */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .cat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+      text-align: left;
+      color: inherit;
+    }
+
+    .cat-card:hover {
+      border-color: var(--accent);
+      background: var(--bg-panel-hover);
+      transform: translateY(-2px);
+    }
+
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .cat-icon {
+      font-size: 1.5rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-qty {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .cat-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .cat-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Tool List View (View 2) */
+    .list-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .list-title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    .tool-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .tool-row {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .tool-row:hover { border-color: #334155; }
+
+    .tool-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .tool-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .tool-total-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick Quantity Trigger */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .step-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .qty-pill {
+      min-width: 64px;
+      height: 36px;
+      padding: 0 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+
+    .qty-pill.zero {
+      border-color: var(--border);
+      background: var(--bg-input);
+      color: var(--text-muted);
+    }
+
+    .qty-pill .caret { font-size: 0.65rem; opacity: 0.8; }
+
+    /* Quantity Picker Modal (Grid) */
+    .picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 60;
+    }
+    .picker-backdrop.open { display: flex; }
+
+    .picker-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 380px;
+      padding: 1.4rem;
+    }
+
+    .picker-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .picker-sub {
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .num-btn {
+      height: 46px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .num-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .num-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0f14;
+    }
+
+    .picker-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+    }
+
+    .hidden { display: none !important; }
+
+    footer {
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="./index.html" class="back-btn">&larr; Hub</a>
+      <div>
+        <div class="page-title">SITE TOOL TRACKER</div>
+        <div class="page-sub">JOI CONSTRUCTION LTD</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="resetBtn">Reset</button>
+      <button class="btn btn-primary" id="exportBtn">Export CSV</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Step 1: Select Site -->
+    <div class="section-label">1. Select Site / Van</div>
+    <div class="site-bar" id="siteBar"></div>
+
+    <!-- Step 2: Big Categories View -->
+    <section id="categoryView">
+      <div class="section-label">2. Select Category</div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <!-- Step 3: Tools inside Category -->
+    <section id="toolsView" class="hidden">
+      <div class="list-header">
+        <div class="list-title-row">
+          <button class="btn" id="backToCatsBtn">&larr; Categories</button>
+          <h2 id="activeCatTitle" style="font-size:1.25rem;font-weight:800;letter-spacing:0.04em;">POWER TOOLS</h2>
+        </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search tool name...">
+      </div>
+      <div class="tool-list" id="toolList"></div>
+    </section>
+  </main>
+
+  <!-- Touch Quantity Picker Modal -->
+  <div class="picker-backdrop" id="pickerBackdrop">
+    <div class="picker-box">
+      <div class="picker-title" id="pickerToolName">IMPACT DRILL</div>
+      <div class="picker-sub" id="pickerSiteName">37 ALBERMARLE GARDEN KT3 5BB</div>
+      <div class="num-grid" id="numGrid"></div>
+      <div class="picker-footer">
+        <button class="btn" id="closePickerBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Changes are saved automatically in this browser. Use <strong>Export CSV</strong> to download the updated sheet.
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'joi_excel_tool_tracker_v1';
+
+    const SITES = [
+      '37 ALBERMARLE GARDEN KT3 5BB',
+      '51 LOFTUS ROAD W12 7EH',
+      '37 THE DOWNS SW20 8HG',
+      '38 CLEVELAND ROAD W13 8AR',
+      '58 THE MALL N14 6LN',
+      '16 Enmore Road SW15 6LL',
+      'OFFICE',
+      'V1 CITROEN',
+      'V2 VOLKSWAGEN'
+    ];
+
+    const CAT_ICONS = {
+      'POWER TOOLS': '⚡',
+      'HAND TOOLS': '🔨',
+      'PLUMBING': '🔧',
+      'ELECTRIC': '🔌',
+      'ETC': '🪜',
+      'TILE WORK': '🧱'
+    };
+
+    const DEFAULT_DATA = [
+      // POWER TOOLS
+      { cat: 'POWER TOOLS', name: 'IMPACT DRILL', q: [2,1,2,3,1,0,1,1,2] },
+      { cat: 'POWER TOOLS', name: 'COMBI DRILL', q: [2,1,1,1,1,0,1,0,2] },
+      { cat: 'POWER TOOLS', name: 'CHARGER(SINGLE)', q: [1,1,0,2,1,0,0,1,1] },
+      { cat: 'POWER TOOLS', name: 'CHARGER(MULTI)', q: [0,1,1,0,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'EXTENSION LEAD', q: [2,4,2,2,2,0,0,1,0] },
+      { cat: 'POWER TOOLS', name: 'ANGLE GRINDER', q: [1,2,2,3,0,0,1,0,3] },
+      { cat: 'POWER TOOLS', name: 'ANGLE GRINDER(CORDLESS)', q: [0,0,1,0,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'LACER', q: [1,0,0,0,0,0,0,1,0] },
+      { cat: 'POWER TOOLS', name: 'HAMMER DRILL', q: [0,0,2,2,0,0,1,0,1] },
+      { cat: 'POWER TOOLS', name: 'HAMMER DRILL(SDS PLUS)', q: [0,0,0,3,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'HAMMER DRILL(SDS MAX)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'MITER SAW', q: [1,1,0,1,0,0,1,0,0] },
+      { cat: 'POWER TOOLS', name: 'LASER LEVEL', q: [0,1,0,1,0,0,0,0,1] },
+      { cat: 'POWER TOOLS', name: 'MIXING PADDLE', q: [1,2,0,0,0,0,1,0,0] },
+      { cat: 'POWER TOOLS', name: 'MULTI TOOL', q: [1,0,1,0,0,0,1,0,1] },
+      { cat: 'POWER TOOLS', name: 'JIG SAW', q: [0,1,0,1,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'BIG GRINDER', q: [0,0,1,2,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'BIG JIGSAW', q: [0,0,0,1,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'BREAKER', q: [1,0,1,3,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'CIRCULAR SAW', q: [0,1,1,2,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'CIRCULAR SAW(CORDLESS)', q: [0,0,0,0,0,0,0,1,1] },
+      { cat: 'POWER TOOLS', name: 'CEMENT MIXER', q: [0,0,1,1,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'VACUM CLEANER', q: [1,1,0,0,0,0,1,0,1] },
+      { cat: 'POWER TOOLS', name: 'SITE LIGHT', q: [1,1,0,3,1,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'SITE LIGHT(SMALL)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'SITE LIGHT(STAND)', q: [1,2,1,1,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'JET WASH', q: [1,0,0,0,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'HEATER', q: [1,0,1,1,0,0,0,0,0] },
+      { cat: 'POWER TOOLS', name: 'DEHUMIDIATOR', q: [0,1,0,0,0,0,0,0,0] },
+
+      // HAND TOOLS
+      { cat: 'HAND TOOLS', name: 'CROWBAR(S) 15"', q: [0,2,0,2,0,0,0,0,1] },
+      { cat: 'HAND TOOLS', name: 'CROWBAR(M) 24"', q: [0,0,0,0,2,0,0,0,0] },
+      { cat: 'HAND TOOLS', name: 'BROOM', q: [2,1,0,3,1,2,0,1,1] },
+      { cat: 'HAND TOOLS', name: 'BUILDING SAND', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'HAND TOOLS', name: 'CEMENT', q: [0,6,0,0,0,0,0,0,0] },
+      { cat: 'HAND TOOLS', name: 'CHISEL', q: [1,2,0,0,2,0,0,0,3] },
+      { cat: 'HAND TOOLS', name: 'CROWBAR(L) 36"', q: [0,0,1,2,0,0,0,0,0] },
+      { cat: 'HAND TOOLS', name: 'DUSTPAN&BRUSH', q: [0,2,0,1,0,0,0,0,0] },
+      { cat: 'HAND TOOLS', name: 'HAMMER', q: [3,2,2,4,2,0,0,0,2] },
+      { cat: 'HAND TOOLS', name: 'HAND SAW', q: [2,2,0,0,0,1,0,0,1] },
+      { cat: 'HAND TOOLS', name: 'HOLESAW SET', q: [1,1,0,0,0,0,0,0,3] },
+      { cat: 'HAND TOOLS', name: 'ACRO PROP', q: [0,2,1,13,0,0,0,0,0] },
+
+      // PLUMBING
+      { cat: 'PLUMBING', name: 'PLUMBER TOOL BOX', q: [1,0,0,0,0,0,0,0,1] },
+      { cat: 'PLUMBING', name: 'SPANNER', q: [0,0,0,0,0,0,0,0,2] },
+      { cat: 'PLUMBING', name: 'PRESSURE TESTER', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'PLUMBING', name: '15MM & 22MM PIPE CUTTER', q: [0,0,0,0,0,0,0,1,0] },
+      { cat: 'PLUMBING', name: 'HEX WRENCH SET', q: [0,0,0,0,0,0,0,1,0] },
+      { cat: 'PLUMBING', name: 'HEX WRENCH (LARGE)', q: [1,0,0,0,0,0,0,0,0] },
+      { cat: 'PLUMBING', name: 'DRAPER TOOL SET', q: [0,0,0,1,0,0,0,0,0] },
+
+      // ELECTRIC
+      { cat: 'ELECTRIC', name: 'CAT 6 HAND TOOL', q: [0,0,0,0,0,0,0,1,0] },
+      { cat: 'ELECTRIC', name: 'ELECTRIC DETECTOR', q: [0,0,0,0,0,0,0,0,0] },
+
+      // ETC
+      { cat: 'ETC', name: 'MICROWAVE', q: [1,1,1,1,0,1,0,0,0] },
+      { cat: 'ETC', name: 'LADDER(3 STEP/1.12M)', q: [1,1,0,2,0,0,0,1,0] },
+      { cat: 'ETC', name: 'LADDER(6 STEP/1.7M)', q: [1,1,1,1,0,1,0,1,0] },
+      { cat: 'ETC', name: 'LADDER(8 STEPS/2.2M)', q: [0,0,1,2,1,0,0,0,0] },
+      { cat: 'ETC', name: 'LADDER(3.5M+)', q: [0,2,0,2,1,0,0,0,0] },
+      { cat: 'ETC', name: 'LEVEL (LONG)', q: [1,2,1,0,0,0,2,0,1] },
+      { cat: 'ETC', name: 'PADDLE BLADE', q: [0,2,1,0,0,0,0,0,1] },
+      { cat: 'ETC', name: 'PICKAXE', q: [0,0,0,1,0,0,1,0,0] },
+      { cat: 'ETC', name: 'PIPE CUTTER', q: [0,0,0,2,1,0,0,0,1] },
+      { cat: 'ETC', name: 'RAINBOOTS', q: [0,0,2,0,0,0,4,0,0] },
+      { cat: 'ETC', name: 'SHORT LEVEL', q: [1,2,1,1,0,0,0,0,1] },
+      { cat: 'ETC', name: 'SLEDGEHAMMER', q: [0,1,1,1,0,0,0,0,0] },
+      { cat: 'ETC', name: 'SHOVEL(LONG)', q: [1,2,2,7,0,0,3,0,4] },
+      { cat: 'ETC', name: 'SHOVEL(SHORT)', q: [0,0,1,1,0,0,0,0,0] },
+      { cat: 'ETC', name: 'STRONG BOY', q: [0,0,2,8,0,0,0,0,0] },
+      { cat: 'ETC', name: 'TRESTLES', q: [0,2,4,6,0,0,0,0,0] },
+      { cat: 'ETC', name: 'WHEELBARROW', q: [1,0,1,3,0,0,0,0,0] },
+      { cat: 'ETC', name: 'YELLOW BUCKET', q: [4,6,3,7,2,2,0,0,2] },
+      { cat: 'ETC', name: 'BALLAST SAND', q: [0,0,0,0,0,0,0,0,0] },
+
+      // TILE WORK
+      { cat: 'TILE WORK', name: 'TILE CUTTER 600MM (PORCELAIN)', q: [1,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'ANGLE GRINDER (MAKITA)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'PADDLE MIXER', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE HOLE MAKER SET', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'RUBBER HAMMER', q: [0,1,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'SPACER (2~5mm)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'RUBBER GROUT FLOAT', q: [0,0,0,0,0,0,0,0,1] },
+      { cat: 'TILE WORK', name: 'LEVEL (1.8M)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'LEVEL (1.2M)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE ADHESIVE (SLOW SET)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE ADHESIVE (FAST SET)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE LIFTER', q: [0,0,0,0,0,0,0,0,1] },
+      { cat: 'TILE WORK', name: 'GROUT SPONGE', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE LEVELLING KIT', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE ADHESIVE TROWEL', q: [1,0,1,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'BUCKET', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'TILE DRILL BIT (7MM)', q: [0,0,0,0,0,0,0,0,0] },
+      { cat: 'TILE WORK', name: 'SILICONE GUN', q: [0,1,0,1,0,0,0,0,0] }
+    ];
+
+    const QUICK_NUMS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 25, 30, 50];
+
+    let items = loadItems();
+    let activeSiteIdx = 0; // Index in SITES
+    let activeCat = null;  // null => show Category Grid
+    let pickerTargetIdx = null;
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function sumArray(arr) {
+      return arr.reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+
+    function getCategories() {
+      return [...new Set(items.map(i => i.cat))];
+    }
+
+    function renderSiteBar() {
+      const bar = document.getElementById('siteBar');
+      bar.innerHTML = SITES.map((s, idx) => `
+        <button class="site-pill ${idx === activeSiteIdx ? 'active' : ''}" onclick="selectSite(${idx})">
+          ${s}
+        </button>
+      `).join('');
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById('catGrid');
+      const cats = getCategories();
+      grid.innerHTML = cats.map(cat => {
+        const catItems = items.filter(i => i.cat === cat);
+        const siteTotal = catItems.reduce((sum, i) => sum + (i.q[activeSiteIdx] || 0), 0);
+        const allTotal = catItems.reduce((sum, i) => sum + sumArray(i.q), 0);
+        return `
+          <button class="cat-card" onclick="openCategory('${cat}')">
+            <div class="cat-top">
+              <div class="cat-icon">${CAT_ICONS[cat] || '🧰'}</div>
+              <div class="cat-qty">${siteTotal}</div>
+            </div>
+            <div>
+              <div class="cat-name">${cat}</div>
+              <div class="cat-meta">${catItems.length} items &middot; All sites total: ${allTotal}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderToolList() {
+      const list = document.getElementById('toolList');
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('activeCatTitle').textContent = activeCat;
+
+      const filtered = items
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => item.cat === activeCat && (!q || item.name.toLowerCase().includes(q)));
+
+      list.innerHTML = filtered.map(({ item, idx }) => {
+        const val = item.q[activeSiteIdx] || 0;
+        const total = sumArray(item.q);
+        return `
+          <div class="tool-row">
+            <div class="tool-info">
+              <div class="tool-name">${item.name}</div>
+              <div class="tool-total-sub">All sites total: <strong>${total}</strong></div>
+            </div>
+            <div class="qty-controls">
+              <button class="step-btn" onclick="stepQty(${idx}, -1)">&minus;</button>
+              <button class="qty-pill ${val === 0 ? 'zero' : ''}" onclick="openPicker(${idx})">
+                <span>${val}</span>
+                <span class="caret">&#9662;</span>
+              </button>
+              <button class="step-btn" onclick="stepQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function render() {
+      renderSiteBar();
+      const catView = document.getElementById('categoryView');
+      const toolsView = document.getElementById('toolsView');
+      if (activeCat === null) {
+        catView.classList.remove('hidden');
+        toolsView.classList.add('hidden');
+        renderCategories();
+      } else {
+        catView.classList.add('hidden');
+        toolsView.classList.remove('hidden');
+        renderToolList();
+      }
+    }
+
+    window.selectSite = function(idx) {
+      activeSiteIdx = idx;
+      render();
+    };
+
+    window.openCategory = function(cat) {
+      activeCat = cat;
+      document.getElementById('searchInput').value = '';
+      render();
+    };
+
+    window.stepQty = function(idx, delta) {
+      const next = Math.max(0, (items[idx].q[activeSiteIdx] || 0) + delta);
+      items[idx].q[activeSiteIdx] = next;
+      saveItems();
+      render();
+    };
+
+    window.openPicker = function(idx) {
+      pickerTargetIdx = idx;
+      const item = items[idx];
+      const current = item.q[activeSiteIdx] || 0;
+      document.getElementById('pickerToolName').textContent = item.name;
+      document.getElementById('pickerSiteName').textContent = SITES[activeSiteIdx];
+      document.getElementById('numGrid').innerHTML = QUICK_NUMS.map(n => `
+        <button class="num-btn ${n === current ? 'selected' : ''}" onclick="setQty(${n})">${n}</button>
+      `).join('');
+      document.getElementById('pickerBackdrop').classList.add('open');
+    };
+
+    window.setQty = function(val) {
+      if (pickerTargetIdx === null) return;
+      items[pickerTargetIdx].q[activeSiteIdx] = val;
+      saveItems();
+      closePicker();
+      render();
+    };
+
+    function closePicker() {
+      document.getElementById('pickerBackdrop').classList.remove('open');
+      pickerTargetIdx = null;
+    }
+
+    document.getElementById('backToCatsBtn').addEventListener('click', () => {
+      activeCat = null;
+      render();
+    });
+    document.getElementById('closePickerBtn').addEventListener('click', closePicker);
+    document.getElementById('pickerBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'pickerBackdrop') closePicker();
+    });
+    document.getElementById('searchInput').addEventListener('input', renderToolList);
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset all quantities back to the original Excel file?')) return;
+      items = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveItems();
+      render();
+    });
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const headers = ['CATEGORY', 'SITE / TOOL', ...SITES, 'TOTAL'];
+      const rows = items.map(i => [i.cat, i.name, ...i.q, sumArray(i.q)]);
+      const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `site-tool-tracker-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>
