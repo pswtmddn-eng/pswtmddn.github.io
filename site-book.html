@@ -32,18 +32,21 @@
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
     .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-    .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; }
+    .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; margin-bottom: 0.25rem; }
     .site-name { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
     .postcode { display: inline-block; margin-top: 0.25rem; font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.45rem; border-radius: 4px; }
     .info-line { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.45; }
     .info-line strong { color: var(--text-primary); }
+    .code-badge { font-family: ui-monospace, monospace; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 0.1rem 0.45rem; border-radius: 4px; }
     .card-actions { display: flex; gap: 0.45rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border); }
-    .form-panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; display: none; margin-top: 1rem; }
+    .form-panel { background: var(--bg-panel); border: 1px solid var(--accent); border-radius: 10px; padding: 1.25rem; display: none; margin-top: 1rem; }
     .form-panel.open { display: block; }
+    .form-title { font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.85rem; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem; }
     .field label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; }
-    .field input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.85rem; }
+    .field input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.85rem; outline: none; }
+    .field input:focus { border-color: var(--accent); }
   </style>
 </head>
 <body>
@@ -60,11 +63,13 @@
 
   <main>
     <div class="form-panel" id="formPanel">
+      <div class="form-title" id="formTitle">Add New Site</div>
       <div class="form-grid">
-        <div class="field"><label>Site Address</label><input id="fAddr" placeholder="e.g. 12 High Street"></div>
-        <div class="field"><label>Postcode</label><input id="fPost" placeholder="e.g. KT3 5BB"></div>
-        <div class="field"><label>Key Safe Code</label><input id="fKey" placeholder="e.g. 1234"></div>
-        <div class="field"><label>Parking / Delivery Notes</label><input id="fNote" placeholder="e.g. Permit needed 10am-12pm"></div>
+        <div class="field"><label for="fAddr">Site Address</label><input id="fAddr" placeholder="e.g. 12 High Street"></div>
+        <div class="field"><label for="fPost">Postcode</label><input id="fPost" placeholder="e.g. KT3 5BB"></div>
+        <div class="field"><label for="fKeyLoc">Key Location (열쇠 장소)</label><input id="fKeyLoc" placeholder="e.g. Front porch wall, left side"></div>
+        <div class="field"><label for="fLockCode">Lock Code (자물쇠 비밀번호)</label><input id="fLockCode" placeholder="e.g. 1234"></div>
+        <div class="field" style="grid-column: 1 / -1;"><label for="fNote">Parking / Delivery Notes</label><input id="fNote" placeholder="e.g. Permit needed 10am-12pm"></div>
       </div>
       <div style="margin-top:0.85rem; display:flex; gap:0.5rem;">
         <button class="btn btn-primary" id="saveSiteBtn">Save Site</button>
@@ -76,18 +81,38 @@
   </main>
 
   <script>
-    const KEY = 'joi_site_book_v1';
+    const KEY = 'joi_site_book_v2';
     const DEFAULTS = [
-      { addr: '37 ALBERMARLE GARDEN', post: 'KT3 5BB', key: '-', note: 'Check front driveway access for pallet delivery' },
-      { addr: '51 LOFTUS ROAD', post: 'W12 7EH', key: '-', note: 'Confirm parking restriction times' },
-      { addr: '37 THE DOWNS', post: 'SW20 8HG', key: '-', note: '-' },
-      { addr: '38 CLEVELAND ROAD', post: 'W13 8AR', key: '-', note: '-' },
-      { addr: '58 THE MALL', post: 'N14 6LN', key: '-', note: '-' },
-      { addr: '16 Enmore Road', post: 'SW15 6LL', key: '-', note: '-' }
+      { addr: '37 ALBERMARLE GARDEN', post: 'KT3 5BB', keyLoc: '-', lockCode: '-', note: 'Check front driveway access for pallet delivery' },
+      { addr: '51 LOFTUS ROAD', post: 'W12 7EH', keyLoc: '-', lockCode: '-', note: 'Confirm parking restriction times' },
+      { addr: '37 THE DOWNS', post: 'SW20 8HG', keyLoc: '-', lockCode: '-', note: '-' },
+      { addr: '38 CLEVELAND ROAD', post: 'W13 8AR', keyLoc: '-', lockCode: '-', note: '-' },
+      { addr: '58 THE MALL', post: 'N14 6LN', keyLoc: '-', lockCode: '-', note: '-' },
+      { addr: '16 Enmore Road', post: 'SW15 6LL', keyLoc: '-', lockCode: '-', note: '-' }
     ];
 
-    let sites = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULTS;
-    function save() { localStorage.setItem(KEY, JSON.stringify(sites)); }
+    let sites = loadSites();
+    let editIdx = null;
+
+    function loadSites() {
+      try {
+        const raw = localStorage.getItem(KEY) || localStorage.getItem('joi_site_book_v1');
+        if (raw) {
+          return JSON.parse(raw).map(s => ({
+            addr: s.addr || '',
+            post: s.post || '',
+            keyLoc: s.keyLoc !== undefined ? s.keyLoc : '-',
+            lockCode: s.lockCode !== undefined ? s.lockCode : (s.key || '-'),
+            note: s.note || '-'
+          }));
+        }
+      } catch (e) {}
+      return DEFAULTS;
+    }
+
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(sites));
+    }
 
     function render() {
       document.getElementById('siteGrid').innerHTML = sites.map((s, i) => `
@@ -98,32 +123,90 @@
               <span class="postcode">${s.post}</span>
             </div>
           </div>
-          <div class="info-line"><strong>Key Safe:</strong> ${s.key || '-'}</div>
+          <div class="info-line"><strong>Key Location:</strong> ${s.keyLoc || '-'}</div>
+          <div class="info-line"><strong>Lock Code:</strong> <span class="code-badge">${s.lockCode || '-'}</span></div>
           <div class="info-line"><strong>Notes:</strong> ${s.note || '-'}</div>
           <div class="card-actions">
-            <button class="btn" onclick="copyAddr('${s.addr}, ${s.post}')">Copy Address</button>
+            <button class="btn" onclick="copyAddr('${s.addr}, ${s.post}')">Copy</button>
+            <button class="btn" onclick="openEdit(${i})">Edit</button>
             <button class="btn" onclick="delSite(${i})" style="margin-left:auto;color:#ef4444;">Delete</button>
           </div>
         </div>
       `).join('');
     }
 
-    window.copyAddr = async (text) => { await navigator.clipboard.writeText(text); alert('Copied: ' + text); };
-    window.delSite = (i) => { if (!confirm('Delete this site?')) return; sites.splice(i, 1); save(); render(); };
-
     const panel = document.getElementById('formPanel');
-    document.getElementById('toggleFormBtn').addEventListener('click', () => panel.classList.toggle('open'));
-    document.getElementById('cancelFormBtn').addEventListener('click', () => panel.classList.remove('open'));
+    const formTitle = document.getElementById('formTitle');
+    const fields = ['fAddr', 'fPost', 'fKeyLoc', 'fLockCode', 'fNote'];
+
+    function openAddForm() {
+      editIdx = null;
+      formTitle.textContent = 'Add New Site';
+      fields.forEach(id => document.getElementById(id).value = '');
+      panel.classList.add('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.openEdit = (i) => {
+      const s = sites[i];
+      editIdx = i;
+      formTitle.textContent = 'Edit Site Info';
+      document.getElementById('fAddr').value = s.addr;
+      document.getElementById('fPost').value = s.post;
+      document.getElementById('fKeyLoc').value = s.keyLoc === '-' ? '' : s.keyLoc;
+      document.getElementById('fLockCode').value = s.lockCode === '-' ? '' : s.lockCode;
+      document.getElementById('fNote').value = s.note === '-' ? '' : s.note;
+      panel.classList.add('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.copyAddr = async (text) => {
+      await navigator.clipboard.writeText(text);
+      alert('Copied: ' + text);
+    };
+
+    window.delSite = (i) => {
+      if (!confirm('Delete this site?')) return;
+      sites.splice(i, 1);
+      save();
+      render();
+    };
+
+    document.getElementById('toggleFormBtn').addEventListener('click', () => {
+      if (panel.classList.contains('open') && editIdx === null) {
+        panel.classList.remove('open');
+      } else {
+        openAddForm();
+      }
+    });
+
+    document.getElementById('cancelFormBtn').addEventListener('click', () => {
+      editIdx = null;
+      panel.classList.remove('open');
+    });
+
     document.getElementById('saveSiteBtn').addEventListener('click', () => {
       const addr = document.getElementById('fAddr').value.trim();
       const post = document.getElementById('fPost').value.trim().toUpperCase();
-      const key = document.getElementById('fKey').value.trim();
-      const note = document.getElementById('fNote').value.trim();
-      if (!addr || !post) return;
-      sites.unshift({ addr, post, key, note });
-      save(); render();
+      const keyLoc = document.getElementById('fKeyLoc').value.trim() || '-';
+      const lockCode = document.getElementById('fLockCode').value.trim() || '-';
+      const note = document.getElementById('fNote').value.trim() || '-';
+      if (!addr || !post) {
+        alert('Site Address and Postcode are required.');
+        return;
+      }
+
+      const data = { addr, post, keyLoc, lockCode, note };
+      if (editIdx !== null) {
+        sites[editIdx] = data;
+      } else {
+        sites.unshift(data);
+      }
+      editIdx = null;
+      save();
+      render();
       panel.classList.remove('open');
-      ['fAddr','fPost','fKey','fNote'].forEach(id => document.getElementById(id).value = '');
+      fields.forEach(id => document.getElementById(id).value = '');
     });
 
     render();
