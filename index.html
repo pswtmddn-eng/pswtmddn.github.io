@@ -6,19 +6,17 @@
   <title>JOI MATE | JOI CONSTRUCTION LTD</title>
   <style>
     :root {
-      --bg-base: #0b0f14;
-      --bg-panel: #121820;
-      --bg-panel-hover: #18202b;
-      --bg-input: #0e1319;
-      --border: #232d3b;
-      --border-strong: #334155;
-      --accent: #f59e0b;
-      --accent-soft: rgba(245, 158, 11, 0.12);
+      --bg-base: #f8fafc;
+      --bg-panel: #ffffff;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --nav-bg: #0f172a;
+      --accent: #d97706;
       --green: #10b981;
       --red: #ef4444;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
     }
 
     * {
@@ -30,10 +28,6 @@
 
     body {
       background-color: var(--bg-base);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 32px 32px;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -44,127 +38,54 @@
     .login-overlay {
       position: fixed;
       inset: 0;
-      background-color: var(--bg-base);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 32px 32px;
+      background-color: #f1f5f9;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
       z-index: 100;
     }
-
-    .login-overlay.hidden {
-      display: none;
-    }
+    .login-overlay.hidden { display: none; }
 
     .login-box {
       width: 100%;
-      max-width: 390px;
-      background: var(--bg-panel);
+      max-width: 380px;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 2rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
     }
 
-    .login-brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-    }
+    .login-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .login-brand img { height: 36px; width: auto; border-radius: 6px; display: block; }
+    .login-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
+    .login-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .login-brand img {
-      height: 36px;
-      width: auto;
-      border-radius: 4px;
-      display: block;
-    }
-
-    .login-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-
-    .login-sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .login-field {
-      margin-bottom: 1rem;
-    }
-
+    .login-field { margin-bottom: 1rem; }
     .login-field label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
+      display: block; font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem;
     }
-
     .login-field input {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 0.7rem 0.9rem;
-      border-radius: 7px;
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; background: #f8fafc; border: 1px solid #cbd5e1;
+      color: var(--text-primary); padding: 0.7rem 0.9rem; border-radius: 8px;
+      font-size: 0.92rem; outline: none; transition: border-color 0.15s ease;
     }
-
-    .login-field input:focus {
-      border-color: var(--accent);
-    }
-
-    .login-hint {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 0.35rem;
-    }
-
-    .login-error {
-      color: var(--red);
-      font-size: 0.8rem;
-      font-weight: 600;
-      min-height: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
+    .login-field input:focus { border-color: #0f172a; background: #ffffff; }
+    .login-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem; }
+    .login-error { color: var(--red); font-size: 0.8rem; font-weight: 600; min-height: 1.2rem; margin-bottom: 0.5rem; }
 
     .login-btn {
-      width: 100%;
-      padding: 0.75rem;
-      background: var(--accent);
-      border: none;
-      border-radius: 7px;
-      color: #0b0f14;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-      transition: background 0.15s ease;
+      width: 100%; padding: 0.75rem; background: #0f172a; border: none; border-radius: 8px;
+      color: #ffffff; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
     }
-
-    .login-btn:hover {
-      background: #fbbf24;
-    }
+    .login-btn:hover { background: #1e293b; }
 
     /* Top Bar */
     .topbar {
-      height: 68px;
-      background-color: rgba(18, 24, 32, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      height: 64px;
+      background-color: var(--nav-bg);
       padding: 0 2rem;
       display: flex;
       align-items: center;
@@ -172,372 +93,179 @@
       position: sticky;
       top: 0;
       z-index: 10;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-    }
+    .brand { display: flex; align-items: center; gap: 0.8rem; }
+    .logo-box { height: 36px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; }
+    .logo-box img { height: 100%; width: auto; display: block; }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.06em; color: #ffffff; line-height: 1.15; }
+    .brand-sub { font-size: 0.65rem; font-weight: 600; color: #94a3b8; letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .logo-box {
-      background: transparent;
-      padding: 0;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      overflow: hidden;
-    }
-
-    .logo-box img {
-      height: 100%;
-      width: auto;
-      display: block;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 1.25rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
+    .topbar-right { display: flex; align-items: center; gap: 1rem; font-size: 0.78rem; font-weight: 600; color: #cbd5e1; }
     .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.35rem 0.8rem;
-      background: var(--accent-soft);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 6px;
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 0.45rem; padding: 0.38rem 0.8rem;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 99px; color: #f8fafc; font-size: 0.78rem; font-weight: 600; cursor: pointer;
     }
-
-    .user-pill:hover {
-      background: rgba(245, 158, 11, 0.2);
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--green);
-      box-shadow: 0 0 8px var(--green);
-    }
+    .user-pill:hover { background: rgba(255, 255, 255, 0.14); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green); }
 
     /* Main Workspace */
     main {
       flex: 1;
-      max-width: 1180px;
+      max-width: 1160px;
       width: 100%;
       margin: 0 auto;
-      padding: 3rem 1.5rem 4rem;
+      padding: 2.5rem 1.5rem 4.5rem;
     }
 
-    .workspace-header {
-      margin-bottom: 2.25rem;
-      padding-left: 1rem;
-      border-left: 3px solid var(--accent);
-    }
-
+    .workspace-header { margin-bottom: 2.25rem; }
     .workspace-kicker {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem;
     }
-
     .workspace-header h1 {
-      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.4rem;
+      font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800;
+      letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.35rem;
     }
+    .workspace-header p { color: var(--text-secondary); font-size: 0.92rem; }
 
-    .workspace-header p {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
+    /* Category Sections */
+    .cat-section { margin-bottom: 2.2rem; }
+    .cat-header {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-bottom: 0.9rem; padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .cat-dot.ops { background: #2563eb; }
+    .cat-dot.mat { background: #0d9488; }
+    .cat-dot.sch { background: #d97706; }
+    .cat-dot.acc { background: #4f46e5; }
+    .cat-title {
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-secondary);
+    }
+    .cat-count {
+      font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
+      background: #e2e8f0; padding: 0.1rem 0.45rem; border-radius: 99px;
     }
 
     .module-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
     }
 
     .module-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.7rem;
+      border-radius: 12px;
+      padding: 1.4rem;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 230px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .module-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background-color: var(--border-strong);
-      transition: background-color 0.18s ease;
+      min-height: 185px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .module-card:hover {
-      transform: translateY(-3px);
-      background-color: var(--bg-panel-hover);
-      border-color: var(--accent);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
-    }
-
-    .module-card:hover::before {
-      background-color: var(--accent);
+      transform: translateY(-2px);
+      border-color: #94a3b8;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
     }
 
     .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.25rem;
-    }
-
-    .icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      background-color: var(--accent-soft);
-      border: 1px solid rgba(245, 158, 11, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-size: 1.25rem;
-    }
-
-    .module-meta { text-align: right; }
-
-    .module-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .module-tag {
-      display: inline-block;
-      font-size: 0.63rem;
-      font-weight: 700;
-      padding: 0.16rem 0.45rem;
-      border-radius: 3px;
-      background: #1e293b;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .module-card h2 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      margin-bottom: 0.55rem;
-      color: var(--text-primary);
-    }
-
-    .module-card p {
-      font-size: 0.87rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-footer {
-      border-top: 1px solid var(--border);
-      padding-top: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-    }
-
-    /* Login History Modal */
-    .modal-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 200;
-    }
-
-    .modal-bg.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .modal h3 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-    }
-
-    .modal-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      display: flex; justify-content: space-between; align-items: flex-start;
       margin-bottom: 1rem;
     }
 
+    .icon-box {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem;
+    }
+    .icon-box.ops { background: #eff6ff; border: 1px solid #dbeafe; }
+    .icon-box.mat { background: #f0fdfa; border: 1px solid #ccfbf1; }
+    .icon-box.sch { background: #fffbeb; border: 1px solid #fef3c7; }
+    .icon-box.acc { background: #eef2ff; border: 1px solid #e0e7ff; }
+
+    .module-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem; font-weight: 700; color: #94a3b8;
+      letter-spacing: 0.06em;
+    }
+
+    .module-card h2 {
+      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em;
+      margin-bottom: 0.4rem; color: var(--text-primary);
+    }
+
+    .module-card p {
+      font-size: 0.84rem; color: var(--text-secondary);
+      line-height: 1.48; margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 0.75rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; font-weight: 700; color: #334155;
+    }
+    .module-card:hover .card-footer { color: #0f172a; }
+
+    /* Login History Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      align-items: center; justify-content: center; padding: 1rem; z-index: 200;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 420px; background: #ffffff;
+      border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    }
+    .modal h3 { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem; }
+    .modal-sub { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 1rem; }
     .log-list {
-      max-height: 240px;
-      overflow-y: auto;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.4rem 0.6rem;
+      max-height: 220px; overflow-y: auto; background: #f8fafc;
+      border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.6rem;
     }
-
     .log-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.55rem 0.4rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.5rem 0.3rem; border-bottom: 1px solid var(--border); font-size: 0.82rem;
     }
-
-    .log-row:last-child {
-      border-bottom: none;
-    }
-
-    .log-name {
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .log-time {
-      color: var(--text-secondary);
-      font-variant-numeric: tabular-nums;
-      font-size: 0.76rem;
-    }
-
-    .log-empty {
-      padding: 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.6rem;
-      margin-top: 1.1rem;
-    }
-
+    .log-row:last-child { border-bottom: none; }
+    .log-name { font-weight: 700; color: var(--text-primary); }
+    .log-time { color: var(--text-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+    .log-empty { padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
+    .modal-actions { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.1rem; }
     .m-btn {
-      background: var(--bg-panel-hover);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      padding: 0.55rem 0.95rem;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-primary);
+      padding: 0.55rem 0.95rem; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-
-    .m-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .m-btn.danger {
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #f87171;
-    }
-
-    .m-btn.danger:hover {
-      border-color: var(--red);
-      background: rgba(239, 68, 68, 0.12);
-    }
+    .m-btn:hover { background: #e2e8f0; }
+    .m-btn.danger { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+    .m-btn.danger:hover { background: #fee2e2; }
 
     footer {
-      padding: 1.4rem 2rem;
+      padding: 1.25rem 2rem;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      background-color: rgba(11, 15, 20, 0.9);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.75rem; color: var(--text-muted); background-color: #ffffff;
     }
 
     @media (max-width: 640px) {
       .topbar { padding: 0 1.2rem; }
       .date-display { display: none; }
-      main { padding: 2rem 1.1rem; }
-      footer { flex-direction: column; gap: 0.45rem; text-align: center; }
+      main { padding: 1.75rem 1.1rem; }
+      footer { flex-direction: column; gap: 0.4rem; text-align: center; }
     }
   </style>
-  <link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 
@@ -602,173 +330,158 @@
 
   <main>
     <section class="workspace-header">
-      <div class="workspace-kicker">Your Daily Site &amp; Admin Mate</div>
+      <div class="workspace-kicker">Internal Operations Hub</div>
       <h1>JOI MATE Workspace</h1>
-      <p>Tools, supplier pricing, job prep, quantity takeoff, and site schedules in one place.</p>
+      <p>Site management, materials &amp; orders, scheduling, and payroll in one place.</p>
     </section>
 
-    <div class="module-grid">
-      <a href="./site-tool-tracker.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">🧰</div>
-            <div class="module-meta">
+    <!-- 1. SITE OPS -->
+    <section class="cat-section">
+      <div class="cat-header">
+        <span class="cat-dot ops"></span>
+        <span class="cat-title">Site Management</span>
+        <span class="cat-count">3</span>
+      </div>
+      <div class="module-grid">
+        <a href="./site-tool-tracker.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box ops">🧰</div>
               <span class="module-code">MOD-01</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>SITE TOOL TRACKER</h2>
+            <p>Track equipment quantities across active sites and vans with quick updates and CSV export.</p>
           </div>
-          <h2>SITE TOOL TRACKER</h2>
-          <p>Track equipment quantities across all active sites and vans with quick tap updates and CSV export.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Tracker</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
+          <div class="card-footer"><span>Open Tracker</span><span>&rarr;</span></div>
+        </a>
 
-      <a href="./product-checking.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">💷</div>
-            <div class="module-meta">
-              <span class="module-code">MOD-02</span>
-              <span class="module-tag">Active</span>
-            </div>
-          </div>
-          <h2>PRICE CHECK</h2>
-          <p>Compare product pricing across Lawsons, MGN, Screwfix, and Toolstation side by side.</p>
-        </div>
-        <div class="card-footer">
-          <span>Check Prices</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-
-      <a href="./job-prep.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">🛠️</div>
-            <div class="module-meta">
+        <a href="./job-prep.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box ops">🛠️</div>
               <span class="module-code">MOD-03</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>JOB PREP</h2>
+            <p>Task-by-task checklists for power tools, hand tools, and materials before heading to site.</p>
           </div>
-          <h2>JOB PREP</h2>
-          <p>Task-by-task checklists for power tools, hand tools, and materials before heading to site.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Checklist</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
+          <div class="card-footer"><span>Open Checklist</span><span>&rarr;</span></div>
+        </a>
 
-      <a href="./qty-check.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📐</div>
-            <div class="module-meta">
-              <span class="module-code">MOD-04</span>
-              <span class="module-tag">Active</span>
-            </div>
-          </div>
-          <h2>QTY CHECK</h2>
-          <p>Calculate required materials by area for timber, cement &amp; ballast, sand, tile, and plasterboard works.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Calc</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-
-      <a href="./order-list.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📋</div>
-            <div class="module-meta">
-              <span class="module-code">MOD-05</span>
-              <span class="module-tag">Active</span>
-            </div>
-          </div>
-          <h2>ORDER LIST</h2>
-          <p>Collect items and copy clean, ready-to-send order lists for WhatsApp or email to suppliers.</p>
-        </div>
-        <div class="card-footer">
-          <span>Build Order</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-
-      <a href="./site-book.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📍</div>
-            <div class="module-meta">
+        <a href="./site-book.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box ops">📍</div>
               <span class="module-code">MOD-06</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>SITE INFO</h2>
+            <p>Quick reference for site addresses, postcodes, key safe codes, parking, and delivery notes.</p>
           </div>
-          <h2>SITE INFO</h2>
-          <p>Quick reference for active site addresses, postcodes, key safe codes, parking, and delivery notes.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Site Info</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
+          <div class="card-footer"><span>Open Site Info</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
 
-      <a href="./daily-labour.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">👷</div>
-            <div class="module-meta">
+    <!-- 2. MATERIALS & ORDERS -->
+    <section class="cat-section">
+      <div class="cat-header">
+        <span class="cat-dot mat"></span>
+        <span class="cat-title">Materials &amp; Orders</span>
+        <span class="cat-count">3</span>
+      </div>
+      <div class="module-grid">
+        <a href="./product-checking.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box mat">💷</div>
+              <span class="module-code">MOD-02</span>
+            </div>
+            <h2>PRICE CHECK</h2>
+            <p>Compare product pricing across Lawsons, MGN, Screwfix, and Toolstation side by side.</p>
+          </div>
+          <div class="card-footer"><span>Check Prices</span><span>&rarr;</span></div>
+        </a>
+
+        <a href="./qty-check.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box mat">📐</div>
+              <span class="module-code">MOD-04</span>
+            </div>
+            <h2>QTY CHECK</h2>
+            <p>Calculate required materials by area for timber, cement &amp; ballast, sand, tile, and plasterboard.</p>
+          </div>
+          <div class="card-footer"><span>Open Calc</span><span>&rarr;</span></div>
+        </a>
+
+        <a href="./order-list.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box mat">📋</div>
+              <span class="module-code">MOD-05</span>
+            </div>
+            <h2>ORDER LIST</h2>
+            <p>Collect items and copy clean, ready-to-send order lists for WhatsApp or email to suppliers.</p>
+          </div>
+          <div class="card-footer"><span>Build Order</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. SCHEDULE -->
+    <section class="cat-section">
+      <div class="cat-header">
+        <span class="cat-dot sch"></span>
+        <span class="cat-title">Schedule &amp; Labour</span>
+        <span class="cat-count">2</span>
+      </div>
+      <div class="module-grid">
+        <a href="./daily-labour.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box sch">👷</div>
               <span class="module-code">MOD-07</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>DAILY LABOUR</h2>
+            <p>Update daily site allocations, manage rates, and save clean PNG schedules for WhatsApp.</p>
           </div>
-          <h2>DAILY LABOUR</h2>
-          <p>Update daily site allocations, manage rates, and copy clean Excel-style plans for WhatsApp.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Daily Plan</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
+          <div class="card-footer"><span>Open Daily Plan</span><span>&rarr;</span></div>
+        </a>
 
-      <a href="./weekly-schedule.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">📅</div>
-            <div class="module-meta">
+        <a href="./weekly-schedule.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box sch">📅</div>
               <span class="module-code">MOD-08</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>WEEKLY SCHEDULE</h2>
+            <p>Plan Mon–Sat work, labour, weather, and materials by site with quick chat export.</p>
           </div>
-          <h2>WEEKLY SCHEDULE</h2>
-          <p>Plan Mon–Sat work, labour, weather, and materials by site with quick chat export.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Schedule</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-      <a href="./payroll.html" class="module-card">
-        <div>
-          <div class="card-top">
-            <div class="icon-box">💰</div>
-            <div class="module-meta">
+          <div class="card-footer"><span>Open Schedule</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. ACCOUNTS -->
+    <section class="cat-section">
+      <div class="cat-header">
+        <span class="cat-dot acc"></span>
+        <span class="cat-title">Accounts &amp; Payroll</span>
+        <span class="cat-count">1</span>
+      </div>
+      <div class="module-grid">
+        <a href="./payroll.html" class="module-card">
+          <div>
+            <div class="card-top">
+              <div class="icon-box acc">💰</div>
               <span class="module-code">MOD-09</span>
-              <span class="module-tag">Active</span>
             </div>
+            <h2>PAYROLL</h2>
+            <p>Weekly wage calculations, attendance calendar, and worker sorting synced from Daily Labour.</p>
           </div>
-          <h2>PAYROLL</h2>
-          <p>Weekly wage calculations, attendance calendar, and worker sorting synced from Daily Labour.</p>
-        </div>
-        <div class="card-footer">
-          <span>Open Payroll</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-    </div>
+          <div class="card-footer"><span>Open Payroll</span><span>&rarr;</span></div>
+        </a>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -795,35 +508,21 @@
       const target = rawName.trim().toLowerCase();
       return ALLOWED_USERS.find(u => u.toLowerCase() === target) || null;
     }
-
     function getLogs() {
-      try {
-        return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch { return []; }
     }
-
     function addLog(name) {
       const logs = getLogs();
-      const timeStr = new Date().toLocaleString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const timeStr = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
       logs.unshift({ name, time: timeStr });
       localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 50)));
     }
-
     function renderLogs() {
       const logs = getLogs();
       logList.innerHTML = logs.length
         ? logs.map(l => `<div class="log-row"><span class="log-name">${l.name}</span><span class="log-time">${l.time}</span></div>`).join('')
         : '<div class="log-empty">No login history yet.</div>';
     }
-
     function applyAuth() {
       const savedName = localStorage.getItem(USER_KEY);
       if (savedName && findAllowedUser(savedName)) {
@@ -837,10 +536,8 @@
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const rawName = document.getElementById('loginName').value;
+      const matchedUser = findAllowedUser(document.getElementById('loginName').value);
       const code = document.getElementById('loginCode').value.trim();
-
-      const matchedUser = findAllowedUser(rawName);
       if (!matchedUser) {
         errorEl.textContent = 'Unauthorized name. Allowed: Park, Mal, Young, Bomi, Jungbo.';
         return;
@@ -850,26 +547,15 @@
         document.getElementById('loginCode').value = '';
         return;
       }
-
       errorEl.textContent = '';
       localStorage.setItem(USER_KEY, matchedUser);
       addLog(matchedUser);
       applyAuth();
     });
 
-    document.getElementById('userPill').addEventListener('click', () => {
-      renderLogs();
-      logModalBg.classList.add('open');
-    });
-
-    document.getElementById('closeLogBtn').addEventListener('click', () => {
-      logModalBg.classList.remove('open');
-    });
-
-    logModalBg.addEventListener('click', (e) => {
-      if (e.target === logModalBg) logModalBg.classList.remove('open');
-    });
-
+    document.getElementById('userPill').addEventListener('click', () => { renderLogs(); logModalBg.classList.add('open'); });
+    document.getElementById('closeLogBtn').addEventListener('click', () => logModalBg.classList.remove('open'));
+    logModalBg.addEventListener('click', (e) => { if (e.target === logModalBg) logModalBg.classList.remove('open'); });
     document.getElementById('logoutBtn').addEventListener('click', () => {
       logModalBg.classList.remove('open');
       localStorage.removeItem(USER_KEY);
