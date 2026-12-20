@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Schedule | JOI MATE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;min-height:100vh;padding-bottom:60px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
+.top-btn.primary:hover{background:#fbbf24}
+
+.wrap{max-width:1360px;margin:0 auto;padding:20px 16px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
+input,select,textarea{background:#0b111c;border:1px solid #263348;color:#f8fafc;padding:7px 10px;border-radius:7px;font-size:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#f59e0b}
+
+.table-wrap{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1080px}
+thead th{background:#131c2b;color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:11px 10px;border-bottom:1px solid #263348;border-right:1px solid #1e293b}
+thead th:last-child{border-right:none}
+tbody td{padding:8px;border-bottom:1px solid #192231;border-right:1px solid #162030;vertical-align:top}
+tbody td:last-child{border-right:none}
+.row-label{background:#111827;font-size:11px;font-weight:800;color:#cbd5e1;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;width:130px;padding:12px 10px}
+.cell-ta{width:100%;min-height:74px;background:#0b111c;border:1px solid #1f2937;color:#f1f5f9;font-size:12px;line-height:1.4;resize:vertical;padding:7px}
+.cell-ta:focus{border-color:#f59e0b}
+.cell-in{width:100%;background:#0b111c;border:1px solid #1f2937;color:#cbd5e1;font-size:12px;padding:6px 8px}
+.save-hint{font-size:11px;color:#22c55e;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Weekly Schedule</div>
+      <div class="brand-sub">JOI MATE · MOD-08</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="top-btn" id="clearBtn" type="button">Clear Week</button>
+    <button class="top-btn primary" id="copyBtn" type="button">Copy Weekly Plan</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <label for="siteSelect">Site</label>
+      <select id="siteSelect">
+        <option>37 Albemarle Gardens, KT3 5BB</option>
+        <option>38 Cleveland Road, W13 8AR</option>
+        <option>58 The Mall, N14 6LN</option>
+        <option>49 Elmfield Road, SW17 8AG</option>
+        <option>37 The Downs, SW20 8HG</option>
+        <option>51 Loftus Road, W12 7EH</option>
+        <option>16 Enmore Road, SW15 6LL</option>
+        <option>11 Bemish Rd, SW15 1DG</option>
+        <option>115 Grand Drive, SW20 9EB</option>
+      </select>
+      <label for="weekLabel">Week</label>
+      <input type="text" id="weekLabel" value="WEEK 52 (21 Dec – 26 Dec)" style="width:220px;">
+    </div>
+    <span class="save-hint" id="saveStatus">Auto-saved</span>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Monday</th>
+            <th>Tuesday</th>
+            <th>Wednesday</th>
+            <th>Thursday</th>
+            <th>Friday</th>
+            <th>Saturday</th>
+          </tr>
+        </thead>
+        <tbody id="gridBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'joi_mate_weekly_schedule_v1';
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+const ROWS = [
+  { key:'weather', label:'Weather', type:'input', ph:'e.g. Cloudy / Sunny' },
+  { key:'work', label:'Work', type:'textarea', ph:'Work description...' },
+  { key:'labour', label:'Labour', type:'textarea', ph:'Workers assigned...' },
+  { key:'materials', label:'Materials & Tools', type:'textarea', ph:'Order / deliver...' },
+  { key:'note', label:'Notes', type:'textarea', ph:'Survey / inspection...' }
+];
+
+let store = {};
+try { store = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
+
+const $ = id => document.getElementById(id);
+const curKey = () => `${$('siteSelect').value}::${$('weekLabel').value.trim()}`;
+
+function getData() {
+  const k = curKey();
+  if (!store[k]) store[k] = {};
+  return store[k];
+}
+
+function saveStore() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+  const st = $('saveStatus');
+  st.textContent = 'Saved ✓';
+  setTimeout(() => st.textContent = 'Auto-saved', 1000);
+}
+
+function render() {
+  const data = getData();
+  $('gridBody').innerHTML = ROWS.map(r => `
+    <tr>
+      <td class="row-label">${r.label}</td>
+      ${DAYS.map(d => {
+        const val = (data[`${r.key}_${d}`] || '').replace(/"/g, '&quot;');
+        if (r.type === 'input') {
+          return `<td><input class="cell-in" data-f="${r.key}_${d}" value="${val}" placeholder="${r.ph}"></td>`;
+        }
+        return `<td><textarea class="cell-ta" data-f="${r.key}_${d}" placeholder="${r.ph}">${data[`${r.key}_${d}`] || ''}</textarea></td>`;
+      }).join('')}
+    </tr>
+  `).join('');
+
+  document.querySelectorAll('[data-f]').forEach(el => {
+    el.addEventListener('input', () => {
+      const d = getData();
+      d[el.dataset.f] = el.value;
+      saveStore();
+    });
+  });
+}
+
+$('siteSelect').onchange = render;
+$('weekLabel').onchange = render;
+
+$('clearBtn').onclick = () => {
+  if (!confirm('Clear all entries for this site & week?')) return;
+  delete store[curKey()];
+  saveStore();
+  render();
+};
+
+$('copyBtn').onclick = () => {
+  const data = getData();
+  let out = `📆 *WEEKLY SCHEDULE — ${$('weekLabel').value.trim()}*\n📍 *${$('siteSelect').value}*\n`;
+  DAYS.forEach(d => {
+    const w = data[`weather_${d}`] || '';
+    const wk = data[`work_${d}`] || '';
+    const lb = data[`labour_${d}`] || '';
+    const mt = data[`materials_${d}`] || '';
+    const nt = data[`note_${d}`] || '';
+    if (!w && !wk && !lb && !mt && !nt) return;
+    out += `\n*${d}*${w ? ` (${w})` : ''}\n`;
+    if (wk) out += `• Work: ${wk.replace(/\n/g, ', ')}\n`;
+    if (lb) out += `• Labour: ${lb.replace(/\n/g, ', ')}\n`;
+    if (mt) out += `• Mat/Tools: ${mt.replace(/\n/g, ', ')}\n`;
+    if (nt) out += `• Note: ${nt.replace(/\n/g, ', ')}\n`;
+  });
+  navigator.clipboard.writeText(out).then(() => {
+    const btn = $('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Weekly Plan', 1400);
+  });
+};
+
+render();
+</script>
+</body>
+</html>
