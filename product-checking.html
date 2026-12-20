@@ -1,235 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comparing Price | JOI MATE</title>
-  <style>
-    :root {
-      --bg-base: #0b0f14; --bg-panel: #121820; --bg-input: #0e1319;
-      --border: #232d3b; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
-      --green: #10b981; --green-soft: rgba(16, 185, 129, 0.14);
-      --text-primary: #f8fafc; --text-secondary: #94a3b8; --text-muted: #64748b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body {
-      background-color: var(--bg-base);
-      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
-    }
-    .topbar {
-      background: rgba(18,24,32,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 1rem; }
-    .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
-    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
-    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
-    .btn { padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
-    .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
-
-    main { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 1.5rem 1.25rem 4rem; }
-
-    .search-panel {
-      background: var(--bg-panel); border: 1px solid var(--accent); border-radius: 10px;
-      padding: 1.15rem 1.25rem; margin-bottom: 1.25rem;
-    }
-    .search-label { font-size: 0.72rem; font-weight: 800; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.55rem; display: block; }
-    .search-input {
-      width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
-      padding: 0.8rem 1rem; border-radius: 8px; font-size: 1rem; outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
-
-    .cat-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
-    .cat-pill {
-      padding: 0.42rem 0.8rem; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg-input); color: var(--text-secondary); font-size: 0.74rem; font-weight: 700; cursor: pointer;
-    }
-    .cat-pill:hover { border-color: var(--accent); color: var(--text-primary); }
-    .cat-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
-    .table-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; font-size: 0.76rem; color: var(--text-muted); font-weight: 700; flex-wrap: wrap; gap: 0.5rem; }
-    .sync-badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.55rem; border-radius: 5px; font-size: 0.7rem; font-weight: 700; }
-    .sync-ok { background: var(--green-soft); color: var(--green); }
-    .sync-warn { background: var(--accent-soft); color: var(--accent); }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-    table { width: 100%; border-collapse: collapse; min-width: 740px; }
-    thead th { text-align: left; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0.8rem 0.9rem; background: #0e1319; border-bottom: 1px solid var(--border); }
-    tbody td { padding: 0.85rem 0.9rem; font-size: 0.88rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tbody tr:last-child td { border-bottom: none; }
-    .cat-tag { display: inline-block; font-size: 0.62rem; font-weight: 700; color: var(--text-muted); background: var(--bg-input); border: 1px solid var(--border); padding: 0.12rem 0.4rem; border-radius: 4px; margin-top: 0.25rem; }
-    .best-price { color: var(--green); font-weight: 800; background: var(--green-soft); border-radius: 5px; padding: 0.25rem 0.55rem; display: inline-block; }
-    .live-btn {
-      display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.38rem 0.65rem;
-      border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input);
-      color: var(--text-secondary); text-decoration: none; font-size: 0.76rem; font-weight: 700;
-    }
-    .live-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .date-sub { display: block; font-size: 0.68rem; color: var(--text-muted); margin-top: 0.2rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparing Price — LAWSONS vs MGN</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px 16px 60px;min-height:100vh}
+.wrap{max-width:1160px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
+.hub{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub:hover{border-color:#f59e0b;color:#f59e0b}
+.title-wrap{display:flex;align-items:center;gap:10px}
+.title{font-size:15px;font-weight:800;color:#f59e0b;letter-spacing:.05em;text-transform:uppercase}
+.status{font-size:11px;color:#94a3b8;background:#131a26;border:1px solid #243044;padding:4px 10px;border-radius:99px}
+.status.ok{color:#22c55e;border-color:rgba(34,197,94,.4)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.search{flex:1;min-width:220px;background:#0f1622;border:1px solid #263348;border-radius:8px;color:#f8fafc;padding:10px 14px;font-size:14px;outline:none}
+.search:focus{border-color:#f59e0b}
+.btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:#f59e0b;color:#f59e0b}
+.btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
+.btn.primary:hover{background:#fbbf24}
+.btn.active{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.08)}
+.card{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:14px 16px}
+.sl{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.sv{font-size:20px;font-weight:800;color:#f8fafc}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1e293b}
+th{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;background:#0b111c}
+tr:hover td{background:rgba(255,255,255,.02)}
+.price{font-variant-numeric:tabular-nums;font-weight:700}
+.win{color:#22c55e}
+.date{display:block;font-size:10px;color:#64748b;font-weight:500;margin-top:2px}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.04em}
+.b-law{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}
+.b-mgn{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.b-same{background:rgba(148,163,184,.15);color:#cbd5e1}
+.empty{padding:40px 20px;text-align:center;color:#94a3b8;font-size:13px}
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:#0f1622;border:1px solid #2a3950;border-radius:12px;width:100%;max-width:560px;padding:22px}
+.modal h3{font-size:14px;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.modal p{font-size:12px;color:#94a3b8;margin-bottom:12px;line-height:1.5}
+textarea{width:100%;height:170px;background:#0b111c;border:1px solid #263348;border-radius:8px;color:#f8fafc;padding:12px;font-size:13px;font-family:monospace;outline:none;resize:vertical}
+textarea:focus{border-color:#f59e0b}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.hint{font-size:11px;color:#64748b;margin-top:10px}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-left">
-      <a href="./index.html" class="back-btn">&larr; Hub</a>
-      <div>
-        <div class="page-title">COMPARING PRICE</div>
-        <div class="page-sub">JOI MATE &middot; MOD-02</div>
-      </div>
+<div class="wrap">
+  <div class="top">
+    <a class="hub" href="index.html">← Back to Hub</a>
+    <div class="title-wrap">
+      <div class="title">Comparing Price · LAWSONS vs MGN</div>
+      <div class="status" id="statusBadge">Loading...</div>
     </div>
-    <div>
-      <button class="btn" id="syncBtn" onclick="loadLivePrices()">Sync Now</button>
-    </div>
-  </header>
+  </div>
 
-  <main>
-    <div class="search-panel">
-      <label class="search-label" for="searchInput">Quick Product Search (just type a keyword)</label>
-      <input type="text" id="searchInput" class="search-input" placeholder="e.g. PLASTER, TIMBER, PIR, CT1, CEMENT, SAND, SCREW, PIPE..." autofocus>
-      <div class="cat-bar" id="catBar"></div>
-    </div>
+  <div class="stats">
+    <div class="stat"><div class="sl">Total Items</div><div class="sv" id="stTotal">0</div></div>
+    <div class="stat"><div class="sl">LAWSONS Cheaper</div><div class="sv" id="stLaw" style="color:#60a5fa">0</div></div>
+    <div class="stat"><div class="sl">MGN Cheaper</div><div class="sv" id="stMgn" style="color:#4ade80">0</div></div>
+    <div class="stat"><div class="sl">Avg Price Diff</div><div class="sv" id="stDiff">£0.00</div></div>
+  </div>
 
-    <div class="panel">
-      <div class="table-meta">
-        <span id="countText">Showing 0 items</span>
-        <span id="syncStatus" class="sync-badge sync-warn">Syncing...</span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>LAWSONS</th>
-              <th>MGN</th>
-              <th>Best (Account)</th>
-              <th>Screwfix</th>
-              <th>Toolstation</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
+  <div class="toolbar">
+    <input class="search" id="searchInput" type="text" placeholder="Search item name (e.g. 47x100, C24, plasterboard, 2.4m)...">
+    <button class="btn active" data-filter="ALL">All</button>
+    <button class="btn" data-filter="LAWSONS">LAWSONS Cheaper</button>
+    <button class="btn" data-filter="MGN">MGN Cheaper</button>
+    <button class="btn" id="refreshBtn">↻ Refresh</button>
+    <button class="btn primary" id="bulkBtn">+ Bulk Paste</button>
+  </div>
 
-  <script>
-const sheet = SpreadsheetApp.openById('AKfycbxt_NwO8BMRF9Z5-gjI3OVeeWZYFDloPaU5whDnfRy3dRmq0aRwLFV8pQaRbqNpLROmOw').getSheetByName(SHEET_NAME);  
-    const KEY = 'joi_price_catalog_v3';
-    const CATEGORIES = ['ALL', 'TIMBER & BOARD', 'INSULATION', 'AGGREGATES & BLOCKS', 'PLASTERING & TILING', 'ROOFING & PLUMBING', 'FIXINGS & SEALANTS'];
-
-    // Fallback default catalog (used before first live sync or when offline)
-    const DEFAULT_CATALOG = [
-      { cat: 'TIMBER & BOARD', name: '47x100mm (4x2) C24 Treated Timber 3.0m', lawsons: 4.89, lDate: '2026-12', mgn: 4.95, mDate: '2026-12 (£1.65/m)' },
-      { cat: 'TIMBER & BOARD', name: '47x100mm (4x2) C24 Treated Timber 3.6m', lawsons: 5.87, lDate: '2026-12', mgn: 5.94, mDate: '2026-12 (£1.65/m)' },
-      { cat: 'TIMBER & BOARD', name: '47x150mm (6x2) C24 Treated Timber 3.0m', lawsons: 7.33, lDate: '2026-10', mgn: 9.45, mDate: '2026-10 (£3.15/m)' },
-      { cat: 'TIMBER & BOARD', name: '12.5mm Standard Plasterboard T/E 2400x1200mm', lawsons: 8.27, lDate: '2026-10', mgn: 8.49, mDate: '2026-10' },
-      { cat: 'TIMBER & BOARD', name: '12.5mm Moisture Resistant Plasterboard T/E', lawsons: 15.95, lDate: '2026-10', mgn: 11.99, mDate: '2026-10' },
-      { cat: 'INSULATION', name: '100mm PIR Insulation Board 2400x1200mm', lawsons: 33.59, lDate: '2026-12', mgn: 34.84, mDate: '2026-12' },
-      { cat: 'AGGREGATES & BLOCKS', name: 'General Purpose / Multicem Cement 25kg Bag', lawsons: 5.99, lDate: '2026-12', mgn: 5.99, mDate: '2026-12' },
-      { cat: 'AGGREGATES & BLOCKS', name: 'MOT Type 1 Sub Base Bulk Bag', lawsons: 49.95, lDate: '2026-12', mgn: 55.00, mDate: '2026-10' },
-      { cat: 'ROOFING & PLUMBING', name: '110mm Black Soil Pipe 3m', lawsons: 17.32, lDate: '2026-12', mgn: 13.00, mDate: '2026-12' },
-      { cat: 'FIXINGS & SEALANTS', name: 'Black Drywall Screws 3.5x38mm (Box 1000)', lawsons: 11.88, lDate: '2026-10', mgn: 11.12, mDate: '2026-10' }
-    ];
-
-    let catalog = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT_CATALOG;
-    let activeCat = 'ALL';
-
-    function save() { localStorage.setItem(KEY, JSON.stringify(catalog)); }
-
-    function renderCats() {
-      document.getElementById('catBar').innerHTML = CATEGORIES.map(c => `
-        <button class="cat-pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
-      `).join('');
-    }
-
-    function renderTable() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = catalog.filter(item => {
-        const matchCat = activeCat === 'ALL' || item.cat === activeCat;
-        const matchQ = !q || item.name.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
-
-      document.getElementById('countText').textContent = `Showing ${filtered.length} of ${catalog.length} items`;
-
-      const body = document.getElementById('tableBody');
-      if (filtered.length === 0) {
-        body.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:2rem;">No matching products found.</td></tr>`;
-        return;
-      }
-
-      body.innerHTML = filtered.map(r => {
-        const hasL = r.lawsons !== null && !isNaN(r.lawsons);
-        const hasM = r.mgn !== null && !isNaN(r.mgn);
-        let best = '-';
-        let lBest = false, mBest = false;
-        if (hasL && hasM) {
-          if (r.lawsons <= r.mgn) { best = 'LAWSONS'; lBest = true; }
-          else { best = 'MGN'; mBest = true; }
-        } else if (hasL) { best = 'LAWSONS'; lBest = true; }
-        else if (hasM) { best = 'MGN'; mBest = true; }
-
-        const qEnc = encodeURIComponent(r.name);
-        return `
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>
-              <strong>${r.name}</strong><br>
-              <span class="cat-tag">${r.cat}</span>
-            </td>
-            <td>
-              ${hasL ? (lBest ? `<span class="best-price">£${Number(r.lawsons).toFixed(2)}</span>` : `£${Number(r.lawsons).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
-              ${r.lDate ? `<span class="date-sub">${r.lDate}</span>` : ''}
-            </td>
-            <td>
-              ${hasM ? (mBest ? `<span class="best-price">£${Number(r.mgn).toFixed(2)}</span>` : `£${Number(r.mgn).toFixed(2)}`) : '<span style="color:#64748b;">-</span>'}
-              ${r.mDate ? `<span class="date-sub">${r.mDate}</span>` : ''}
-            </td>
-            <td><strong style="color:${best === '-' ? '#64748b' : '#10b981'};">${best}</strong></td>
-            <td><a class="live-btn" target="_blank" href="https://www.screwfix.com/search?search=${qEnc}">Check ↗</a></td>
-            <td><a class="live-btn" target="_blank" href="https://www.toolstation.com/search?q=${qEnc}">Check ↗</a></td>
+            <th>Item Name</th>
+            <th>Unit</th>
+            <th>LAWSONS (Ex VAT)</th>
+            <th>MGN (Ex VAT)</th>
+            <th>Cheaper</th>
+            <th>Diff (£)</th>
           </tr>
-        `;
-      }).join('');
+        </thead>
+        <tbody id="tbody">
+          <tr><td colspan="6" class="empty">Loading prices from Google Sheet...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="hint">Tip: Just drop invoice PDFs into your Google Drive folder and run <code>processNewInvoices</code> — new items are added automatically with zero manual typing.</div>
+</div>
+
+<!-- Bulk Paste Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Bulk Paste Items (Local Preview)</h3>
+    <p>Paste lines in the format: <strong>Item Name, Unit, LAWSONS £, MGN £</strong> (one per line, comma or tab separated). Great for pasting straight from Excel or email quotes.</p>
+    <textarea id="bulkText" placeholder="47x100 C24 Timber 3.6m, length, 8.40, 7.95&#10;12.5mm Plasterboard 2400x1200, sheet, 9.20, 9.50"></textarea>
+    <div class="modal-actions">
+      <button class="btn" id="closeModal">Cancel</button>
+      <button class="btn primary" id="applyBulk">Add to Table</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRICE_API_URL = 'https://script.google.com/macros/s/AKfycbxt_NwO8BMRF9Z5-gjI3OVeeWZYFDloPaU5whDnfRy3dRmq0aRwLFV8pQaRbqNpLROmOw/exec';
+
+let allItems = [];
+let currentFilter = 'ALL';
+
+const $ = id => document.getElementById(id);
+
+function fmtGBP(val) {
+  return (val === null || val === undefined || isNaN(val)) ? '—' : `£${Number(val).toFixed(2)}`;
+}
+
+async function loadFromSheet() {
+  const badge = $('statusBadge');
+  badge.textContent = 'Syncing...';
+  badge.className = 'status';
+  try {
+    const res = await fetch(PRICE_API_URL);
+    const data = await res.json();
+    if (data && Array.isArray(data.items)) {
+      allItems = data.items;
+      badge.textContent = `Synced (${data.items.length} items)`;
+      badge.className = 'status ok';
+    } else {
+      badge.textContent = 'No data returned';
     }
+  } catch (err) {
+    badge.textContent = 'API Offline (Check Deployment)';
+    console.error(err);
+  }
+  render();
+}
 
-    async function loadLivePrices() {
-      const badge = document.getElementById('syncStatus');
-      badge.textContent = 'Syncing with Google Sheets...';
-      badge.className = 'sync-badge sync-warn';
-      try {
-        const res = await fetch(SHEET_API_URL);
-        if (!res.ok) throw new Error('Network response was not ok');
-        const liveData = await res.json();
-        if (Array.isArray(liveData) && liveData.length > 0) {
-          catalog = liveData;
-          save();
-          const now = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-          badge.textContent = `Live · Updated ${now}`;
-          badge.className = 'sync-badge sync-ok';
-        } else {
-          badge.textContent = 'Sheet empty · Showing cached';
-          badge.className = 'sync-badge sync-warn';
-        }
-      } catch (err) {
-        console.warn('Live sync failed, using cached prices:', err);
-        badge.textContent = 'Offline / Cached (Check Web App access)';
-        badge.className = 'sync-badge sync-warn';
-      }
-      renderTable();
+function render() {
+  const q = $('searchInput').value.trim().toLowerCase();
+  const filtered = allItems.filter(it => {
+    const matchText = !q || String(it.name || '').toLowerCase().includes(q);
+    const matchFilter = currentFilter === 'ALL' || String(it.cheaper || '').toUpperCase() === currentFilter;
+    return matchText && matchFilter;
+  });
+
+  // Stats
+  const lawCnt = allItems.filter(i => i.cheaper === 'LAWSONS').length;
+  const mgnCnt = allItems.filter(i => i.cheaper === 'MGN').length;
+  const diffs = allItems.map(i => Number(i.diff)).filter(n => !isNaN(n) && n > 0);
+  const avgDiff = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
+
+  $('stTotal').textContent = allItems.length;
+  $('stLaw').textContent = lawCnt;
+  $('stMgn').textContent = mgnCnt;
+  $('stDiff').textContent = fmtGBP(avgDiff);
+
+  const tbody = $('tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching items. Drop invoices into Drive or click <strong>+ Bulk Paste</strong>.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(it => {
+    const lp = it.lawsonsPrice;
+    const mp = it.mgnPrice;
+    const lawWin = it.cheaper === 'LAWSONS';
+    const mgnWin = it.cheaper === 'MGN';
+    let badge = '<span class="badge b-same">—</span>';
+    if (lawWin) badge = '<span class="badge b-law">LAWSONS</span>';
+    else if (mgnWin) badge = '<span class="badge b-mgn">MGN</span>';
+    else if (it.cheaper === 'SAME') badge = '<span class="badge b-same">SAME</span>';
+
+    return `
+      <tr>
+        <td><strong>${it.name}</strong></td>
+        <td style="color:#94a3b8">${it.unit || 'ea'}</td>
+        <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(lp)}<span class="date">${it.lawsonsDate || ''}</span></td>
+        <td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(mp)}<span class="date">${it.mgnDate || ''}</span></td>
+        <td>${badge}</td>
+        <td class="price">${fmtGBP(it.diff)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Events
+$('searchInput').addEventListener('input', render);
+$('refreshBtn').addEventListener('click', loadFromSheet);
+
+document.querySelectorAll('[data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+// Bulk Paste Modal
+$('bulkBtn').addEventListener('click', () => $('modalBg').classList.add('open'));
+$('closeModal').addEventListener('click', () => $('modalBg').classList.remove('open'));
+$('applyBulk').addEventListener('click', () => {
+  const lines = $('bulkText').value.split('\n').map(l => l.trim()).filter(Boolean);
+  lines.forEach(line => {
+    const parts = line.split(/[,\t]/).map(s => s.trim());
+    if (!parts[0]) return;
+    const name = parts[0];
+    const unit = parts[1] || 'ea';
+    const lp = parseFloat((parts[2] || '').replace(/[£,]/g, ''));
+    const mp = parseFloat((parts[3] || '').replace(/[£,]/g, ''));
+    const validL = !isNaN(lp) ? lp : null;
+    const validM = !isNaN(mp) ? mp : null;
+    let cheaper = '-';
+    let diff = null;
+    if (validL !== null && validM !== null) {
+      cheaper = validL < validM ? 'LAWSONS' : (validM < validL ? 'MGN' : 'SAME');
+      diff = Math.abs(validL - validM);
     }
+    allItems.unshift({ name, unit, lawsonsPrice: validL, lawsonsDate: 'manual', mgnPrice: validM, mgnDate: 'manual', cheaper, diff });
+  });
+  $('bulkText').value = '';
+  $('modalBg').classList.remove('open');
+  render();
+});
 
-    window.setCat = (c) => { activeCat = c; renderCats(); renderTable(); };
-    document.getElementById('searchInput').addEventListener('input', renderTable);
-
-    renderCats();
-    renderTable();
-    loadLivePrices();
-  </script>
+loadFromSheet();
+</script>
 </body>
 </html>
