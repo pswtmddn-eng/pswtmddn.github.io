@@ -451,11 +451,17 @@ function populateSites() {
 
 window.updateRow = (idx, field, val) => {
   rows[idx][field] = val;
-  if (field === 'name' && val === 'SUBCONTRACTOR') rows[idx].color = 'blue';
-  if (field === 'name' && val === 'OFF') { rows[idx].work = 'OFF'; rows[idx].color = 'white'; }
+  if (field === 'name' && val === 'SUBCONTRACTOR') {
+    rows[idx].color = 'blue';
+    if ((rows[idx].work || '').toUpperCase() === 'OFF') rows[idx].work = '';
+  }
+  if (field === 'name' && val === 'OFF') {
+    rows[idx].work = 'OFF';
+    rows[idx].color = 'white';
+  }
   saveHistory();
-  if (field === 'name' || field === 'work') renderSideCards();
-  if (field === 'name' && (val === 'OFF' || val === 'SUBCONTRACTOR')) render();
+  if (field === 'name' || field === 'work') render();
+  else renderSideCards();
 };
 
 window.updateSiteField = (site, field, val) => {
@@ -463,18 +469,64 @@ window.updateSiteField = (site, field, val) => {
   saveHistory();
 };
 
+function getFirstUnassignedWorker() {
+  const activeSet = getActiveWorkerNames();
+  const free = labourRates.find(l => !activeSet.has(l.name.toUpperCase()));
+  return free ? free.name : (labourRates[0]?.name || 'LIN');
+}
+
+// + button: if site is OFF, reactivate it and move it to the top active section immediately
 window.addRowToSite = site => {
-  const lastIdx = rows.findLastIndex(r => r.site === site);
-  const ref = lastIdx !== -1 ? rows[lastIdx] : { time:'8 AM', managers:[], note:'', color:'purple' };
-  const newItem = { time: ref.time, name:'LIN', title:'', site, work:'', managers:[...(ref.managers||[])], note: ref.note||'', color: ref.color||'purple' };
-  if (lastIdx !== -1) rows.splice(lastIdx + 1, 0, newItem);
-  else rows.push(newItem);
+  const siteIdxs = rows.map((r, i) => ({ r, i })).filter(x => x.r.site === site);
+  const allOff = siteIdxs.length > 0 && siteIdxs.every(x => isRowOff(x.r));
+  const nextWorker = getFirstUnassignedWorker();
+
+  if (allOff) {
+    // Convert the first OFF row of this site into an active row -> auto-moves to top section
+    const target = rows[siteIdxs[0].i];
+    target.name = nextWorker;
+    target.title = '';
+    target.work = '';
+    target.time = target.time || '8 AM';
+    target.color = target.color === 'white' ? 'purple' : target.color;
+  } else {
+    const lastIdx = siteIdxs.length ? siteIdxs[siteIdxs.length - 1].i : -1;
+    const ref = lastIdx !== -1 ? rows[lastIdx] : { time:'8 AM', managers:[], note:'', color:'purple' };
+    const newItem = {
+      time: ref.time || '8 AM',
+      name: nextWorker,
+      title: '',
+      site,
+      work: '',
+      managers: [...(ref.managers || [])],
+      note: ref.note || '',
+      color: ref.color === 'white' ? 'purple' : (ref.color || 'purple')
+    };
+    if (lastIdx !== -1) rows.splice(lastIdx + 1, 0, newItem);
+    else rows.push(newItem);
+  }
   saveHistory();
   render();
 };
 
+// X button: if it's the last row of a site, move the site to OFF at the bottom instead of deleting the site
 window.delRow = idx => {
-  rows.splice(idx, 1);
+  const site = rows[idx].site;
+  const sameSiteCount = rows.filter(r => r.site === site).length;
+  if (sameSiteCount <= 1) {
+    rows[idx] = {
+      time: '',
+      name: 'OFF',
+      title: '',
+      site,
+      work: 'OFF',
+      managers: [],
+      note: '',
+      color: 'white'
+    };
+  } else {
+    rows.splice(idx, 1);
+  }
   saveHistory();
   render();
 };
@@ -672,11 +724,12 @@ function render() {
       }
 
       html += `<td class="no-cap center" style="background:#f8fafc;">
-        <button type="button" class="mini-del" title="Remove row" onclick="delRow(${r.idx})">✕</button>
+        <button type="button" class="mini-del" title="Remove row (moves site to OFF if last)" onclick="delRow(${r.idx})">✕</button>
       </td></tr>`;
     });
   });
 
+  // Unassigned labour automatically treated as OFF at the bottom
   if (filter === 'ALL') {
     const activeSet = getActiveWorkerNames();
     labourRates.filter(l => !activeSet.has(l.name.toUpperCase())).forEach((w, idx) => {
@@ -725,7 +778,7 @@ $('siteForm').onsubmit = e => {
   e.preventDefault();
   const addr = $('sAddr').value.trim();
   const color = $('sColor').value;
-  rows.push({ time:$('sTime').value.trim(), name:color==='white'?'OFF':'LIN', title:'', site:addr, work:color==='white'?'OFF':'', managers:[], note:'', color });
+  rows.push({ time:$('sTime').value.trim(), name:color==='white'?'OFF':getFirstUnassignedWorker(), title:'', site:addr, work:color==='white'?'OFF':'', managers:[], note:'', color });
   saveHistory(); $('siteModalBg').classList.remove('open'); render();
 };
 
