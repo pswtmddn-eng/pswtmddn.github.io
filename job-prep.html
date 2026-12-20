@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Prep — Site Checklists</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:60px}
+
+/* Top Header Bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:16px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:0;z-index:20}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;line-height:1.15;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
+.top-btn.primary:hover{background:#fbbf24}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+
+/* Task Selector Grid */
+.section-label{font-size:11px;font-weight:800;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase;margin:16px 0 10px}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:20px}
+.job-btn{background:#0f1622;border:1px solid #1e293b;border-radius:9px;padding:12px 14px;text-align:left;color:#cbd5e1;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:4px}
+.job-btn:hover{border-color:#f59e0b;color:#f8fafc}
+.job-btn.active{background:rgba(245,158,11,.12);border-color:#f59e0b;color:#f59e0b}
+.job-btn .jb-title{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.job-btn .jb-sub{font-size:10px;color:#94a3b8;font-weight:600}
+.job-btn.active .jb-sub{color:#fbbf24}
+
+/* Progress Card */
+.prog-bar-wrap{background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:16px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.prog-info h2{font-size:16px;font-weight:800;color:#f8fafc;text-transform:uppercase;letter-spacing:.04em}
+.prog-info p{font-size:12px;color:#94a3b8;margin-top:3px}
+.prog-right{display:flex;align-items:center;gap:12px;min-width:200px}
+.bar-bg{flex:1;height:8px;background:#1e293b;border-radius:99px;overflow:hidden;min-width:120px}
+.bar-fill{height:100%;background:#22c55e;border-radius:99px;transition:width .2s}
+.prog-pct{font-size:13px;font-weight:800;color:#22c55e;min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* Category Cards */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.cat-card{background:#0f1622;border:1px solid #1e293b;border-radius:10px;overflow:hidden}
+.cat-head{background:#131c2b;padding:10px 14px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center}
+.cat-title{font-size:11px;font-weight:800;color:#f59e0b;letter-spacing:.07em;text-transform:uppercase}
+.cat-cnt{font-size:11px;color:#94a3b8;font-weight:700}
+
+.item-list{list-style:none}
+.item-row{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-bottom:1px solid #162030;cursor:pointer;transition:background .12s;user-select:none}
+.item-row:last-child{border-bottom:none}
+.item-row:hover{background:#141e2e}
+.item-row.checked{background:rgba(34,197,94,.06)}
+.chk{width:18px;height:18px;min-width:18px;border:2px solid #334155;border-radius:5px;display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:11px;font-weight:900;color:transparent;transition:.12s}
+.item-row.checked .chk{background:#22c55e;border-color:#22c55e;color:#052e16}
+.item-body{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item-name{font-size:13px;font-weight:600;color:#f1f5f9;line-height:1.35}
+.item-row.checked .item-name{color:#64748b;text-decoration:line-through}
+.item-note{display:block;font-size:11px;color:#94a3b8;font-weight:500;margin-top:2px}
+.item-qty{font-size:11px;font-weight:800;color:#f59e0b;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.item-row.checked .item-qty{opacity:.45}
+
+/* Reference note box */
+.ref-box{margin-top:16px;background:#0f1622;border:1px dashed #334155;border-radius:9px;padding:12px 16px;font-size:12px;color:#cbd5e1;line-height:1.5}
+.ref-box strong{color:#f59e0b}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Job Prep</div>
+      <div class="brand-sub">JOI MATE · TOOL &amp; MATERIAL CHECKLIST</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="top-btn" id="resetJobBtn" type="button">Reset This Job</button>
+    <button class="top-btn primary" id="copyListBtn" type="button">Copy Missing Items</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="section-label">1. Select Work / Kit</div>
+  <div class="job-grid" id="jobGrid"></div>
+
+  <div class="prog-bar-wrap">
+    <div class="prog-info">
+      <h2 id="activeTitle">—</h2>
+      <p id="activeSub">Tap items as you load them into the van or onto site.</p>
+    </div>
+    <div class="prog-right">
+      <div class="bar-bg"><div class="bar-fill" id="barFill" style="width:0%"></div></div>
+      <div class="prog-pct" id="progPct">0 / 0</div>
+    </div>
+  </div>
+
+  <div class="cat-grid" id="catGrid"></div>
+  <div id="refWrap"></div>
+</div>
+
+<script>
+const JOBS = [
+  {
+    id: 'van', title: 'Van Standard', desc: 'Daily van stock',
+    cats: {
+      'POWER TOOL': [['Impact Drill','1'],['Combi Drill','1'],['Angle Grinder','1']],
+      'DRILL BIT': [['PZ2 Bit','1'],['PH2 Bit','1']],
+      'BLADE': [['Multi Tool Blade','3'],['Jigsaw Blade','3'],['Grinder Blade','3']],
+      'SCREW': [['80mm Screw','1'],['100mm Screw','1']],
+      'TAPE': [['Duct Tape','1'],['Masking Tape','1'],['Aluminium Foil Tape','1']],
+      'FOAM': [['Expanding Foam','1'],['Foam Gun','1'],['Foam Cleaner','1'],['Foam Nozzle','3']],
+      'PIPE & FITTINGS': [['End Cap (15mm)','1 Pack'],['End Cap (22mm)','1 Pack'],['Isolating Valve (15mm)','1 Pack'],['Reducer (40mm–32mm)','2'],['Reducer (32mm–22mm)','2'],['Reducer (22mm–15mm)','2']],
+      'ELECTRIC': [['Wago Connectors','1 Pack'],['Extension Lead','1']],
+      'SILICONE & ADHESIVE': [['CT1','1'],['Decorator Caulk','1'],['Silicone Gun','1']],
+      'ETC': [['Wall Plugs','1 Pack'],['Cable Ties','1 Pack'],['Dust Mask','1 Pack'],['Gloves','1 Pack']]
+    }
+  },
+  {
+    id: 'toolbox', title: 'Plumber Tool Box', desc: 'V1 / V2 / NAM kit',
+    cats: {
+      'SPANNER': [['6" Adjustable Spanner','1'],['8" Adjustable Spanner','2'],['10" Adjustable Spanner','2'],['12" Adjustable Spanner','1']],
+      'GRIPS & CUTTERS': [['10" Water Pump Pliers (Grips)','1'],['12" Water Pump Pliers (Grips)','1'],['Side Cutter','1'],['15mm Pipe Slice (Cutter)','1'],['22mm Pipe Slice (Cutter)','1']],
+      'SEALING & TAPE': [['PTFE Tape','1'],['Solvent Weld Cement (PVC)','1']],
+      'SOLDERING': [['Blowtorch','1'],['MAP//Pro Gas','1'],['Lead-Free Solder Wire','1']],
+      'ETC': [['Hole Saw Set','1'],['Spirit Level','1']]
+    }
+  },
+  {
+    id: 'site_setup', title: 'Site Set Up', desc: 'H&S, welfare & protection',
+    ref: '<strong>Shed Ref (38CR):</strong> Timber 2×4, 3m ×25 · OSB 11mm/18mm ×15 · Chippy Screw 80mm ×2 box · DPM or Tarpaulin',
+    cats: {
+      'H&S': [['First Aid Kit','1'],['Fire Extinguisher','2'],['H&S Poster','1'],['Site Safety Sign (Vertical)','2'],['Site Safety Sign (Horizontal)','1'],['Site Entrance Safety Sign','1'],['Hi-Vis Vest','3'],['Toilet Tissue','2'],['OSB Board 11mm','1']],
+      'BOOKING & WELFARE': [['Skip','1'],['Portaloo','1'],['Heras Fence','2'],['Microwave','1'],['Toilet Tissue (Welfare)','2']],
+      'POWER TOOL': [['Combi Drill','1'],['Impact Drill','1'],['Extension Lead','1'],['Hammer Drill','1'],['Multi Tool','1'],['Angle Grinder','1'],['Site Light','1']],
+      'HAND TOOL': [['Hammer','2'],['Chisel','2'],['Hex Wrench Set','1'],['Crowbar','1'],['Broom','1'],['Dustpan & Brush','1']],
+      'MATERIALS': [['Key Safe Locker','1'],['Heavy Duty Rubble Bags','50'],['50mm Screw Bucket','1'],['80mm Screw Bucket','1'],['Yellow Bucket','2']],
+      'PROTECTION': [['OSB Board 11mm (Driveway)','5'],['Carpet Protector Roll','1'],['Correx Sheet (Doors/Handrails)','12']],
+      'HOARDING': [['C16 2×4, 3m','10'],['C24 2×6, 3m','4'],['C24 2×2, 4m','8'],['OSB Board 11mm','10']]
+    }
+  },
+  {
+    id: 'strip_out', title: 'Strip Out', desc: 'Demolition & clearing',
+    cats: {
+      'POWER TOOL': [['Impact Drill','1'],['Combi Drill','1'],['Hammer Drill','2'],['SDS Plus Flat Chisel Bit','1 Set'],['Breaker','1'],['Angle Grinder','1']],
+      'HAND TOOL': [['Hammer','2'],['Chisel','2'],['Crowbar (Short)','1'],['Crowbar (Long)','1'],['Shovel (Long)','2'],['Wheelbarrow','1']],
+      'PROTECTION & ETC': [['Carpet Protector','1 Roll'],['Correx Sheet','5+'],['Heavy Duty Rubble Bags','100+'],['Yellow Bucket','2']]
+    }
+  },
+  {
+    id: 'foundation', title: 'Foundation', desc: 'Digging, rebar & pouring',
+    ref: '<strong>Standard Check:</strong> Width 600mm · Depth 1,000mm · Concrete Mix 1:5 or 1:6',
+    cats: {
+      '1. DIGGING — POWER TOOL': [['Breaker','2'],['Angle Grinder','1'],['Laser Level','1'],['Chalk Line','1']],
+      '1. DIGGING — HAND TOOL': [['Shovel (Short)','2'],['Shovel (Long)','4'],['Trench Shovel','1'],['Pickaxe','1'],['Sledgehammer','1'],['Crowbar (Short)','1'],['Crowbar (Long)','1']],
+      '1. DIGGING — ETC': [['Wheelbarrow','2'],['Yellow Bucket','4'],['Heavy Duty Rubble Bags','100+'],['OSB Board 18mm','2+'],['Timber for Poles','TBC']],
+      '2. REINFORCEMENT': [['Hammer Drill','1'],['SDS Drill Bit for Rebar (Check Length)','2'],['Angle Grinder','1'],['Rebar (HT10)','TBC'],['Mesh (A393 or A142)','TBC'],['Chemical Resin (Kemp)','TBC']],
+      '3. POURING & SCREEDING': [['Cement Mixer','2+'],['Shovel (Long)','4+'],['Flooring Trowel','2'],['Wheelbarrow','2+'],['Cement (1:5 or 1:6)','TBC'],['Ballast','TBC'],['Sharp Sand (Screed)','TBC'],['Insulation Edge Strip','TBC']]
+    }
+  },
+  {
+    id: 'masonry', title: 'Masonry', desc: 'Brick & blockwork',
+    ref: '<strong>Standard Sizes:</strong> Brick 215×102.5×65mm · Concrete Block 440×215×100mm',
+    cats: {
+      'BRICK & BLOCK': [['Bricks','TBC'],['Engineering Brick','TBC'],['Concrete Block (440×215×100)','TBC'],['Thermalite Block','TBC']],
+      'MATERIALS': [['Building Sand','TBC'],['Cement','TBC'],['Mortar Plasticiser','1']],
+      'POWER TOOL & ACCESS': [['Cement Mixer','1'],['Trestles','2+'],['Angle Grinder','1']],
+      'HAND TOOL': [['Brick Trowel','2'],['Pointing Trowel','1'],['Line & Pins','1'],['Corner Blocks','1 Set']],
+      'DPC & INSULATION': [['DPC Roll','TBC'],['Cavity Tray','TBC'],['Cavity Wall Insulation','TBC']],
+      'SUPPORT': [['Wall Ties','1 Box'],['Wall Starter Kit','TBC'],['Lintels','TBC'],['Padstones','TBC']]
+    }
+  },
+  {
+    id: 'beam_block', title: 'Beam & Block', desc: 'Precast floor install',
+    cats: {
+      'POWER TOOL': [['Angle Grinder (Diamond Blade)','1'],['Breaker / Hammer Drill','1'],['Laser Level','1']],
+      'HAND TOOL': [['Lump Hammer','2'],['Bolster Chisel','2'],['Crowbar / Pinch Bar','2'],['Tape Measure & String Line','1'],['Shovel & Broom','1']],
+      'MATERIALS': [['Concrete Beams','TBC'],['Infill Blocks (440×215×100)','TBC'],['DPC Roll','1+'],['Building Sand & Cement (Grout)','TBC'],['Air Bricks & Telescopic Vents','TBC']]
+    }
+  },
+  {
+    id: 'plasterboard', title: 'Plasterboard', desc: 'Boarding & fixing',
+    ref: '<strong>Edge Type:</strong> S/E (Square Edge) or T/E (Tapered Edge) — verify on drawing.',
+    cats: {
+      'BOARDS (FROM SHEET)': [['Standard Board','TBC'],['Moisture Resistant Board','TBC'],['Fireline Board','TBC'],['Cement Board','TBC']],
+      'POWER TOOL': [['Impact / Drywall Screwgun','1'],['Combi Drill','1'],['Multi Tool','1'],['Laser Level','1']],
+      'HAND TOOL': [['Stanley Knife & Blades','2'],['T-Square (1200mm)','1'],['Rasp / Surform','1'],['Hop-up / Trestle','2'],['Tape Measure & Pencil','2']],
+      'MATERIALS': [['Drywall Screws (38mm / 50mm)','1 Box+'],['Scrim / Joint Tape','2 Rolls'],['Drywall Adhesive (Dot & Dab)','TBC'],['Expanding Foam (Gaps)','2']]
+    }
+  },
+  {
+    id: 'insulation', title: 'Insulation', desc: 'PIR & mineral wool',
+    cats: {
+      'POWER TOOL': [['Circular Saw / Multi Tool','1'],['Combi / Impact Drill','1']],
+      'HAND TOOL': [['Insulation Saw (Fine Tooth)','2'],['Stanley Knife','2'],['Tape Measure','2'],['Staple Gun','1']],
+      'MATERIALS': [['PIR Rigid Board (50/100mm)','TBC'],['Mineral Wool Roll (Acoustic/Thermal)','TBC'],['Aluminium Foil Tape','3 Rolls'],['Expanding Foam & Gun','2'],['Breather / Vapour Membrane (VCL)','1 Roll'],['PPE: FFP3 Mask & Gloves','1 Pack']]
+    }
+  },
+  {
+    id: 'skimming', title: 'Skim & Bonding', desc: 'Plastering finish',
+    cats: {
+      'POWER TOOL': [['Paddle Mixer','1'],['Site Light','1'],['Extension Lead','1']],
+      'HAND TOOL': [['Finishing Trowel','2'],['Hawk','2'],['Bucket Trowel','1'],['Mixing Buckets','2+'],['Speedskim / Feather Edge','1'],['Paint Brush (Wetting)','1'],['Sponge Float','1']],
+      'MATERIALS': [['Multi-Finish Plaster (25kg)','TBC'],['Bonding Coat / Hardwall','TBC'],['PVA / Blue Grit','1 Tub'],['Corner Beads & Stop Beads','TBC'],['Scrim Tape','2 Rolls'],['Dust Sheets','3+']]
+    }
+  },
+  {
+    id: 'painting', title: 'Painting', desc: 'Prep, mist & finish',
+    cats: {
+      'HAND TOOL': [['9" Roller Frame & Pole','2'],['4" Mini Roller','2'],['Cutting-In Brushes (1.5"/2")','3'],['Filling Knife & Scraper','2'],['Sanding Block / Pole Sander','1']],
+      'MATERIALS': [['Contract Matt (Mist Coat)','TBC'],['Emulsion Paint (Walls/Ceiling)','TBC'],['Undercoat / Gloss / Satin','TBC'],['Easy Fill / Powder Filler','1 Bag'],['Decorator Caulk','3'],['Masking Tape','3 Rolls'],['Dust Sheets','4+']]
+    }
+  },
+  {
+    id: 'plumbing', title: 'Plumbing', desc: '1st & 2nd fix',
+    cats: {
+      'POWER TOOL': [['Combi / Impact Drill','1'],['SDS Hammer Drill','1'],['Multi Tool','1'],['Hole Saw Kit','1']],
+      'HAND TOOL': [['Pipe Cutters (15mm / 22mm)','1 Set'],['Adjustable Spanners (6"–12")','1 Set'],['Water Pump Pliers (Grips)','2'],['Blowtorch & Gas','1'],['Spirit Level','1'],['Basin Wrench','1']],
+      'MATERIALS': [['15mm / 22mm Copper or Speedfit Pipe','TBC'],['Elbows, Tees & Couplers','Assorted'],['Isolating Valves (15mm)','1 Pack'],['Waste Pipe (32mm / 40mm) & Fittings','TBC'],['PTFE Tape & LS-X / Silicone','1 Set'],['Solder & Flux','1 Set']]
+    }
+  },
+  {
+    id: 'electricity', title: 'Electricity', desc: '1st & 2nd fix prep',
+    cats: {
+      'POWER TOOL': [['SDS Drill & Chasing Bit','1'],['Impact / Combi Drill','1'],['Multi Tool (Back Boxes)','1']],
+      'HAND TOOL': [['Insulated Screwdriver Set (VDE)','1'],['Wire Strippers & Side Cutters','1'],['Voltage Tester / Multimeter','1'],['Draw Tape / Fish Rods','1'],['Stanley Knife','1']],
+      'MATERIALS': [['Twin & Earth Cable (1.5 / 2.5 / 6mm)','TBC'],['Back Boxes (25mm / 35mm / 47mm)','TBC'],['Wago Connectors & Junction Boxes','1 Pack'],['Cable Clips & Glands','1 Box'],['Earth Sleeving (Green/Yellow)','1 Roll'],['Insulation Tape','2 Rolls']]
+    }
+  },
+  {
+    id: 'grp', title: 'GRP Work', desc: 'Fibreglass flat roof',
+    cats: {
+      'POWER TOOL': [['Circular Saw / Jigsaw','1'],['Impact / Combi Drill','1'],['Paddle Mixer (Optional)','1']],
+      'HAND TOOL': [['Metal Paddle Roller (Consolidating)','2'],['Paint Rollers & Trays','3+'],['Brushes (2" / 3")','4+'],['Scissors (Heavy Duty)','1'],['Mixing Buckets','3+']],
+      'MATERIALS': [['18mm OSB3 T&G Boards','TBC'],['GRP Trims (Drip / Edge / Fillet)','TBC'],['CSM Fibreglass Mat (450g / 600g)','TBC'],['GRP Resin & Topcoat','TBC'],['Catalyst (Hardener)','TBC'],['Acetone (Cleaner)','1 Tin'],['Nitrile Gloves & Organic Mask','1 Pack']]
+    }
+  },
+  {
+    id: 'tile', title: 'Tile', desc: 'Wall & floor tiling',
+    cats: {
+      'POWER TOOL': [['Wet Tile Cutter / Angle Grinder','1'],['Paddle Mixer','1'],['Laser Level','1']],
+      'HAND TOOL': [['Manual Tile Cutter (Snap)','1'],['Notched Trowels (6/8/10mm)','2'],['Grout Float','1'],['Sponge & Washboy Bucket','1'],['Tile Nippers','1'],['Rubber Mallet','1']],
+      'MATERIALS': [['Tiles (Check Batch No.)','TBC'],['Tile Adhesive (20kg)','TBC'],['Grout (Match Colour)','TBC'],['Tile Spacers & Levelling Clips','1 Pack'],['Tile Trim (Depth Matched)','TBC'],['Primer (SBR / Acrylic)','1 Tub'],['Silicone (Matching Grout)','2']]
+    }
+  },
+  {
+    id: 'drill_bit', title: 'Drill Bits Guide', desc: 'Quick size reference',
+    cats: {
+      'COMBI DRILL': [['Timber Standard','5mm'],['Door Lining','6mm / 6.5mm'],['Flat Wood / Spade Bit','16 / 20 / 22 / 25 / 32mm'],['Hole Saw','40 / 50 / 68 / 76mm']],
+      'SDS HAMMER DRILL': [['Diamond Core Drill Bit','52mm'],['Concrete Bit','12mm+'],['SDS Plus Masonry Bit','12mm × 210mm']]
+    }
+  }
+];
+
+const STORE_KEY = 'joi_mate_job_prep_checks_v1';
+let checks = {};
+try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
+let activeId = 'van';
+
+const saveChecks = () => localStorage.setItem(STORE_KEY, JSON.stringify(checks));
+
+function getJobStats(job) {
+  let total = 0, done = 0;
+  Object.entries(job.cats).forEach(([cat, items]) => {
+    items.forEach((_, idx) => {
+      total++;
+      if (checks[`${job.id}::${cat}::${idx}`]) done++;
+    });
+  });
+  return { total, done };
+}
+
+function renderGrid() {
+  document.getElementById('jobGrid').innerHTML = JOBS.map(j => {
+    const st = getJobStats(j);
+    return `
+      <button type="button" class="job-btn ${j.id === activeId ? 'active' : ''}" data-id="${j.id}">
+        <span class="jb-title">${j.title}</span>
+        <span class="jb-sub">${st.done}/${st.total} ready · ${j.desc}</span>
+      </button>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.job-btn').forEach(btn => {
+    btn.onclick = () => {
+      activeId = btn.dataset.id;
+      renderAll();
+    };
+  });
+}
+
+function renderActive() {
+  const job = JOBS.find(j => j.id === activeId);
+  const st = getJobStats(job);
+  const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+
+  document.getElementById('activeTitle').textContent = job.title;
+  document.getElementById('activeSub').textContent = job.desc;
+  document.getElementById('barFill').style.width = `${pct}%`;
+  document.getElementById('progPct').textContent = `${st.done} / ${st.total}`;
+
+  document.getElementById('catGrid').innerHTML = Object.entries(job.cats).map(([cat, items]) => {
+    const catDone = items.filter((_, i) => checks[`${job.id}::${cat}::${i}`]).length;
+    return `
+      <div class="cat-card">
+        <div class="cat-head">
+          <span class="cat-title">${cat}</span>
+          <span class="cat-cnt">${catDone}/${items.length}</span>
+        </div>
+        <ul class="item-list">
+          ${items.map(([name, qty], i) => {
+            const key = `${job.id}::${cat}::${i}`;
+            const isChk = !!checks[key];
+            return `
+              <li class="item-row ${isChk ? 'checked' : ''}" data-key="${key}">
+                <div class="chk">✓</div>
+                <div class="item-body">
+                  <span class="item-name">${name}</span>
+                  ${qty ? `<span class="item-qty">${qty}</span>` : ''}
+                </div>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('refWrap').innerHTML = job.ref ? `<div class="ref-box">${job.ref}</div>` : '';
+
+  document.querySelectorAll('.item-row').forEach(row => {
+    row.onclick = () => {
+      const k = row.dataset.key;
+      checks[k] = !checks[k];
+      if (!checks[k]) delete checks[k];
+      saveChecks();
+      renderAll();
+    };
+  });
+}
+
+function renderAll() {
+  renderGrid();
+  renderActive();
+}
+
+document.getElementById('resetJobBtn').onclick = () => {
+  const job = JOBS.find(j => j.id === activeId);
+  if (!confirm(`Reset all checkmarks for ${job.title}?`)) return;
+  Object.keys(checks).forEach(k => {
+    if (k.startsWith(activeId + '::')) delete checks[k];
+  });
+  saveChecks();
+  renderAll();
+};
+
+document.getElementById('copyListBtn').onclick = () => {
+  const job = JOBS.find(j => j.id === activeId);
+  const lines = [`[JOB PREP — ${job.title.toUpperCase()}] (Missing Items)`];
+  let missingCount = 0;
+  Object.entries(job.cats).forEach(([cat, items]) => {
+    const miss = items.filter((_, i) => !checks[`${job.id}::${cat}::${i}`]);
+    if (miss.length) {
+      lines.push(`\n${cat}:`);
+      miss.forEach(([name, qty]) => {
+        missingCount++;
+        lines.push(`- ${name}${qty ? ' (' + qty + ')' : ''}`);
+      });
+    }
+  });
+  const text = missingCount ? lines.join('\n') : `[JOB PREP — ${job.title.toUpperCase()}] All items ready!`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyListBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy Missing Items', 1200);
+  });
+};
+
+renderAll();
+</script>
+</body>
+</html>
