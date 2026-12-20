@@ -1,0 +1,27 @@
+:root {
+  --bg-base: #e5e7eb;
+  --bg-panel: #ffffff;
+  --bg-panel-hover: #f8fafc;
+  --bg-input: #f8fafc;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.14);
+  --green: #059669;
+  --red: #dc2626;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+}
+
+body {
+  background-color: #e5e7eb !important;
+  background-image: none !important;
+  color: #111827 !important;
+}
+
+.topbar {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-bottom: 1px solid #1e293b !important;
+}
