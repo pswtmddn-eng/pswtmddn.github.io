@@ -313,4 +313,626 @@
       <button class="tab" type="button" data-tab="plaster">PLASTERBOARD</button>
       <button class="tab" type="button" data-tab="screed">SCREED</button>
       <button class="tab" type="button" data-tab="mot">MOT / HARDCORE</button>
-      <button class="tab" type="button" data-tab="tile">TILE
+      <button class="tab" type="button" data-tab="tile">TILE</button>
+      <button class="tab" type="button" data-tab="beam">BEAM &amp; BLOCK</button>
+      <button class="tab" type="button" data-tab="masonry">MASONRY</button>
+    </div>
+
+    <!-- 1. STUD WALL -->
+    <section class="calc-panel active" id="panel-stud">
+      <div class="calc-card">
+        <div class="section-title">Stud Wall Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="studLength">Wall Length (m)</label>
+            <input id="studLength" type="number" step="0.1" min="0.5" value="4.0" />
+          </div>
+          <div class="field">
+            <label for="studHeight">Wall Height (m)</label>
+            <input id="studHeight" type="number" step="0.1" min="0.5" value="2.4" />
+          </div>
+          <div class="field">
+            <label for="studCentres">Stud Centres (mm)</label>
+            <select id="studCentres">
+              <option value="400">400 mm</option>
+              <option value="600" selected>600 mm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="studNoggings">Noggings (Rows)</label>
+            <select id="studNoggings">
+              <option value="0">0 Rows</option>
+              <option value="1" selected>1 Row</option>
+              <option value="2">2 Rows</option>
+              <option value="3">3 Rows</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="studWaste">Waste Allowance</label>
+            <select id="studWaste">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+              <option value="20">20%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Stud Wall Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('stud', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="studStats"></div>
+          <div class="options-title">Cutting &amp; Stock Options (2.4m / 3.0m / 3.6m Auto-Optimized)</div>
+          <div class="options-grid" id="studOptions"></div>
+          <div class="footnote">Tip: Add extra studs manually for door/window openings (king/jack studs).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CEILING JOIST -->
+    <section class="calc-panel" id="panel-joist">
+      <div class="calc-card">
+        <div class="section-title">Ceiling Joist Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="joistSpan">Span / Joist Length (m)</label>
+            <input id="joistSpan" type="number" step="0.1" min="0.5" value="3.6" />
+          </div>
+          <div class="field">
+            <label for="joistRun">Room Width / Run (m)</label>
+            <input id="joistRun" type="number" step="0.1" min="0.5" value="4.8" />
+          </div>
+          <div class="field">
+            <label for="joistCentres">Joist Centres (mm)</label>
+            <select id="joistCentres">
+              <option value="400" selected>400 mm</option>
+              <option value="450">450 mm</option>
+              <option value="600">600 mm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="joistStrutting">Strutting / Bridging Rows</label>
+            <select id="joistStrutting">
+              <option value="0">0 Rows</option>
+              <option value="1" selected>1 Row</option>
+              <option value="2">2 Rows</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="joistWaste">Waste Allowance</label>
+            <select id="joistWaste">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Ceiling Joist Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('joist', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="joistStats"></div>
+          <div class="footnote">Note: Always verify joist section size and span tables with a structural engineer or Building Control.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PLASTERBOARD -->
+    <section class="calc-panel" id="panel-plaster">
+      <div class="calc-card">
+        <div class="section-title">Plasterboard Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="pbArea">Wall / Ceiling Area (m²)</label>
+            <input id="pbArea" type="number" step="0.5" min="1" value="25" />
+          </div>
+          <div class="field">
+            <label for="pbSize">Board Size</label>
+            <select id="pbSize">
+              <option value="2.88" selected>2400 × 1200 mm (2.88 m²)</option>
+              <option value="1.62">1800 × 900 mm (1.62 m²)</option>
+              <option value="3.24">2700 × 1200 mm (3.24 m²)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pbLayers">Layers</label>
+            <select id="pbLayers">
+              <option value="1" selected>1 Layer</option>
+              <option value="2">2 Layers (Fire / Acoustic)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pbWaste">Waste Allowance</label>
+            <select id="pbWaste">
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Plasterboard Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('plaster', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="plasterStats"></div>
+          <div class="footnote">Rule of thumb: ~32 drywall screws per 2.4 × 1.2m board and ~1.5 bags skim plaster per ~15 m².</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SCREED -->
+    <section class="calc-panel" id="panel-screed">
+      <div class="calc-card">
+        <div class="section-title">Floor Screed Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="screedArea">Floor Area (m²)</label>
+            <input id="screedArea" type="number" step="0.5" min="1" value="20" />
+          </div>
+          <div class="field">
+            <label for="screedDepth">Depth (mm)</label>
+            <input id="screedDepth" type="number" step="5" min="10" value="65" />
+          </div>
+          <div class="field">
+            <label for="screedWaste">Waste Allowance</label>
+            <select id="screedWaste">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Screed Estimate (1:4 Cement:Sharp Sand)</div>
+            <button class="copy-btn" type="button" onclick="copyText('screed', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="screedStats"></div>
+          <div class="footnote">Typical bulk bag ~850kg (~0.5 m³ compacted); cement bag 25kg.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MOT / HARDCORE -->
+    <section class="calc-panel" id="panel-mot">
+      <div class="calc-card">
+        <div class="section-title">MOT Type 1 / Hardcore Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="motArea">Area (m²)</label>
+            <input id="motArea" type="number" step="0.5" min="1" value="25" />
+          </div>
+          <div class="field">
+            <label for="motDepth">Compacted Depth (mm)</label>
+            <input id="motDepth" type="number" step="10" min="50" value="150" />
+          </div>
+          <div class="field">
+            <label for="motDensity">Compaction / Bulk Factor</label>
+            <select id="motDensity">
+              <option value="1.9">1.9 t/m³ (Loose)</option>
+              <option value="2.1" selected>2.1 t/m³ (Standard Compacted)</option>
+              <option value="2.2">2.2 t/m³ (Heavy Compacted)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">MOT Type 1 Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('mot', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="motStats"></div>
+          <div class="footnote">Based on ~850kg standard UK bulk bag weight.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TILE -->
+    <section class="calc-panel" id="panel-tile">
+      <div class="calc-card">
+        <div class="section-title">Tile Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="tileArea">Area to Tile (m²)</label>
+            <input id="tileArea" type="number" step="0.5" min="1" value="12" />
+          </div>
+          <div class="field">
+            <label for="tileW">Tile Width (mm)</label>
+            <input id="tileW" type="number" step="10" min="50" value="600" />
+          </div>
+          <div class="field">
+            <label for="tileH">Tile Length (mm)</label>
+            <input id="tileH" type="number" step="10" min="50" value="600" />
+          </div>
+          <div class="field">
+            <label for="tileWaste">Waste Allowance</label>
+            <select id="tileWaste">
+              <option value="10" selected>10% (Grid)</option>
+              <option value="15">15% (Diagonal / Large)</option>
+              <option value="20">20% (Herringbone)</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Tile Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('tile', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="tileStats"></div>
+          <div class="footnote">Rule of thumb: ~4 m² per 20kg adhesive bag (depending on trowel notch size &amp; substrate).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. BEAM & BLOCK -->
+    <section class="calc-panel" id="panel-beam">
+      <div class="calc-card">
+        <div class="section-title">Beam &amp; Block Floor Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="bbSpan">Beam Span / Length (m)</label>
+            <input id="bbSpan" type="number" step="0.1" min="1" value="4.2" />
+          </div>
+          <div class="field">
+            <label for="bbWidth">Floor Width (m)</label>
+            <input id="bbWidth" type="number" step="0.1" min="1" value="6.0" />
+          </div>
+          <div class="field">
+            <label for="bbSpacing">Beam Centres (mm)</label>
+            <select id="bbSpacing">
+              <option value="520" selected>520 mm (Standard 440mm block)</option>
+              <option value="325">325 mm (Double / Heavy Load)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bbWaste">Block Waste</label>
+            <select id="bbWaste">
+              <option value="5" selected>5%</option>
+              <option value="10">10%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Beam &amp; Block Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('beam', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="beamStats"></div>
+          <div class="footnote">Standard UK infill block assumed as 440 × 215 × 100mm (~10 blocks/m² including grout gaps).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. MASONRY -->
+    <section class="calc-panel" id="panel-masonry">
+      <div class="calc-card">
+        <div class="section-title">Masonry (Brick &amp; Block) Calculator</div>
+        <div class="inputs-grid">
+          <div class="field">
+            <label for="masArea">Wall Area (m²)</label>
+            <input id="masArea" type="number" step="0.5" min="1" value="15" />
+          </div>
+          <div class="field">
+            <label for="masType">Unit Type</label>
+            <select id="masType">
+              <option value="60" selected>Standard UK Bricks (60 / m²)</option>
+              <option value="120">Double Skin Bricks (120 / m²)</option>
+              <option value="10">Concrete Blocks 440×215 (10 / m²)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="masWaste">Waste Allowance</label>
+            <select id="masWaste">
+              <option value="5">5%</option>
+              <option value="10" selected>10%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-box">
+          <div class="result-header">
+            <div class="result-title">Masonry Estimate</div>
+            <button class="copy-btn" type="button" onclick="copyText('masonry', this)">Copy Result</button>
+          </div>
+          <div class="stats-grid" id="masonryStats"></div>
+          <div class="footnote">Includes approximate building sand &amp; cement allowance for 10mm mortar joints.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Change this to your actual Hub filename or URL if different
+    const HUB_URL = 'index.html';
+    document.getElementById('hubLink').setAttribute('href', HUB_URL);
+
+    const summaries = {};
+
+    // Tab switching
+    document.querySelectorAll('#tabBar .tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('#tabBar .tab').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.calc-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+      });
+    });
+
+    function card(label, value, sub) {
+      return `
+        <div class="stat-card">
+          <div class="stat-label">${label}</div>
+          <div class="stat-value">${value}</div>
+          <div class="stat-sub">${sub}</div>
+        </div>`;
+    }
+
+    function copyText(key, btn) {
+      navigator.clipboard.writeText(summaries[key] || '').then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Result'; }, 1200);
+      });
+    }
+
+    // 1. STUD WALL + Cutting Optimizer
+    function simulateStock(stockLen, wallLen, wallHeight, studCount, centresM, noggingRows) {
+      if (wallHeight > stockLen) {
+        return { valid: false, reason: `Wall height (${wallHeight}m) exceeds stock length (${stockLen}m).` };
+      }
+      const pieces = [];
+      for (let i = 0; i < studCount; i++) pieces.push({ type: 'stud', len: wallHeight });
+      for (let r = 0; r < 2; r++) {
+        let rem = wallLen;
+        while (rem > 0.001) {
+          const cut = Math.min(rem, stockLen);
+          pieces.push({ type: 'plate', len: Number(cut.toFixed(2)) });
+          rem = Number((rem - cut).toFixed(2));
+        }
+      }
+      const noggingCountPerRow = Math.max(1, Math.floor(wallLen / centresM));
+      const totalNoggings = noggingCountPerRow * noggingRows;
+      for (let i = 0; i < totalNoggings; i++) pieces.push({ type: 'nogging', len: centresM });
+
+      pieces.sort((a, b) => b.len - a.len);
+      const bins = [];
+      for (const p of pieces) {
+        let bestIdx = -1, minRem = Infinity;
+        for (let i = 0; i < bins.length; i++) {
+          const remAfter = bins[i].rem - p.len;
+          if (remAfter >= -0.001 && remAfter < minRem) { minRem = remAfter; bestIdx = i; }
+        }
+        if (bestIdx !== -1) {
+          bins[bestIdx].items.push(p);
+          bins[bestIdx].rem = Math.max(0, Number((bins[bestIdx].rem - p.len).toFixed(2)));
+        } else {
+          bins.push({ items: [p], rem: Math.max(0, Number((stockLen - p.len).toFixed(2))) });
+        }
+      }
+      const recycledNoggings = bins
+        .filter(b => b.items.some(it => it.type === 'stud') && b.items.some(it => it.type === 'nogging'))
+        .reduce((sum, b) => sum + b.items.filter(it => it.type === 'nogging').length, 0);
+
+      const totalPurchased = Number((bins.length * stockLen).toFixed(1));
+      const totalWaste = Number(bins.reduce((s, b) => s + b.rem, 0).toFixed(2));
+      const wastePct = totalPurchased > 0 ? Math.round((totalWaste / totalPurchased) * 100) : 0;
+      const leftover = Number((stockLen - wallHeight).toFixed(2));
+
+      let tip = `Minimises cuts & plate joints with ${bins.length} length(s)`;
+      if (recycledNoggings > 0 && leftover > 0) {
+        tip = `Reuses ${Math.round(leftover * 1000)}mm offcuts from ${stockLen}m studs for ${recycledNoggings} nogging(s)`;
+      } else if (Math.abs(stockLen - wallHeight) < 0.01) {
+        tip = `No vertical stud cuts (${wallHeight}m exact fit); cut plates & noggings only`;
+      }
+      return { valid: true, stockLen, qty: bins.length, totalPurchased, totalWaste, wastePct, tip, studCount, totalNoggings };
+    }
+
+    function calcStud() {
+      const len = Math.max(0.5, parseFloat(document.getElementById('studLength').value) || 0);
+      const h = Math.max(0.5, parseFloat(document.getElementById('studHeight').value) || 0);
+      const centresMm = parseInt(document.getElementById('studCentres').value, 10) || 600;
+      const nogRows = parseInt(document.getElementById('studNoggings').value, 10) || 0;
+      const waste = parseInt(document.getElementById('studWaste').value, 10) || 0;
+
+      const centresM = centresMm / 1000;
+      const studs = Math.ceil(len / centresM) + 1;
+      const plates = len * 2;
+      const noggings = len * nogRows;
+      const total = (studs * h + plates + noggings) * (1 + waste / 100);
+
+      document.getElementById('studStats').innerHTML = [
+        card('Vertical Studs', `${studs} pcs`, `${h.toFixed(1)}m each`),
+        card('Top + Bottom Plates', `${plates.toFixed(1)} m`, '2 runs'),
+        card('Noggings', `${noggings.toFixed(1)} m`, `${nogRows} row(s)`),
+        card('Total Timber (Incl. Waste)', `${total.toFixed(1)} m`, `≈ ${Math.ceil(total / 2.4)}x (2.4m) or ${Math.ceil(total / 3.0)}x (3.0m)`)
+      ].join('');
+
+      const options = [
+        { label: 'OPTION 1 · 2.4m', ...simulateStock(2.4, len, h, studs, centresM, nogRows) },
+        { label: 'OPTION 2 · 3.0m', ...simulateStock(3.0, len, h, studs, centresM, nogRows) },
+        { label: 'OPTION 3 · 3.6m', ...simulateStock(3.6, len, h, studs, centresM, nogRows) }
+      ];
+      const validOpts = options.filter(o => o.valid);
+      const minWaste = validOpts.length ? Math.min(...validOpts.map(o => o.totalWaste)) : Infinity;
+
+      document.getElementById('studOptions').innerHTML = options.map(opt => {
+        if (!opt.valid) {
+          return `<div class="option-card disabled"><div class="opt-top"><span class="opt-tag">${opt.label}</span></div><div class="opt-main">Not Suitable</div><div class="opt-detail">${opt.reason}</div></div>`;
+        }
+        const best = opt.totalWaste === minWaste;
+        return `
+          <div class="option-card ${best ? 'best' : ''}">
+            <div class="opt-top"><span class="opt-tag">${opt.label}</span>${best ? '<span class="best-badge">BEST</span>' : ''}</div>
+            <div class="opt-main">${opt.stockLen.toFixed(1)}m × ${opt.qty} pcs</div>
+            <div class="opt-meta">Total ${opt.totalPurchased}m · Waste ${opt.totalWaste.toFixed(1)}m (${opt.wastePct}%)</div>
+            <div class="opt-tip">${opt.tip}</div>
+            <div class="opt-detail">Incl. ${opt.studCount} studs · 2 plates · ${opt.totalNoggings} noggings</div>
+          </div>`;
+      }).join('');
+
+      summaries.stud = `[STUD WALL]\nWall: ${len}m x ${h}m | Centres: ${centresMm}mm | Noggings: ${nogRows} | Waste: ${waste}%\nTotal: ${total.toFixed(1)}m\n` +
+        options.map(o => o.valid ? `- ${o.label}: ${o.stockLen}m x ${o.qty} pcs (Waste ${o.totalWaste}m)` : `- ${o.label}: N/A`).join('\n');
+    }
+
+    // 2. CEILING JOIST
+    function calcJoist() {
+      const span = Math.max(0.5, parseFloat(document.getElementById('joistSpan').value) || 0);
+      const run = Math.max(0.5, parseFloat(document.getElementById('joistRun').value) || 0);
+      const centresMm = parseInt(document.getElementById('joistCentres').value, 10) || 400;
+      const strutRows = parseInt(document.getElementById('joistStrutting').value, 10) || 0;
+      const waste = parseInt(document.getElementById('joistWaste').value, 10) || 0;
+
+      const joists = Math.ceil(run / (centresMm / 1000)) + 1;
+      const hangers = joists * 2;
+      const strutLen = run * strutRows;
+      const total = (joists * span + strutLen) * (1 + waste / 100);
+
+      document.getElementById('joistStats').innerHTML = [
+        card('Joist Count', `${joists} pcs`, `${span.toFixed(1)}m each`),
+        card('Joist Hangers', `${hangers} pcs`, '2 per joist (both ends)'),
+        card('Strutting / Noggings', `${strutLen.toFixed(1)} m`, `${strutRows} row(s)`),
+        card('Total Timber (Incl. Waste)', `${total.toFixed(1)} m`, `≈ ${Math.ceil(total / 3.6)}x (3.6m) or ${Math.ceil(total / 4.8)}x (4.8m)`)
+      ].join('');
+      summaries.joist = `[CEILING JOIST]\nSpan: ${span}m | Run: ${run}m | Centres: ${centresMm}mm\nJoists: ${joists} pcs | Hangers: ${hangers} pcs | Total Timber: ${total.toFixed(1)}m`;
+    }
+
+    // 3. PLASTERBOARD
+    function calcPlaster() {
+      const area = Math.max(1, parseFloat(document.getElementById('pbArea').value) || 0);
+      const boardArea = parseFloat(document.getElementById('pbSize').value) || 2.88;
+      const layers = parseInt(document.getElementById('pbLayers').value, 10) || 1;
+      const waste = parseInt(document.getElementById('pbWaste').value, 10) || 10;
+
+      const totalArea = area * layers * (1 + waste / 100);
+      const boards = Math.ceil(totalArea / boardArea);
+      const screws = boards * 32;
+      const plasterBags = Math.ceil((area * 1) / 10);
+
+      document.getElementById('plasterStats').innerHTML = [
+        card('Boards Needed', `${boards} sheets`, `incl. ${waste}% waste`),
+        card('Total Board Area', `${totalArea.toFixed(1)} m²`, `${layers} layer(s)`),
+        card('Drywall Screws', `~${screws} pcs`, `≈ ${Math.ceil(screws / 1000)} box(es) of 1000`),
+        card('Skim Plaster', `~${plasterBags} bags`, '25kg Multi-Finish (~10 m²/bag)')
+      ].join('');
+      summaries.plaster = `[PLASTERBOARD]\nArea: ${area}m² x ${layers} layer(s) | Boards: ${boards} sheets | Screws: ~${screws} | Skim: ~${plasterBags} bags`;
+    }
+
+    // 4. SCREED
+    function calcScreed() {
+      const area = Math.max(1, parseFloat(document.getElementById('screedArea').value) || 0);
+      const depthMm = Math.max(10, parseFloat(document.getElementById('screedDepth').value) || 65);
+      const waste = parseInt(document.getElementById('screedWaste').value, 10) || 10;
+
+      const vol = area * (depthMm / 1000) * (1 + waste / 100);
+      const bulkBags = Math.ceil(vol / 0.5);
+      const cementBags = Math.ceil(vol * 16);
+
+      document.getElementById('screedStats').innerHTML = [
+        card('Screed Volume', `${vol.toFixed(2)} m³`, `incl. ${waste}% waste`),
+        card('Sharp Sand (Bulk Bags)', `~${bulkBags} bags`, '~850kg / 0.5 m³ per bag'),
+        card('Cement (25kg Bags)', `~${cementBags} bags`, 'approx. 1:4 mix'),
+        card('Pre-Mix Equivalent', `~${Math.ceil(vol * 80)} bags`, '25kg ready-mix bags')
+      ].join('');
+      summaries.screed = `[SCREED]\nArea: ${area}m² @ ${depthMm}mm | Vol: ${vol.toFixed(2)}m³ | Sand: ~${bulkBags} bulk bags | Cement: ~${cementBags} bags`;
+    }
+
+    // 5. MOT / HARDCORE
+    function calcMot() {
+      const area = Math.max(1, parseFloat(document.getElementById('motArea').value) || 0);
+      const depthMm = Math.max(50, parseFloat(document.getElementById('motDepth').value) || 150);
+      const density = parseFloat(document.getElementById('motDensity').value) || 2.1;
+
+      const vol = area * (depthMm / 1000);
+      const tonnes = vol * density;
+      const bulkBags = Math.ceil(tonnes / 0.85);
+
+      document.getElementById('motStats').innerHTML = [
+        card('Compacted Volume', `${vol.toFixed(2)} m³`, `${depthMm}mm depth`),
+        card('Total Weight', `${tonnes.toFixed(2)} tonnes`, `@ ${density} t/m³`),
+        card('Bulk Bags (~850kg)', `${bulkBags} bags`, 'standard jumbo bags')
+      ].join('');
+      summaries.mot = `[MOT / HARDCORE]\nArea: ${area}m² @ ${depthMm}mm | Vol: ${vol.toFixed(2)}m³ | Weight: ${tonnes.toFixed(2)}t | Bulk Bags: ${bulkBags}`;
+    }
+
+    // 6. TILE
+    function calcTile() {
+      const area = Math.max(1, parseFloat(document.getElementById('tileArea').value) || 0);
+      const w = Math.max(50, parseFloat(document.getElementById('tileW').value) || 600);
+      const h = Math.max(50, parseFloat(document.getElementById('tileH').value) || 600);
+      const waste = parseInt(document.getElementById('tileWaste').value, 10) || 10;
+
+      const totalArea = area * (1 + waste / 100);
+      const tileArea = (w / 1000) * (h / 1000);
+      const tiles = Math.ceil(totalArea / tileArea);
+      const adhesiveBags = Math.ceil(totalArea / 4);
+
+      document.getElementById('tileStats').innerHTML = [
+        card('Tiles Needed', `${tiles} pcs`, `${w} × ${h}mm`),
+        card('Area (Incl. Waste)', `${totalArea.toFixed(1)} m²`, `incl. ${waste}% waste`),
+        card('Tile Adhesive', `~${adhesiveBags} bags`, '20kg bags (~4 m²/bag)')
+      ].join('');
+      summaries.tile = `[TILE]\nArea: ${area}m² | Size: ${w}x${h}mm | Tiles: ${tiles} pcs | Adhesive: ~${adhesiveBags} bags`;
+    }
+
+    // 7. BEAM & BLOCK
+    function calcBeam() {
+      const span = Math.max(1, parseFloat(document.getElementById('bbSpan').value) || 0);
+      const width = Math.max(1, parseFloat(document.getElementById('bbWidth').value) || 0);
+      const spacingMm = parseInt(document.getElementById('bbSpacing').value, 10) || 520;
+      const waste = parseInt(document.getElementById('bbWaste').value, 10) || 5;
+
+      const area = span * width;
+      const beams = Math.ceil(width / (spacingMm / 1000)) + 1;
+      const blocks = Math.ceil(area * 10 * (1 + waste / 100));
+
+      document.getElementById('beamStats').innerHTML = [
+        card('Floor Area', `${area.toFixed(1)} m²`, `${span}m × ${width}m`),
+        card('Concrete Beams', `${beams} pcs`, `${span.toFixed(1)}m length each`),
+        card('Infill Blocks', `${blocks} pcs`, `440×215×100mm (incl. ${waste}% waste)`)
+      ].join('');
+      summaries.beam = `[BEAM & BLOCK]\nArea: ${area.toFixed(1)}m² | Beams: ${beams} pcs (${span}m) | Blocks: ${blocks} pcs`;
+    }
+
+    // 8. MASONRY
+    function calcMasonry() {
+      const area = Math.max(1, parseFloat(document.getElementById('masArea').value) || 0);
+      const perM2 = parseInt(document.getElementById('masType').value, 10) || 60;
+      const waste = parseInt(document.getElementById('masWaste').value, 10) || 10;
+
+      const units = Math.ceil(area * perM2 * (1 + waste / 100));
+      const sandKg = Math.ceil(area * (perM2 === 10 ? 15 : 42) * (1 + waste / 100));
+      const cementBags = Math.ceil(sandKg / 120);
+
+      document.getElementById('masonryStats').innerHTML = [
+        card(perM2 === 10 ? 'Blocks Needed' : 'Bricks Needed', `${units} pcs`, `incl. ${waste}% waste`),
+        card('Building Sand', `~${sandKg} kg`, `≈ ${Math.ceil(sandKg / 850)} bulk bag(s)`),
+        card('Cement (25kg Bags)', `~${cementBags} bags`, 'approx. 1:4–1:5 mortar')
+      ].join('');
+      summaries.masonry = `[MASONRY]\nArea: ${area}m² | Units: ${units} pcs | Sand: ~${sandKg}kg | Cement: ~${cementBags} bags`;
+    }
+
+    const bindings = [
+      [['studLength', 'studHeight', 'studCentres', 'studNoggings', 'studWaste'], calcStud],
+      [['joistSpan', 'joistRun', 'joistCentres', 'joistStrutting', 'joistWaste'], calcJoist],
+      [['pbArea', 'pbSize', 'pbLayers', 'pbWaste'], calcPlaster],
+      [['screedArea', 'screedDepth', 'screedWaste'], calcScreed],
+      [['motArea', 'motDepth', 'motDensity'], calcMot],
+      [['tileArea', 'tileW', 'tileH', 'tileWaste'], calcTile],
+      [['bbSpan', 'bbWidth', 'bbSpacing', 'bbWaste'], calcBeam],
+      [['masArea', 'masType', 'masWaste'], calcMasonry]
+    ];
+
+    bindings.forEach(([ids, fn]) => {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', fn);
+        el.addEventListener('change', fn);
+      });
+      fn();
+    });
+  </script>
+</body>
+</html>
