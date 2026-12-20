@@ -23,7 +23,7 @@ body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
 .top-btn.green:hover{background:#34d399}
 
 /* Toolbar */
-.wrap{max-width:1380px;margin:0 auto;padding:18px 14px}
+.wrap{max-width:1400px;margin:0 auto;padding:18px 14px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .toolbar label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
@@ -39,7 +39,7 @@ body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
 
 /* Printable / Capturable Excel Sheet */
 .sheet-scroll{overflow-x:auto;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:20px}
-.sheet-box{background:#ffffff;border:2px solid #111827;min-width:1120px}
+.sheet-box{background:#ffffff;border:2px solid #111827;min-width:1140px}
 .sheet-date{text-align:center;font-size:24px;font-weight:900;color:#000;letter-spacing:.03em;padding:14px 10px;border-bottom:2px solid #111827;text-transform:uppercase}
 
 table.excel{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -67,12 +67,21 @@ table.excel tbody tr.site-top td{border-top:2px solid #111827}
 .mini-btn:hover{background:#f59e0b;color:#0f172a}
 .mini-btn.mv{background:#334155;color:#f8fafc;font-size:11px}
 .mini-btn.mv:hover{background:#0f172a;color:#fbbf24}
-.mini-del{background:transparent;border:none;color:#64748b;font-size:13px;font-weight:800;cursor:pointer;padding:2px 5px;border-radius:4px}
+.act-wrap{display:flex;align-items:center;justify-content:center;gap:4px}
+.color-dot{width:16px;height:16px;border-radius:50%;border:1.5px solid #334155;cursor:pointer;display:inline-block;flex-shrink:0}
+.color-dot:hover{transform:scale(1.15)}
+.mini-del{background:transparent;border:none;color:#64748b;font-size:13px;font-weight:800;cursor:pointer;padding:2px 4px;border-radius:4px}
 .mini-del:hover{color:#dc2626;background:rgba(220,38,38,.12)}
 .mgr-click{cursor:pointer;font-weight:800;text-align:center;min-height:28px;display:flex;align-items:center;justify-content:center}
 .mgr-click:hover{text-decoration:underline}
 .center{text-align:center}
 .note-red{color:#dc2626;font-weight:700}
+
+/* Color Swatches in Modal */
+.swatch-grid{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.swatch{width:38px;height:38px;border-radius:8px;border:2px solid #94a3b8;cursor:pointer;transition:.12s}
+.swatch:hover{transform:scale(1.08);border-color:#0f172a}
+.swatch.active{border:3px solid #0f172a;box-shadow:0 0 0 2px #f59e0b}
 
 /* Hide UI controls during PNG capture */
 .capturing .no-cap{display:none !important}
@@ -157,7 +166,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <select id="filterSite"><option value="ALL">All Sites</option></select>
     </div>
     <div class="toolbar-left">
-      <span style="font-size:12px;color:#64748b;font-weight:600;">Use <strong>↑ ↓</strong> to move sites, <strong>+</strong> to add a row.</span>
+      <span style="font-size:12px;color:#64748b;font-weight:600;">Click ● dot on any row to change its colour. Use <strong>↑ ↓</strong> to move sites.</span>
       <button class="btn" id="resetBtn" type="button" style="padding:6px 10px;font-size:11px;">Reset Sample</button>
     </div>
   </div>
@@ -174,10 +183,10 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
           <col style="width:155px">
           <col style="width:58px">
           <col style="width:270px">
-          <col style="width:250px">
+          <col style="width:240px">
           <col style="width:110px">
-          <col style="width:185px">
-          <col class="no-cap" style="width:34px">
+          <col style="width:180px">
+          <col class="no-cap" style="width:54px">
         </colgroup>
         <thead>
           <tr>
@@ -267,6 +276,19 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
   </div>
 </div>
 
+<!-- Row Color Picker Modal -->
+<div class="modal-bg" id="colorModalBg">
+  <div class="modal" style="max-width:360px;">
+    <h3>Pick Row Colour</h3>
+    <div class="modal-sub" id="colorModalSub">—</div>
+    <div class="swatch-grid" id="swatchGrid"></div>
+    <div class="modal-actions" style="justify-content:space-between;">
+      <button type="button" class="btn" id="applyAllSiteColorBtn">Apply to whole site</button>
+      <button type="button" class="btn" id="cancelColorBtn">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- Manager Picker Modal -->
 <div class="modal-bg" id="mgrModalBg">
   <div class="modal">
@@ -285,16 +307,22 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
 <div class="modal-bg" id="siteModalBg">
   <div class="modal">
     <h3>Add New Site</h3>
-    <div class="modal-sub">Creates a new site block.</div>
+    <div class="modal-sub">Creates a new site block with a unique unused colour.</div>
     <form id="siteForm">
       <div class="field"><label for="sAddr">Site Address</label><input type="text" id="sAddr" required placeholder="e.g. 51 Loftus Road, W12 7EH"></div>
       <div class="grid-2">
         <div class="field"><label for="sTime">Start Time</label><select id="sTime"></select></div>
         <div class="field"><label for="sColor">Color</label>
           <select id="sColor">
+            <option value="auto">Auto (Unique Colour)</option>
             <option value="purple">Purple</option>
+            <option value="mint">Mint Green</option>
             <option value="orange">Orange</option>
             <option value="yellow">Yellow</option>
+            <option value="pink">Pink</option>
+            <option value="teal">Teal</option>
+            <option value="coral">Coral</option>
+            <option value="lime">Lime</option>
             <option value="blue">Blue (Subcon)</option>
             <option value="white">White (OFF)</option>
           </select>
@@ -338,6 +366,20 @@ const OFF_KEY     = 'joi_mate_daily_off_v1';
 const MANAGERS    = ['MAL', 'YOUNG', 'JINO', 'JUNGBO', 'PARK'];
 const TIME_OPTS   = ['', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM'];
 
+const COLOR_MAP = {
+  purple: '#ddd6fe',
+  mint:   '#bbf7d0',
+  orange: '#f5b873',
+  yellow: '#fef08a',
+  pink:   '#fbcfe8',
+  teal:   '#99f6e4',
+  coral:  '#fecaca',
+  lime:   '#d9f99d',
+  blue:   '#93b4f5',
+  white:  '#ffffff'
+};
+const UNIQUE_PALETTE = ['purple', 'mint', 'orange', 'yellow', 'pink', 'teal', 'coral', 'lime'];
+
 const DEFAULT_RATES = [
   { name:'JAY', trade:'CARPENTER', rate:'250.00', exp:'20 YEARS' },
   { name:'KIM', trade:'PAINTER', rate:'160.00', exp:'20 YEARS' },
@@ -355,9 +397,6 @@ const DEFAULT_RATES = [
   { name:'YUBO', trade:'TILE', rate:'100.00', exp:'1 YEAR' },
   { name:'CHEN', trade:'LABOUR', rate:'TBC', exp:'—' }
 ];
-
-const COLOR_MAP = { purple:'#ddd6fe', orange:'#f5b873', yellow:'#fef08a', blue:'#93b4f5', white:'#ffffff' };
-const SITE_PALETTE = ['purple', 'orange', 'yellow'];
 
 const DEFAULT_ROWS = [
   { time:'8 AM', name:'Electric Hun', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'Electric Work (Ceiling light, Socket, Switch)', managers:['JUNGBO'], note:'FLEX TILE ADHESIVE (FAST)', color:'purple' },
@@ -401,6 +440,7 @@ let rows = structuredClone(historyMap[curDate()] || []);
 let activeMgrSite = '';
 let selectedManagers = [];
 let editRateIdx = -1;
+let colorTargetIdx = -1;
 
 const saveHistory = () => { historyMap[curDate()] = structuredClone(rows); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); };
 const saveOffExtras = () => localStorage.setItem(OFF_KEY, JSON.stringify(offExtrasMap));
@@ -442,6 +482,18 @@ function getSiteOrder() {
   return seen;
 }
 
+// Pick a colour NOT currently used by any other active site
+function pickUniqueActiveColor(excludeSite) {
+  const used = new Set();
+  rows.forEach(r => {
+    if (r.site !== excludeSite && r.color && r.color !== 'white' && r.color !== 'blue') {
+      used.add(r.color);
+    }
+  });
+  const free = UNIQUE_PALETTE.find(c => !used.has(c));
+  return free || UNIQUE_PALETTE[used.size % UNIQUE_PALETTE.length];
+}
+
 window.loadDate = dateStr => { $('planDate').value = dateStr; rows = structuredClone(historyMap[dateStr] || []); render(); };
 
 function renderSavedStrip() {
@@ -476,12 +528,7 @@ function getFirstUnassignedWorker() {
   return free ? free.name : (labourRates[0]?.name || 'LIN');
 }
 
-function pickActiveColorForSite(site) {
-  const idx = getSiteOrder().indexOf(site);
-  return SITE_PALETTE[Math.max(0, idx) % SITE_PALETTE.length];
-}
-
-// Inline updates with instant colour & OFF sync
+// Inline updates
 window.updateRow = (idx, field, val) => {
   const r = rows[idx];
   const site = r.site;
@@ -489,24 +536,20 @@ window.updateRow = (idx, field, val) => {
 
   if (field === 'name') {
     if (val === 'SUBCONTRACTOR') {
-      // Subcon default blue colour
       r.color = 'blue';
       if ((r.work || '').trim().toUpperCase() === 'OFF') r.work = '';
     } else if (val === 'OFF') {
       r.work = 'OFF';
       r.color = 'white';
     } else {
-      // Real worker assigned: clear OFF work text so they disappear from bottom OFF list
       if ((r.work || '').trim().toUpperCase() === 'OFF') r.work = '';
       if (!r.time) r.time = '8 AM';
-      // If the site was previously OFF (white), paint ALL rows of this site immediately
-      const newColor = pickActiveColorForSite(site);
-      rows.forEach(item => {
-        if (item.site === site && item.color === 'white') {
-          item.color = newColor;
-        }
-      });
-      if (r.color === 'white' || r.color === 'blue') r.color = newColor;
+      // If site was OFF (white), give all rows of this site a UNIQUE unused colour
+      if (rows.some(item => item.site === site && item.color === 'white')) {
+        const newColor = pickUniqueActiveColor(site);
+        rows.forEach(item => { if (item.site === site && item.color === 'white') item.color = newColor; });
+      }
+      if (r.color === 'white' || r.color === 'blue') r.color = pickUniqueActiveColor(site);
     }
     saveHistory();
     render();
@@ -531,43 +574,32 @@ window.moveSite = (site, dir) => {
   if (i === -1 || target < 0 || target >= order.length) return;
   [order[i], order[target]] = [order[target], order[i]];
   const newRows = [];
-  order.forEach(s => {
-    rows.filter(r => r.site === s).forEach(r => newRows.push(r));
-  });
+  order.forEach(s => { rows.filter(r => r.site === s).forEach(r => newRows.push(r)); });
   rows = newRows;
   saveHistory();
   render();
 };
 
-// + button on site: reactivate OFF site (paint all rows) and add worker
+// + button on site
 window.addRowToSite = site => {
   const siteIdxs = rows.map((r, i) => ({ r, i })).filter(x => x.r.site === site);
   const allOff = siteIdxs.length > 0 && siteIdxs.every(x => isRowOff(x.r));
   const nextWorker = getFirstUnassignedWorker();
-  const activeColor = pickActiveColorForSite(site);
+  const activeColor = allOff ? pickUniqueActiveColor(site) : (rows[siteIdxs[0].i].color === 'white' ? pickUniqueActiveColor(site) : rows[siteIdxs[0].i].color);
 
   if (allOff) {
     siteIdxs.forEach((x, k) => {
       rows[x.i].color = activeColor;
       rows[x.i].time = rows[x.i].time || '8 AM';
-      if (k === 0) {
-        rows[x.i].name = nextWorker;
-        rows[x.i].work = '';
-      }
+      if (k === 0) { rows[x.i].name = nextWorker; rows[x.i].work = ''; }
     });
   } else {
     const lastIdx = siteIdxs.length ? siteIdxs[siteIdxs.length - 1].i : -1;
     const ref = lastIdx !== -1 ? rows[lastIdx] : { time:'8 AM', managers:[], note:'', color:activeColor };
     const rowColor = ref.color === 'white' ? activeColor : (ref.color || activeColor);
     const newItem = {
-      time: ref.time || '8 AM',
-      name: nextWorker,
-      title: '',
-      site,
-      work: '',
-      managers: [...(ref.managers || [])],
-      note: ref.note || '',
-      color: rowColor
+      time: ref.time || '8 AM', name: nextWorker, title: '', site, work: '',
+      managers: [...(ref.managers || [])], note: ref.note || '', color: rowColor
     };
     if (lastIdx !== -1) rows.splice(lastIdx + 1, 0, newItem);
     else rows.push(newItem);
@@ -576,7 +608,6 @@ window.addRowToSite = site => {
   render();
 };
 
-// X button: last row of a site converts the site to OFF (white)
 window.delRow = idx => {
   const site = rows[idx].site;
   if (rows.filter(r => r.site === site).length <= 1) {
@@ -588,34 +619,47 @@ window.delRow = idx => {
   render();
 };
 
-// Yellow OFF section controls (editable dropdown + add/remove rows)
-function getOffDisplayList() {
-  const activeSet = getActiveWorkerNames();
-  const autoOff = labourRates.filter(l => !activeSet.has(l.name.toUpperCase())).map(l => l.name);
-  const extras = offExtrasMap[curDate()] || [];
-  return [...autoOff, ...extras];
-}
+// Individual Row Colour Picker Modal
+window.openColorModal = idx => {
+  colorTargetIdx = idx;
+  const r = rows[idx];
+  $('colorModalSub').textContent = `${r.name} — ${r.site}`;
+  $('swatchGrid').innerHTML = Object.entries(COLOR_MAP).map(([key, hex]) => `
+    <div class="swatch ${r.color===key?'active':''}" title="${key}" style="background:${hex};" onclick="pickRowColor('${key}')"></div>
+  `).join('');
+  $('colorModalBg').classList.add('open');
+};
 
+window.pickRowColor = colorKey => {
+  if (colorTargetIdx === -1) return;
+  rows[colorTargetIdx].color = colorKey;
+  saveHistory();
+  $('colorModalBg').classList.remove('open');
+  render();
+};
+
+$('applyAllSiteColorBtn').onclick = () => {
+  if (colorTargetIdx === -1) return;
+  const target = rows[colorTargetIdx];
+  rows.forEach(r => { if (r.site === target.site) r.color = target.color; });
+  saveHistory();
+  $('colorModalBg').classList.remove('open');
+  render();
+};
+$('cancelColorBtn').onclick = () => $('colorModalBg').classList.remove('open');
+$('colorModalBg').onclick = e => { if (e.target === $('colorModalBg')) $('colorModalBg').classList.remove('open'); };
+
+// Yellow OFF section controls
 window.addOffRow = () => {
   if (!offExtrasMap[curDate()]) offExtrasMap[curDate()] = [];
   offExtrasMap[curDate()].push(labourRates[0]?.name || 'KIM');
   saveOffExtras();
   render();
 };
+window.updateOffExtra = (eIdx, val) => { offExtrasMap[curDate()][eIdx] = val; saveOffExtras(); };
+window.delOffExtra = eIdx => { offExtrasMap[curDate()].splice(eIdx, 1); saveOffExtras(); render(); };
 
-window.updateOffExtra = (extraIdx, val) => {
-  if (!offExtrasMap[curDate()]) return;
-  offExtrasMap[curDate()][extraIdx] = val;
-  saveOffExtras();
-};
-
-window.delOffExtra = extraIdx => {
-  if (!offExtrasMap[curDate()]) return;
-  offExtrasMap[curDate()].splice(extraIdx, 1);
-  saveOffExtras();
-  render();
-};
-
+// Manager picker modal
 window.openMgrModal = site => {
   activeMgrSite = site;
   const sample = rows.find(r => r.site === site);
@@ -730,7 +774,6 @@ function render() {
   const filter = $('filterSite').value;
   const visible = rows.map((r, i) => ({ ...r, idx:i })).filter(r => filter === 'ALL' || r.site === filter);
 
-  // Preserve manual site order (so ↑ ↓ buttons move sites cleanly)
   const groups = [];
   const seen = new Map();
   visible.forEach(r => {
@@ -751,7 +794,7 @@ function render() {
     const safeSite = esc(g.site).replace(/'/g, "\\'");
 
     g.items.forEach((r, idx) => {
-      const bg = r.name === 'SUBCONTRACTOR' ? COLOR_MAP.blue : (COLOR_MAP[r.color] || '#ffffff');
+      const bg = COLOR_MAP[r.color] || '#ffffff';
       const offStyle = isWhite && isRowOff(r) ? 'color:#b91c1c;font-weight:700;' : '';
 
       html += `<tr class="${idx===0?'site-top':''}">`;
@@ -761,12 +804,10 @@ function render() {
         </td>`;
       }
 
-      // Name dropdown
       html += `<td style="background:${bg};${offStyle}">
         <select class="in-sel" onchange="updateRow(${r.idx},'name',this.value)">${getWorkerOptions(r.name)}</select>
       </td>`;
 
-      // Title dropdown
       html += `<td class="center" style="background:${bg};color:#b91c1c;font-weight:800;">
         <select class="in-sel center" style="color:#b91c1c;" onchange="updateRow(${r.idx},'title',this.value)">
           <option value="" ${!r.title?'selected':''}></option>
@@ -774,7 +815,6 @@ function render() {
         </select>
       </td>`;
 
-      // Site name + ↑ ↓ move site + + add row buttons
       html += `<td style="background:${bg};${offStyle}">
         <div class="site-cell-wrap">
           <span>${r.site}</span>
@@ -786,19 +826,16 @@ function render() {
         </div>
       </td>`;
 
-      // Work description
       html += `<td class="col-work" style="background:${bg};${offStyle}">
         <textarea class="in-ta" rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" onchange="updateRow(${r.idx},'work',this.value)">${r.work||''}</textarea>
       </td>`;
 
-      // Manager picker
       if (idx === 0) {
         html += `<td rowspan="${span}" class="col-mgr" style="background:${mergeBg};">
           <div class="mgr-click" style="color:${first.managers&&first.managers.length?'#000':'#64748b'};" onclick="openMgrModal('${safeSite}')">${mgrText}</div>
         </td>`;
       }
 
-      // Material / Note
       if (idx === 0) {
         html += `<td rowspan="${span}" class="note-red" style="background:${isWhite?mergeBg:'#ffffff'};">
           <textarea class="in-ta note-red" rows="2" placeholder="Note..." onchange="updateSiteField('${safeSite}','note',this.value)">${first.note||''}</textarea>
@@ -806,12 +843,15 @@ function render() {
       }
 
       html += `<td class="no-cap center" style="background:#f8fafc;">
-        <button type="button" class="mini-del" title="Remove row" onclick="delRow(${r.idx})">✕</button>
+        <div class="act-wrap">
+          <span class="color-dot" title="Change row colour" style="background:${bg};" onclick="openColorModal(${r.idx})"></span>
+          <button type="button" class="mini-del" title="Remove row" onclick="delRow(${r.idx})">✕</button>
+        </div>
       </td></tr>`;
     });
   });
 
-  // Editable Yellow OFF Section (dropdowns + add/remove rows)
+  // Editable Yellow OFF Section
   if (filter === 'ALL') {
     const activeSet = getActiveWorkerNames();
     const autoOff = labourRates.filter(l => !activeSet.has(l.name.toUpperCase())).map(l => l.name);
@@ -819,9 +859,7 @@ function render() {
 
     if (autoOff.length === 0 && extras.length === 0) {
       html += `<tr class="site-top" style="background:#ffff00;">
-        <td></td>
-        <td style="padding:5px 7px;color:#64748b;font-style:italic;">No OFF workers</td>
-        <td></td>
+        <td></td><td style="padding:5px 7px;color:#64748b;font-style:italic;">No OFF workers</td><td></td>
         <td><div class="site-cell-wrap"><span style="font-weight:800;color:#b91c1c;">OFF</span><button type="button" class="mini-btn no-cap" title="Add OFF row" onclick="addOffRow()">+</button></div></td>
         <td class="col-work"></td><td class="col-mgr"></td><td></td><td class="no-cap"></td>
       </tr>`;
@@ -879,13 +917,14 @@ $('saveMgrBtn').onclick = () => {
 $('cancelMgrBtn').onclick = () => $('mgrModalBg').classList.remove('open');
 $('mgrModalBg').onclick = e => { if (e.target === $('mgrModalBg')) $('mgrModalBg').classList.remove('open'); };
 
-$('addSiteBtn').onclick = () => { $('siteForm').reset(); $('sTime').value = '8 AM'; $('siteModalBg').classList.add('open'); };
+$('addSiteBtn').onclick = () => { $('siteForm').reset(); $('sTime').value = '8 AM'; $('sColor').value = 'auto'; $('siteModalBg').classList.add('open'); };
 $('cancelSiteBtn').onclick = () => $('siteModalBg').classList.remove('open');
 $('siteModalBg').onclick = e => { if (e.target === $('siteModalBg')) $('siteModalBg').classList.remove('open'); };
 $('siteForm').onsubmit = e => {
   e.preventDefault();
   const addr = $('sAddr').value.trim();
-  const color = $('sColor').value;
+  let color = $('sColor').value;
+  if (color === 'auto') color = pickUniqueActiveColor(addr);
   rows.push({
     time: color==='white' ? '' : $('sTime').value,
     name: color==='white' ? 'OFF' : (color==='blue' ? 'SUBCONTRACTOR' : getFirstUnassignedWorker()),
