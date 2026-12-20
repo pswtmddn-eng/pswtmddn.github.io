@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Labour | JOI MATE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;min-height:100vh;padding-bottom:60px}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
+.top-btn.primary:hover{background:#fbbf24}
+
+.wrap{max-width:1200px;margin:0 auto;padding:20px 16px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
+input[type="date"],input[type="text"],select,textarea{background:#0b111c;border:1px solid #263348;color:#f8fafc;padding:8px 10px;border-radius:7px;font-size:13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#f59e0b}
+.stat-pill{font-size:12px;font-weight:700;color:#cbd5e1;background:#131c2b;border:1px solid #243247;padding:6px 11px;border-radius:99px}
+.stat-pill strong{color:#22c55e}
+
+/* Excel-style Table */
+.table-wrap{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+thead th{background:#131c2b;color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px 12px;border-bottom:1px solid #263348;border-right:1px solid #1e293b}
+thead th:last-child{border-right:none}
+tbody td{padding:10px 12px;border-bottom:1px solid #192231;border-right:1px solid #162030;font-size:13px;vertical-align:middle}
+tbody td:last-child{border-right:none}
+tbody tr.site-sep td{border-top:2px solid #2a3950}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+
+.name-btn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#f8fafc;font-weight:800;font-size:12px;padding:5px 10px;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.name-btn:hover{border-color:#f59e0b;color:#f59e0b;background:rgba(245,158,11,.18)}
+.lead-tag{background:#f59e0b;color:#0b0f17;font-size:10px;font-weight:900;padding:1px 5px;border-radius:4px}
+.site-name{font-weight:700;color:#e2e8f0;font-size:12px}
+.mgr-pill{display:inline-block;background:#1e293b;color:#93c5fd;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px}
+.off-row td{color:#64748b}
+.off-badge{display:inline-block;background:#1f2937;color:#94a3b8;font-size:10px;font-weight:800;padding:2px 6px;border-radius:4px}
+.del-btn{background:transparent;border:none;color:#64748b;cursor:pointer;font-size:14px;padding:4px 6px;border-radius:5px}
+.del-btn:hover{color:#ef4444;background:rgba(239,68,68,.1)}
+
+/* Modal */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-bg.open{display:flex}
+.modal{width:100%;max-width:480px;background:#0f1622;border:1px solid #2a3950;border-radius:12px;padding:20px}
+.modal h3{font-size:15px;font-weight:800;color:#f59e0b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.modal-sub{font-size:12px;color:#94a3b8;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:4px;text-transform:uppercase}
+.field input,.field select,.field textarea{width:100%}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Daily Labour</div>
+      <div class="brand-sub">JOI MATE · MOD-07</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="top-btn" id="addRowBtn" type="button">+ Add Worker</button>
+    <button class="top-btn primary" id="copyBtn" type="button">Copy for WhatsApp</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <label for="planDate">Date</label>
+      <input type="date" id="planDate" value="2026-12-21">
+      <select id="filterSite">
+        <option value="ALL">All Sites</option>
+      </select>
+    </div>
+    <div class="toolbar-left">
+      <span class="stat-pill">Workers: <strong id="cntWorkers">0</strong></span>
+      <span class="stat-pill">Sites: <strong id="cntSites">0</strong></span>
+      <button class="top-btn" id="resetBtn" type="button" style="padding:6px 10px;font-size:11px;">Reset Sample</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:76px;">Time</th>
+            <th style="width:170px;">Name (Click to Edit)</th>
+            <th style="width:210px;">Site Address</th>
+            <th>Work Description</th>
+            <th style="width:110px;">Manager</th>
+            <th style="width:220px;">Material / Note</th>
+            <th style="width:44px;"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Worker Modal -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">Edit Allocation</h3>
+    <div class="modal-sub">Click Save to update the daily plan immediately.</div>
+    <form id="rowForm">
+      <div class="grid-2">
+        <div class="field">
+          <label for="fTime">Time</label>
+          <input type="text" id="fTime" placeholder="e.g. 8 AM">
+        </div>
+        <div class="field">
+          <label for="fTitle">Title / Role</label>
+          <select id="fTitle">
+            <option value="">Worker</option>
+            <option value="组长">组长 (Team Lead)</option>
+            <option value="Subcontractor">Subcontractor</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fName">Name</label>
+          <input type="text" id="fName" required placeholder="e.g. NAM">
+        </div>
+        <div class="field">
+          <label for="fManager">Manager</label>
+          <input type="text" id="fManager" placeholder="e.g. JUNGBO">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fSite">Site Address</label>
+        <input type="text" id="fSite" required list="siteList" placeholder="Select or type site address">
+        <datalist id="siteList"></datalist>
+      </div>
+      <div class="field">
+        <label for="fWork">Work Description</label>
+        <textarea id="fWork" rows="2" placeholder="Work to be completed today"></textarea>
+      </div>
+      <div class="field">
+        <label for="fNote">Material / Note</label>
+        <input type="text" id="fNote" placeholder="e.g. Glazing survey visit in the morning">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="top-btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="top-btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORE_KEY = 'joi_mate_daily_labour_v1';
+
+const DEFAULT_SITES = [
+  '37 ALBEMARLE GARDENS, KT3 5BB',
+  '38 Cleveland Rd, London W13 8AR',
+  '11 Bemish Rd, SW15 1DG',
+  '49 Elmfield Road, SW17',
+  '58 The Mall, N14 6LL',
+  '16 ENMORE ROAD, SW15 6LL',
+  '51 Loftus Road, W12 7EH',
+  '37 The Downs, SW20 8HG'
+];
+
+const DEFAULT_ROWS = [
+  { time:'', name:'Electric Hun', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'Electric Work (Ceiling light, Socket, Switch)', manager:'', note:'' },
+  { time:'8 AM', name:'NAM', title:'组长', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'BATHROOM 2ND FIX PLUMBING', manager:'JUNGBO', note:'' },
+  { time:'', name:'MING', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'UTILITY - ELECTRIC WORK, MOVE UFH WIRE / 2ND FIX PLUMBING / SKIRTING', manager:'', note:'' },
+  { time:'8 AM', name:'SSOON', title:'组长', site:'38 Cleveland Rd, London W13 8AR', work:'MANAGE WORKS', manager:'MAL / PARK', note:'GLAZING SURVEY VISIT IN THE MORNING' },
+  { time:'', name:'ADI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', manager:'', note:'' },
+  { time:'', name:'WE', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', manager:'', note:'' },
+  { time:'', name:'XIAO TING', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'1ST FLOOR BEDROOM DOOR LINTEL INSTALLATION', manager:'', note:'' },
+  { time:'', name:'JI HUI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', manager:'', note:'' },
+  { time:'', name:'ZHANG', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', manager:'', note:'' },
+  { time:'', name:'YUBO', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', manager:'', note:'' },
+  { time:'', name:'CHEN', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK / BASEMENT DEMOLITION', manager:'', note:'' },
+  { time:'', name:'JAY', title:'组长', site:'38 Cleveland Rd, London W13 8AR', work:'JOIST & MANAGE TIMBER WORKS', manager:'', note:'' },
+  { time:'', name:'WANG', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'JOIST', manager:'', note:'' },
+  { time:'', name:'LIN', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'HELP JOIST', manager:'', note:'' },
+  { time:'', name:'SUBCONTRACTOR', title:'Subcontractor', site:'11 Bemish Rd, SW15 1DG', work:'STRIP OUT', manager:'YOUNG', note:'Young Choi to take some photos' },
+  { time:'', name:'SUBCONTRACTOR', title:'Subcontractor', site:'49 Elmfield Road, SW17', work:'BATHROOM TILING / KITCHEN TILING', manager:'YOUNG', note:'Young Choi to get info of AC installation' },
+  { time:'', name:'SUBCONTRACTOR', title:'Subcontractor', site:'58 The Mall, N14 6LL', work:'OFF', manager:'MAL', note:'' },
+  { time:'', name:'SUBCONTRACTOR', title:'Subcontractor', site:'16 ENMORE ROAD, SW15 6LL', work:'OFF', manager:'JUNGBO', note:'' }
+];
+
+let rows = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY));
+  rows = Array.isArray(saved) && saved.length ? saved : structuredClone(DEFAULT_ROWS);
+} catch {
+  rows = structuredClone(DEFAULT_ROWS);
+}
+let editIdx = -1;
+
+const $ = id => document.getElementById(id);
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(rows));
+
+function populateSiteFilters() {
+  const sites = [...new Set([...DEFAULT_SITES, ...rows.map(r => r.site)])];
+  const cur = $('filterSite').value;
+  $('filterSite').innerHTML = '<option value="ALL">All Sites</option>' + sites.map(s => `<option value="${s}">${s}</option>`).join('');
+  if (sites.includes(cur)) $('filterSite').value = cur;
+  $('siteList').innerHTML = sites.map(s => `<option value="${s}">`).join('');
+}
+
+function render() {
+  populateSiteFilters();
+  const filter = $('filterSite').value;
+  const visible = rows.map((r, i) => ({ ...r, idx: i })).filter(r => filter === 'ALL' || r.site === filter);
+
+  $('cntWorkers').textContent = visible.filter(r => r.work.toUpperCase() !== 'OFF').length;
+  $('cntSites').textContent = new Set(visible.map(r => r.site)).size;
+
+  let prevSite = '';
+  $('tbody').innerHTML = visible.map(r => {
+    const isNewSite = prevSite && prevSite !== r.site;
+    prevSite = r.site;
+    const isOff = r.work.trim().toUpperCase() === 'OFF';
+    return `
+      <tr class="${isNewSite ? 'site-sep' : ''} ${isOff ? 'off-row' : ''}">
+        <td style="font-weight:700;color:#cbd5e1;">${r.time || '—'}</td>
+        <td>
+          <button type="button" class="name-btn" onclick="openEdit(${r.idx})">
+            ${r.name}
+            ${r.title === '组长' ? '<span class="lead-tag">组长</span>' : ''}
+          </button>
+        </td>
+        <td class="site-name">${r.site}</td>
+        <td>${isOff ? '<span class="off-badge">OFF</span>' : r.work}</td>
+        <td>${r.manager ? `<span class="mgr-pill">${r.manager}</span>` : '—'}</td>
+        <td style="font-size:12px;color:#94a3b8;">${r.note || '—'}</td>
+        <td><button type="button" class="del-btn" title="Delete" onclick="delRow(${r.idx})">✕</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+window.openEdit = idx => {
+  editIdx = idx;
+  const r = rows[idx];
+  $('modalTitle').textContent = `Edit: ${r.name}`;
+  $('fTime').value = r.time || '';
+  $('fTitle').value = r.title || '';
+  $('fName').value = r.name || '';
+  $('fManager').value = r.manager || '';
+  $('fSite').value = r.site || '';
+  $('fWork').value = r.work || '';
+  $('fNote').value = r.note || '';
+  $('modalBg').classList.add('open');
+};
+
+window.delRow = idx => {
+  if (!confirm(`Remove ${rows[idx].name} from this site?`)) return;
+  rows.splice(idx, 1);
+  save();
+  render();
+};
+
+$('addRowBtn').onclick = () => {
+  editIdx = -1;
+  $('modalTitle').textContent = 'Add Worker Allocation';
+  $('rowForm').reset();
+  $('modalBg').classList.add('open');
+};
+
+$('cancelBtn').onclick = () => $('modalBg').classList.remove('open');
+$('modalBg').onclick = e => { if (e.target === $('modalBg')) $('modalBg').classList.remove('open'); };
+
+$('rowForm').onsubmit = e => {
+  e.preventDefault();
+  const item = {
+    time: $('fTime').value.trim(),
+    title: $('fTitle').value,
+    name: $('fName').value.trim(),
+    manager: $('fManager').value.trim(),
+    site: $('fSite').value.trim(),
+    work: $('fWork').value.trim(),
+    note: $('fNote').value.trim()
+  };
+  if (editIdx === -1) rows.push(item);
+  else rows[editIdx] = item;
+  save();
+  $('modalBg').classList.remove('open');
+  render();
+};
+
+$('filterSite').onchange = render;
+
+$('resetBtn').onclick = () => {
+  if (!confirm('Reset to sample Live Daily data?')) return;
+  rows = structuredClone(DEFAULT_ROWS);
+  save();
+  render();
+};
+
+$('copyBtn').onclick = () => {
+  const dVal = $('planDate').value;
+  const dObj = dVal ? new Date(dVal + 'T12:00:00') : new Date();
+  const dateHeader = dObj.toLocaleDateString('en-GB', { weekday:'long', day:'2-digit', month:'long', year:'numeric' }).toUpperCase();
+
+  const grouped = {};
+  rows.forEach(r => {
+    if (!grouped[r.site]) grouped[r.site] = [];
+    grouped[r.site].push(r);
+  });
+
+  let out = `📅 *DAILY LABOUR PLAN — ${dateHeader}*\n`;
+  Object.entries(grouped).forEach(([site, list]) => {
+    out += `\n━━━━━━━━━━━━━━━━━━\n📍 *${site}*\n`;
+    list.forEach(r => {
+      const lead = r.title === '组长' ? ' [组长]' : '';
+      const time = r.time ? `(${r.time}) ` : '';
+      const mgr = r.manager ? ` | Mgr: ${r.manager}` : '';
+      out += `• ${time}*${r.name}*${lead}: ${r.work}${mgr}\n`;
+      if (r.note) out += `  ↳ Note: ${r.note}\n`;
+    });
+  });
+
+  navigator.clipboard.writeText(out).then(() => {
+    const btn = $('copyBtn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy for WhatsApp', 1400);
+  });
+};
+
+render();
+</script>
+</body>
+</html>
