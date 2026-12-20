@@ -6,29 +6,53 @@
 <title>Comparing Price — LAWSONS vs MGN</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px 16px 60px;min-height:100vh}
-.wrap{max-width:1160px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px;flex-wrap:wrap}
-.hub{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700}
-.hub:hover{border-color:#f59e0b;color:#f59e0b}
-.title-wrap{display:flex;align-items:center;gap:10px}
-.title{font-size:15px;font-weight:800;color:#f59e0b;letter-spacing:.05em;text-transform:uppercase}
-.status{font-size:11px;color:#94a3b8;background:#131a26;border:1px solid #243044;padding:4px 10px;border-radius:99px}
-.status.ok{color:#22c55e;border-color:rgba(34,197,94,.4)}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
-.search{flex:1;min-width:220px;background:#0f1622;border:1px solid #263348;border-radius:8px;color:#f8fafc;padding:10px 14px;font-size:14px;outline:none}
-.search:focus{border-color:#f59e0b}
-.btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:10px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+
+/* Top Header Bar (Site Tool Tracker Style) */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:16px;flex-wrap:wrap}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;line-height:1.15;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .btn:hover{border-color:#f59e0b;color:#f59e0b}
 .btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
 .btn.primary:hover{background:#fbbf24}
-.btn.active{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.08)}
-.card{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
+.status{font-size:11px;color:#94a3b8;background:#131a26;border:1px solid #243044;padding:6px 10px;border-radius:99px}
+.status.ok{color:#22c55e;border-color:rgba(34,197,94,.4)}
+
+.wrap{max-width:1160px;margin:0 auto;padding:24px 16px 60px}
+
+/* Quick Price Finder Box (Site Tool Tracker Style) */
+.finder-box{background:#0f1622;border:1.5px solid #f59e0b;border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.finder-label{font-size:12px;font-weight:800;color:#f59e0b;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.finder-hint{font-size:11px;color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:0}
+.search-input{width:100%;background:#0b111c;border:1px solid #263348;border-radius:8px;color:#f8fafc;padding:13px 16px;font-size:15px;outline:none}
+.search-input:focus{border-color:#f59e0b}
+
+/* One-click Keyword Chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{background:#131a26;border:1px solid #263348;color:#cbd5e1;padding:6px 11px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:#f59e0b;color:#f59e0b}
+.chip.active{background:rgba(245,158,11,.15);border-color:#f59e0b;color:#f59e0b}
+
+/* Summary Cards */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 @media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stat{background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:14px 16px}
 .sl{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .sv{font-size:20px;font-weight:800;color:#f8fafc}
+
+/* Filter Row */
+.filter-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{background:#131a26;border:1px solid #243044;color:#cbd5e1;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.fbtn.active{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.08)}
+
+/* Table */
+.card{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1e293b}
@@ -42,6 +66,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .b-mgn{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
 .b-same{background:rgba(148,163,184,.15);color:#cbd5e1}
 .empty{padding:40px 20px;text-align:center;color:#94a3b8;font-size:13px}
+
 /* Modal */
 .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal-bg.open{display:flex}
@@ -55,15 +80,48 @@ textarea:focus{border-color:#f59e0b}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a class="hub" href="index.html">← Back to Hub</a>
-    <div class="title-wrap">
-      <div class="title">Comparing Price · LAWSONS vs MGN</div>
-      <div class="status" id="statusBadge">Loading...</div>
+
+<!-- Top Header Bar (Matches Site Tool Tracker) -->
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Comparing Price</div>
+      <div class="brand-sub">JOI MATE · LAWSONS VS MGN</div>
     </div>
   </div>
+  <div class="topbar-right">
+    <span class="status" id="statusBadge">Loading...</span>
+    <button class="btn" id="bulkBtn">+ Bulk Paste</button>
+    <button class="btn" id="refreshBtn">↻ Refresh</button>
+    <button class="btn primary" id="exportBtn">Export CSV</button>
+  </div>
+</header>
 
+<main class="wrap">
+  <!-- Quick Price Finder -->
+  <section class="finder-box">
+    <div class="finder-label">
+      <span>🔎 QUICK PRICE FINDER (LAWSONS &amp; MGN)</span>
+      <span class="finder-hint">Type any short keyword(s), e.g. <code>c24 3.6</code> or <code>plaster</code></span>
+    </div>
+    <input class="search-input" id="searchInput" type="text" placeholder="Type any keyword (e.g. 47x100, C24, 3.6m, PLY, PLASTERBOARD)...">
+    <div class="chips" id="quickChips">
+      <button class="chip active" data-q="">ALL</button>
+      <button class="chip" data-q="C24">C24</button>
+      <button class="chip" data-q="47x100">47x100</button>
+      <button class="chip" data-q="47x150">47x150</button>
+      <button class="chip" data-q="PLASTERBOARD">PLASTERBOARD</button>
+      <button class="chip" data-q="PLY">PLY</button>
+      <button class="chip" data-q="MDF">MDF</button>
+      <button class="chip" data-q="OSB">OSB</button>
+      <button class="chip" data-q="2.4">2.4m</button>
+      <button class="chip" data-q="3.6">3.6m</button>
+      <button class="chip" data-q="4.8">4.8m</button>
+    </div>
+  </section>
+
+  <!-- Summary Stats -->
   <div class="stats">
     <div class="stat"><div class="sl">Total Items</div><div class="sv" id="stTotal">0</div></div>
     <div class="stat"><div class="sl">LAWSONS Cheaper</div><div class="sv" id="stLaw" style="color:#60a5fa">0</div></div>
@@ -71,15 +129,17 @@ textarea:focus{border-color:#f59e0b}
     <div class="stat"><div class="sl">Avg Price Diff</div><div class="sv" id="stDiff">£0.00</div></div>
   </div>
 
-  <div class="toolbar">
-    <input class="search" id="searchInput" type="text" placeholder="Search item name (e.g. 47x100, C24, plasterboard, 2.4m)...">
-    <button class="btn active" data-filter="ALL">All</button>
-    <button class="btn" data-filter="LAWSONS">LAWSONS Cheaper</button>
-    <button class="btn" data-filter="MGN">MGN Cheaper</button>
-    <button class="btn" id="refreshBtn">↻ Refresh</button>
-    <button class="btn primary" id="bulkBtn">+ Bulk Paste</button>
+  <!-- Supplier Filter -->
+  <div class="filter-row">
+    <div class="filter-btns">
+      <button class="fbtn active" data-filter="ALL">All Items</button>
+      <button class="fbtn" data-filter="LAWSONS">LAWSONS Cheaper</button>
+      <button class="fbtn" data-filter="MGN">MGN Cheaper</button>
+    </div>
+    <div class="finder-hint" id="matchCount">0 shown</div>
   </div>
 
+  <!-- Results Table -->
   <div class="card">
     <div class="table-wrap">
       <table>
@@ -99,14 +159,14 @@ textarea:focus{border-color:#f59e0b}
       </table>
     </div>
   </div>
-  <div class="hint">Tip: Just drop invoice PDFs into your Google Drive folder and run <code>processNewInvoices</code> — new items are added automatically with zero manual typing.</div>
-</div>
+  <div class="hint">Tip: You don't need to type full product names. Space-separated keywords like <code>47 3.6</code> match any item containing both terms.</div>
+</main>
 
 <!-- Bulk Paste Modal -->
 <div class="modal-bg" id="modalBg">
   <div class="modal">
-    <h3>Bulk Paste Items (Local Preview)</h3>
-    <p>Paste lines in the format: <strong>Item Name, Unit, LAWSONS £, MGN £</strong> (one per line, comma or tab separated). Great for pasting straight from Excel or email quotes.</p>
+    <h3>Bulk Paste Items</h3>
+    <p>Paste lines in the format: <strong>Item Name, Unit, LAWSONS £, MGN £</strong> (comma or tab separated, one per line).</p>
     <textarea id="bulkText" placeholder="47x100 C24 Timber 3.6m, length, 8.40, 7.95&#10;12.5mm Plasterboard 2400x1200, sheet, 9.20, 9.50"></textarea>
     <div class="modal-actions">
       <button class="btn" id="closeModal">Cancel</button>
@@ -136,27 +196,30 @@ async function loadFromSheet() {
     const data = await res.json();
     if (data && Array.isArray(data.items)) {
       allItems = data.items;
-      badge.textContent = `Synced (${data.items.length} items)`;
+      badge.textContent = `Synced (${data.items.length})`;
       badge.className = 'status ok';
     } else {
       badge.textContent = 'No data returned';
     }
   } catch (err) {
-    badge.textContent = 'API Offline (Check Deployment)';
+    badge.textContent = 'API Offline';
     console.error(err);
   }
   render();
 }
 
 function render() {
-  const q = $('searchInput').value.trim().toLowerCase();
+  const rawQ = $('searchInput').value.trim().toLowerCase();
+  // Multi-keyword partial matching: "c24 3.6" matches any item containing both "c24" and "3.6"
+  const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
+
   const filtered = allItems.filter(it => {
-    const matchText = !q || String(it.name || '').toLowerCase().includes(q);
+    const hay = `${it.name || ''} ${it.unit || ''}`.toLowerCase();
+    const matchText = tokens.every(tk => hay.includes(tk));
     const matchFilter = currentFilter === 'ALL' || String(it.cheaper || '').toUpperCase() === currentFilter;
     return matchText && matchFilter;
   });
 
-  // Stats
   const lawCnt = allItems.filter(i => i.cheaper === 'LAWSONS').length;
   const mgnCnt = allItems.filter(i => i.cheaper === 'MGN').length;
   const diffs = allItems.map(i => Number(i.diff)).filter(n => !isNaN(n) && n > 0);
@@ -166,6 +229,7 @@ function render() {
   $('stLaw').textContent = lawCnt;
   $('stMgn').textContent = mgnCnt;
   $('stDiff').textContent = fmtGBP(avgDiff);
+  $('matchCount').textContent = `${filtered.length} shown`;
 
   const tbody = $('tbody');
   if (!filtered.length) {
@@ -174,8 +238,6 @@ function render() {
   }
 
   tbody.innerHTML = filtered.map(it => {
-    const lp = it.lawsonsPrice;
-    const mp = it.mgnPrice;
     const lawWin = it.cheaper === 'LAWSONS';
     const mgnWin = it.cheaper === 'MGN';
     let badge = '<span class="badge b-same">—</span>';
@@ -187,8 +249,8 @@ function render() {
       <tr>
         <td><strong>${it.name}</strong></td>
         <td style="color:#94a3b8">${it.unit || 'ea'}</td>
-        <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(lp)}<span class="date">${it.lawsonsDate || ''}</span></td>
-        <td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(mp)}<span class="date">${it.mgnDate || ''}</span></td>
+        <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(it.lawsonsPrice)}<span class="date">${it.lawsonsDate || ''}</span></td>
+        <td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(it.mgnPrice)}<span class="date">${it.mgnDate || ''}</span></td>
         <td>${badge}</td>
         <td class="price">${fmtGBP(it.diff)}</td>
       </tr>
@@ -196,16 +258,45 @@ function render() {
   }).join('');
 }
 
-// Events
-$('searchInput').addEventListener('input', render);
-$('refreshBtn').addEventListener('click', loadFromSheet);
+// Search & Quick Chips
+$('searchInput').addEventListener('input', () => {
+  const val = $('searchInput').value.trim().toUpperCase();
+  document.querySelectorAll('#quickChips .chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.q.toUpperCase() === val);
+  });
+  render();
+});
 
+document.querySelectorAll('#quickChips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    $('searchInput').value = chip.dataset.q;
+    document.querySelectorAll('#quickChips .chip').forEach(c => c.classList.toggle('active', c === chip));
+    render();
+  });
+});
+
+// Supplier Filter
 document.querySelectorAll('[data-filter]').forEach(btn => {
   btn.addEventListener('click', () => {
     currentFilter = btn.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
     render();
   });
+});
+
+// Refresh
+$('refreshBtn').addEventListener('click', loadFromSheet);
+
+// Export CSV
+$('exportBtn').addEventListener('click', () => {
+  const rows = [['Item Name','Unit','LAWSONS (Ex VAT)','LAWSONS Date','MGN (Ex VAT)','MGN Date','Cheaper','Diff (£)']];
+  allItems.forEach(it => rows.push([it.name, it.unit||'', it.lawsonsPrice??'', it.lawsonsDate||'', it.mgnPrice??'', it.mgnDate||'', it.cheaper||'', it.diff??'']));
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'comparing-price.csv';
+  a.click();
 });
 
 // Bulk Paste Modal
@@ -222,8 +313,7 @@ $('applyBulk').addEventListener('click', () => {
     const mp = parseFloat((parts[3] || '').replace(/[£,]/g, ''));
     const validL = !isNaN(lp) ? lp : null;
     const validM = !isNaN(mp) ? mp : null;
-    let cheaper = '-';
-    let diff = null;
+    let cheaper = '-', diff = null;
     if (validL !== null && validM !== null) {
       cheaper = validL < validM ? 'LAWSONS' : (validM < validL ? 'MGN' : 'SAME');
       diff = Math.abs(validL - validM);
