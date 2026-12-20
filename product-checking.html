@@ -282,8 +282,8 @@ function render() {
       <tr>
         <td><strong>${it.name}</strong></td>
         <td style="color:#94a3b8">${it.unit || 'ea'}</td>
-        <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(it.lawsonsPrice)}<span class="date">${it.lawsonsDate || ''}</span></td>
-        <td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(it.mgnPrice)}<span class="date">${it.mgnDate || ''}</span></td>
+        <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(it.lawsonsPrice)}<span class="date">${fmtDate(it.lawsonsDate)}</span></td>
+<td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(it.mgnPrice)}<span class="date">${fmtDate(it.mgnDate)}</span></td>
         <td>${badge}</td>
         <td class="price">${fmtGBP(it.diff)}</td>
       </tr>
