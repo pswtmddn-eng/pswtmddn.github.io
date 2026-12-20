@@ -199,9 +199,34 @@ async function loadFromSheet() {
       : (data.items || data.data || data.rows || null);
 
     if (Array.isArray(list)) {
-      allItems = list;
-      badge.textContent = `Synced (${list.length})`;
+      allItems = list.map(it => {
+        const lp = it.lawsonsPrice ?? it.lawsons ?? null;
+        const mp = it.mgnPrice ?? it.mgn ?? null;
+        const validL = (lp === '' || lp === null || isNaN(lp)) ? null : Number(lp);
+        const validM = (mp === '' || mp === null || isNaN(mp)) ? null : Number(mp);
+
+        let cheaper = it.cheaper || '-';
+        let diff = (it.diff !== undefined && it.diff !== null && it.diff !== '') ? Number(it.diff) : null;
+
+        if (validL !== null && validM !== null) {
+          cheaper = validL < validM ? 'LAWSONS' : (validM < validL ? 'MGN' : 'SAME');
+          diff = Number(Math.abs(validL - validM).toFixed(2));
+        }
+
+        return {
+          ...it,
+          unit: it.unit || 'ea',
+          lawsonsPrice: validL,
+          lawsonsDate: it.lawsonsDate || it.lDate || '',
+          mgnPrice: validM,
+          mgnDate: it.mgnDate || it.mDate || '',
+          cheaper,
+          diff
+        };
+      });
+      badge.textContent = `Synced (${allItems.length})`;
       badge.className = 'status ok';
+    } else {
     } else {
       badge.textContent = 'No data returned';
       console.log('Raw API response:', data);
