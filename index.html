@@ -6,17 +6,20 @@
   <title>JOI MATE | JOI CONSTRUCTION LTD</title>
   <style>
     :root {
-      --bg-base: #f8fafc;
-      --bg-panel: #ffffff;
-      --border: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --nav-bg: #0f172a;
-      --accent: #d97706;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg-base: #e7eaee;
+      --bg-surface: #f4f6f8;
+      --bg-card: #f8f9fb;
+      --bg-card-hover: #ffffff;
+      --border: #d5dbe2;
+      --border-strong: #b8c2ce;
+      --nav-bg: #18202b;
+      --text-primary: #1a2330;
+      --text-secondary: #4e5d6f;
+      --text-muted: #768597;
+      --accent-slate: #2b384a;
+      --accent-warm: #b45309;
+      --green: #059669;
+      --red: #dc2626;
     }
 
     * {
@@ -38,7 +41,7 @@
     .login-overlay {
       position: fixed;
       inset: 0;
-      background-color: #f1f5f9;
+      background-color: var(--bg-base);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -50,17 +53,17 @@
     .login-box {
       width: 100%;
       max-width: 380px;
-      background: #ffffff;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 2rem;
-      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.12);
+      box-shadow: 0 20px 40px -15px rgba(24, 32, 43, 0.16);
     }
 
     .login-brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
     .login-brand img { height: 36px; width: auto; border-radius: 6px; display: block; }
-    .login-title { font-size: 1.1rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
-    .login-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .login-title { font-size: 1.08rem; font-weight: 800; letter-spacing: 0.04em; color: var(--text-primary); }
+    .login-sub { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
 
     .login-field { margin-bottom: 1rem; }
     .login-field label {
@@ -68,23 +71,23 @@
       letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.4rem;
     }
     .login-field input {
-      width: 100%; background: #f8fafc; border: 1px solid #cbd5e1;
+      width: 100%; background: var(--bg-base); border: 1px solid var(--border-strong);
       color: var(--text-primary); padding: 0.7rem 0.9rem; border-radius: 8px;
       font-size: 0.92rem; outline: none; transition: border-color 0.15s ease;
     }
-    .login-field input:focus { border-color: #0f172a; background: #ffffff; }
+    .login-field input:focus { border-color: var(--accent-slate); background: #fff; }
     .login-hint { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem; }
     .login-error { color: var(--red); font-size: 0.8rem; font-weight: 600; min-height: 1.2rem; margin-bottom: 0.5rem; }
 
     .login-btn {
-      width: 100%; padding: 0.75rem; background: #0f172a; border: none; border-radius: 8px;
-      color: #ffffff; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
+      width: 100%; padding: 0.75rem; background: var(--nav-bg); border: none; border-radius: 8px;
+      color: #f1f5f9; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;
     }
-    .login-btn:hover { background: #1e293b; }
+    .login-btn:hover { background: var(--accent-slate); }
 
     /* Top Bar */
     .topbar {
-      height: 64px;
+      height: 62px;
       background-color: var(--nav-bg);
       padding: 0 2rem;
       display: flex;
@@ -93,146 +96,256 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      border-bottom: 1px solid #263140;
     }
 
     .brand { display: flex; align-items: center; gap: 0.8rem; }
-    .logo-box { height: 36px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; }
+    .logo-box { height: 34px; border-radius: 5px; overflow: hidden; display: flex; align-items: center; }
     .logo-box img { height: 100%; width: auto; display: block; }
     .brand-text { display: flex; flex-direction: column; }
-    .brand-name { font-size: 0.98rem; font-weight: 800; letter-spacing: 0.06em; color: #ffffff; line-height: 1.15; }
-    .brand-sub { font-size: 0.65rem; font-weight: 600; color: #94a3b8; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-name { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.07em; color: #edf1f5; line-height: 1.15; }
+    .brand-sub { font-size: 0.64rem; font-weight: 600; color: #8c9aab; letter-spacing: 0.09em; text-transform: uppercase; }
 
-    .topbar-right { display: flex; align-items: center; gap: 1rem; font-size: 0.78rem; font-weight: 600; color: #cbd5e1; }
+    .topbar-right { display: flex; align-items: center; gap: 1rem; font-size: 0.76rem; font-weight: 600; color: #a9b5c4; }
     .user-pill {
-      display: flex; align-items: center; gap: 0.45rem; padding: 0.38rem 0.8rem;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 99px; color: #f8fafc; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 0.45rem; padding: 0.36rem 0.8rem;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 99px; color: #e2e8f0; font-size: 0.76rem; font-weight: 600; cursor: pointer;
     }
-    .user-pill:hover { background: rgba(255, 255, 255, 0.14); }
-    .status-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green); }
+    .user-pill:hover { background: rgba(255, 255, 255, 0.13); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background-color: #10b981; }
 
     /* Main Workspace */
     main {
       flex: 1;
-      max-width: 1160px;
+      max-width: 1060px;
       width: 100%;
       margin: 0 auto;
       padding: 2.5rem 1.5rem 4.5rem;
     }
 
-    .workspace-header { margin-bottom: 2.25rem; }
+    .workspace-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
     .workspace-kicker {
-      font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
-      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem;
+      font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.3rem;
     }
     .workspace-header h1 {
-      font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800;
-      letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.35rem;
+      font-size: clamp(1.55rem, 3vw, 1.95rem); font-weight: 800;
+      letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 0.3rem;
     }
-    .workspace-header p { color: var(--text-secondary); font-size: 0.92rem; }
+    .workspace-header p { color: var(--text-secondary); font-size: 0.88rem; }
 
-    /* Category Sections */
-    .cat-section { margin-bottom: 2.2rem; }
-    .cat-header {
-      display: flex; align-items: center; gap: 0.6rem;
-      margin-bottom: 0.9rem; padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--border);
+    .toggle-all-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      padding: 0.48rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .cat-dot { width: 8px; height: 8px; border-radius: 50%; }
-    .cat-dot.ops { background: #2563eb; }
-    .cat-dot.mat { background: #0d9488; }
-    .cat-dot.sch { background: #d97706; }
-    .cat-dot.acc { background: #4f46e5; }
+    .toggle-all-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    /* Accordion Categories */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .cat-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cat-group.open {
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 24px -16px rgba(24, 32, 43, 0.18);
+    }
+
+    .cat-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.15rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+    .cat-trigger:hover { background-color: rgba(255, 255, 255, 0.45); }
+
+    .cat-left { display: flex; align-items: center; gap: 0.85rem; }
+
+    .cat-bar {
+      width: 4px;
+      height: 20px;
+      border-radius: 2px;
+      background: var(--text-muted);
+    }
+    .cat-bar.ops { background: #3b5578; }
+    .cat-bar.mat { background: #3f6d6c; }
+    .cat-bar.sch { background: #8c6239; }
+    .cat-bar.acc { background: #4c527a; }
+
     .cat-title {
-      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
     }
+
+    .cat-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: 0.35rem;
+      font-weight: 500;
+    }
+
+    .cat-right { display: flex; align-items: center; gap: 0.75rem; }
+
     .cat-count {
-      font-size: 0.68rem; font-weight: 700; color: var(--text-muted);
-      background: #e2e8f0; padding: 0.1rem 0.45rem; border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.55rem;
+      border-radius: 99px;
     }
+
+    .chevron {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      transition: transform 0.2s ease;
+    }
+    .cat-group.open .chevron { transform: rotate(180deg); }
+
+    .cat-panel {
+      display: none;
+      padding: 0 1.35rem 1.35rem;
+      border-top: 1px solid var(--border);
+      background: var(--bg-base);
+    }
+    .cat-group.open .cat-panel { display: block; }
 
     .module-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.85rem;
+      padding-top: 1.15rem;
     }
 
     .module-card {
-      background-color: var(--bg-panel);
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
+      border-radius: 10px;
+      padding: 1.25rem;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 185px;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      min-height: 158px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     .module-card:hover {
       transform: translateY(-2px);
-      border-color: #94a3b8;
-      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.1);
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 18px -12px rgba(24, 32, 43, 0.2);
     }
 
     .card-top {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
     }
 
     .icon-box {
-      width: 40px; height: 40px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
     }
-    .icon-box.ops { background: #eff6ff; border: 1px solid #dbeafe; }
-    .icon-box.mat { background: #f0fdfa; border: 1px solid #ccfbf1; }
-    .icon-box.sch { background: #fffbeb; border: 1px solid #fef3c7; }
-    .icon-box.acc { background: #eef2ff; border: 1px solid #e0e7ff; }
 
     .module-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.68rem; font-weight: 700; color: #94a3b8;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--text-muted);
       letter-spacing: 0.06em;
     }
 
     .module-card h2 {
-      font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em;
-      margin-bottom: 0.4rem; color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
     }
 
     .module-card p {
-      font-size: 0.84rem; color: var(--text-secondary);
-      line-height: 1.48; margin-bottom: 1rem;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      margin-bottom: 0.9rem;
     }
 
     .card-footer {
-      border-top: 1px solid #f1f5f9;
-      padding-top: 0.75rem;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.76rem; font-weight: 700; color: #334155;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
     }
-    .module-card:hover .card-footer { color: #0f172a; }
+    .module-card:hover .card-footer { color: var(--text-primary); }
 
     /* Login History Modal */
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; position: fixed; inset: 0; background: rgba(24, 32, 43, 0.55);
       align-items: center; justify-content: center; padding: 1rem; z-index: 200;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 420px; background: #ffffff;
+      width: 100%; max-width: 420px; background: var(--bg-surface);
       border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 20px 50px rgba(24, 32, 43, 0.25);
     }
     .modal h3 { font-size: 0.95rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.2rem; }
     .modal-sub { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 1rem; }
     .log-list {
-      max-height: 220px; overflow-y: auto; background: #f8fafc;
+      max-height: 220px; overflow-y: auto; background: var(--bg-base);
       border: 1px solid var(--border); border-radius: 8px; padding: 0.3rem 0.6rem;
     }
     .log-row {
@@ -245,24 +358,24 @@
     .log-empty { padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.82rem; }
     .modal-actions { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 1.1rem; }
     .m-btn {
-      background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-primary);
+      background: var(--bg-base); border: 1px solid var(--border-strong); color: var(--text-primary);
       padding: 0.55rem 0.95rem; border-radius: 7px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .m-btn:hover { background: #e2e8f0; }
-    .m-btn.danger { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
-    .m-btn.danger:hover { background: #fee2e2; }
+    .m-btn:hover { background: #dfe4ea; }
+    .m-btn.danger { background: #f8ecec; border-color: #e2b8b8; color: #b91c1c; }
+    .m-btn.danger:hover { background: #f2dfdf; }
 
     footer {
       padding: 1.25rem 2rem;
       border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 0.75rem; color: var(--text-muted); background-color: #ffffff;
+      font-size: 0.74rem; color: var(--text-muted); background-color: var(--bg-surface);
     }
 
     @media (max-width: 640px) {
       .topbar { padding: 0 1.2rem; }
-      .date-display { display: none; }
-      main { padding: 1.75rem 1.1rem; }
+      .date-display, .cat-desc { display: none; }
+      main { padding: 1.75rem 1rem 3.5rem; }
       footer { flex-direction: column; gap: 0.4rem; text-align: center; }
     }
   </style>
@@ -329,159 +442,196 @@
   </header>
 
   <main>
-    <section class="workspace-header">
-      <div class="workspace-kicker">Internal Operations Hub</div>
-      <h1>JOI MATE Workspace</h1>
-      <p>Site management, materials &amp; orders, scheduling, and payroll in one place.</p>
-    </section>
+    <div class="workspace-top">
+      <section class="workspace-header">
+        <div class="workspace-kicker">Internal Operations Hub</div>
+        <h1>JOI MATE Workspace</h1>
+        <p>Select a category below to open tools, orders, schedules, or payroll.</p>
+      </section>
+      <button type="button" class="toggle-all-btn" id="toggleAllBtn">Expand All</button>
+    </div>
 
-    <!-- 1. SITE OPS -->
-    <section class="cat-section">
-      <div class="cat-header">
-        <span class="cat-dot ops"></span>
-        <span class="cat-title">Site Management</span>
-        <span class="cat-count">3</span>
-      </div>
-      <div class="module-grid">
-        <a href="./site-tool-tracker.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box ops">🧰</div>
-              <span class="module-code">MOD-01</span>
-            </div>
-            <h2>SITE TOOL TRACKER</h2>
-            <p>Track equipment quantities across active sites and vans with quick updates and CSV export.</p>
+    <div class="accordion-stack">
+      <!-- 1. SITE MANAGEMENT -->
+      <section class="cat-group">
+        <button type="button" class="cat-trigger">
+          <div class="cat-left">
+            <span class="cat-bar ops"></span>
+            <span class="cat-title">Site Management</span>
+            <span class="cat-desc">Tools, prep checklists &amp; site info</span>
           </div>
-          <div class="card-footer"><span>Open Tracker</span><span>&rarr;</span></div>
-        </a>
+          <div class="cat-right">
+            <span class="cat-count">3 modules</span>
+            <span class="chevron">&#9662;</span>
+          </div>
+        </button>
+        <div class="cat-panel">
+          <div class="module-grid">
+            <a href="./site-tool-tracker.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">🧰</div>
+                  <span class="module-code">MOD-01</span>
+                </div>
+                <h2>SITE TOOL TRACKER</h2>
+                <p>Track equipment quantities across active sites and vans with quick updates and CSV export.</p>
+              </div>
+              <div class="card-footer"><span>Open Tracker</span><span>&rarr;</span></div>
+            </a>
 
-        <a href="./job-prep.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box ops">🛠️</div>
-              <span class="module-code">MOD-03</span>
-            </div>
-            <h2>JOB PREP</h2>
-            <p>Task-by-task checklists for power tools, hand tools, and materials before heading to site.</p>
-          </div>
-          <div class="card-footer"><span>Open Checklist</span><span>&rarr;</span></div>
-        </a>
+            <a href="./job-prep.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">🛠️</div>
+                  <span class="module-code">MOD-03</span>
+                </div>
+                <h2>JOB PREP</h2>
+                <p>Task-by-task checklists for power tools, hand tools, and materials before heading to site.</p>
+              </div>
+              <div class="card-footer"><span>Open Checklist</span><span>&rarr;</span></div>
+            </a>
 
-        <a href="./site-book.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box ops">📍</div>
-              <span class="module-code">MOD-06</span>
-            </div>
-            <h2>SITE INFO</h2>
-            <p>Quick reference for site addresses, postcodes, key safe codes, parking, and delivery notes.</p>
+            <a href="./site-book.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">📍</div>
+                  <span class="module-code">MOD-06</span>
+                </div>
+                <h2>SITE INFO</h2>
+                <p>Quick reference for site addresses, postcodes, key safe codes, parking, and delivery notes.</p>
+              </div>
+              <div class="card-footer"><span>Open Site Info</span><span>&rarr;</span></div>
+            </a>
           </div>
-          <div class="card-footer"><span>Open Site Info</span><span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 2. MATERIALS & ORDERS -->
-    <section class="cat-section">
-      <div class="cat-header">
-        <span class="cat-dot mat"></span>
-        <span class="cat-title">Materials &amp; Orders</span>
-        <span class="cat-count">3</span>
-      </div>
-      <div class="module-grid">
-        <a href="./product-checking.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box mat">💷</div>
-              <span class="module-code">MOD-02</span>
-            </div>
-            <h2>PRICE CHECK</h2>
-            <p>Compare product pricing across Lawsons, MGN, Screwfix, and Toolstation side by side.</p>
+      <!-- 2. MATERIALS & ORDERS -->
+      <section class="cat-group">
+        <button type="button" class="cat-trigger">
+          <div class="cat-left">
+            <span class="cat-bar mat"></span>
+            <span class="cat-title">Materials &amp; Orders</span>
+            <span class="cat-desc">Supplier pricing, takeoff &amp; orders</span>
           </div>
-          <div class="card-footer"><span>Check Prices</span><span>&rarr;</span></div>
-        </a>
+          <div class="cat-right">
+            <span class="cat-count">3 modules</span>
+            <span class="chevron">&#9662;</span>
+          </div>
+        </button>
+        <div class="cat-panel">
+          <div class="module-grid">
+            <a href="./product-checking.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">💷</div>
+                  <span class="module-code">MOD-02</span>
+                </div>
+                <h2>PRICE CHECK</h2>
+                <p>Compare product pricing across Lawsons, MGN, Screwfix, and Toolstation side by side.</p>
+              </div>
+              <div class="card-footer"><span>Check Prices</span><span>&rarr;</span></div>
+            </a>
 
-        <a href="./qty-check.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box mat">📐</div>
-              <span class="module-code">MOD-04</span>
-            </div>
-            <h2>QTY CHECK</h2>
-            <p>Calculate required materials by area for timber, cement &amp; ballast, sand, tile, and plasterboard.</p>
-          </div>
-          <div class="card-footer"><span>Open Calc</span><span>&rarr;</span></div>
-        </a>
+            <a href="./qty-check.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">📐</div>
+                  <span class="module-code">MOD-04</span>
+                </div>
+                <h2>QTY CHECK</h2>
+                <p>Calculate required materials by area for timber, cement &amp; ballast, sand, tile, and plasterboard.</p>
+              </div>
+              <div class="card-footer"><span>Open Calc</span><span>&rarr;</span></div>
+            </a>
 
-        <a href="./order-list.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box mat">📋</div>
-              <span class="module-code">MOD-05</span>
-            </div>
-            <h2>ORDER LIST</h2>
-            <p>Collect items and copy clean, ready-to-send order lists for WhatsApp or email to suppliers.</p>
+            <a href="./order-list.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">📋</div>
+                  <span class="module-code">MOD-05</span>
+                </div>
+                <h2>ORDER LIST</h2>
+                <p>Collect items and copy clean, ready-to-send order lists for WhatsApp or email to suppliers.</p>
+              </div>
+              <div class="card-footer"><span>Build Order</span><span>&rarr;</span></div>
+            </a>
           </div>
-          <div class="card-footer"><span>Build Order</span><span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 3. SCHEDULE -->
-    <section class="cat-section">
-      <div class="cat-header">
-        <span class="cat-dot sch"></span>
-        <span class="cat-title">Schedule &amp; Labour</span>
-        <span class="cat-count">2</span>
-      </div>
-      <div class="module-grid">
-        <a href="./daily-labour.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box sch">👷</div>
-              <span class="module-code">MOD-07</span>
-            </div>
-            <h2>DAILY LABOUR</h2>
-            <p>Update daily site allocations, manage rates, and save clean PNG schedules for WhatsApp.</p>
+      <!-- 3. SCHEDULE & LABOUR -->
+      <section class="cat-group">
+        <button type="button" class="cat-trigger">
+          <div class="cat-left">
+            <span class="cat-bar sch"></span>
+            <span class="cat-title">Schedule &amp; Labour</span>
+            <span class="cat-desc">Daily allocations &amp; weekly plan</span>
           </div>
-          <div class="card-footer"><span>Open Daily Plan</span><span>&rarr;</span></div>
-        </a>
+          <div class="cat-right">
+            <span class="cat-count">2 modules</span>
+            <span class="chevron">&#9662;</span>
+          </div>
+        </button>
+        <div class="cat-panel">
+          <div class="module-grid">
+            <a href="./daily-labour.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">👷</div>
+                  <span class="module-code">MOD-07</span>
+                </div>
+                <h2>DAILY LABOUR</h2>
+                <p>Update daily site allocations, manage rates, and save clean PNG schedules for WhatsApp.</p>
+              </div>
+              <div class="card-footer"><span>Open Daily Plan</span><span>&rarr;</span></div>
+            </a>
 
-        <a href="./weekly-schedule.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box sch">📅</div>
-              <span class="module-code">MOD-08</span>
-            </div>
-            <h2>WEEKLY SCHEDULE</h2>
-            <p>Plan Mon–Sat work, labour, weather, and materials by site with quick chat export.</p>
+            <a href="./weekly-schedule.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">📅</div>
+                  <span class="module-code">MOD-08</span>
+                </div>
+                <h2>WEEKLY SCHEDULE</h2>
+                <p>Plan Mon–Sat work, labour, weather, and materials by site with quick chat export.</p>
+              </div>
+              <div class="card-footer"><span>Open Schedule</span><span>&rarr;</span></div>
+            </a>
           </div>
-          <div class="card-footer"><span>Open Schedule</span><span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
+        </div>
+      </section>
 
-    <!-- 4. ACCOUNTS -->
-    <section class="cat-section">
-      <div class="cat-header">
-        <span class="cat-dot acc"></span>
-        <span class="cat-title">Accounts &amp; Payroll</span>
-        <span class="cat-count">1</span>
-      </div>
-      <div class="module-grid">
-        <a href="./payroll.html" class="module-card">
-          <div>
-            <div class="card-top">
-              <div class="icon-box acc">💰</div>
-              <span class="module-code">MOD-09</span>
-            </div>
-            <h2>PAYROLL</h2>
-            <p>Weekly wage calculations, attendance calendar, and worker sorting synced from Daily Labour.</p>
+      <!-- 4. ACCOUNTS & PAYROLL -->
+      <section class="cat-group">
+        <button type="button" class="cat-trigger">
+          <div class="cat-left">
+            <span class="cat-bar acc"></span>
+            <span class="cat-title">Accounts &amp; Payroll</span>
+            <span class="cat-desc">Weekly wages &amp; attendance calendar</span>
           </div>
-          <div class="card-footer"><span>Open Payroll</span><span>&rarr;</span></div>
-        </a>
-      </div>
-    </section>
+          <div class="cat-right">
+            <span class="cat-count">1 module</span>
+            <span class="chevron">&#9662;</span>
+          </div>
+        </button>
+        <div class="cat-panel">
+          <div class="module-grid">
+            <a href="./payroll.html" class="module-card">
+              <div>
+                <div class="card-top">
+                  <div class="icon-box">💰</div>
+                  <span class="module-code">MOD-09</span>
+                </div>
+                <h2>PAYROLL</h2>
+                <p>Weekly wage calculations, attendance calendar, and worker sorting synced from Daily Labour.</p>
+              </div>
+              <div class="card-footer"><span>Open Payroll</span><span>&rarr;</span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -498,6 +648,29 @@
     const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
     document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', options).toUpperCase();
 
+    // Accordion logic
+    const groups = [...document.querySelectorAll('.cat-group')];
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+    function syncToggleAllLabel() {
+      const anyClosed = groups.some(g => !g.classList.contains('open'));
+      toggleAllBtn.textContent = anyClosed ? 'Expand All' : 'Collapse All';
+    }
+
+    groups.forEach(group => {
+      group.querySelector('.cat-trigger').addEventListener('click', () => {
+        group.classList.toggle('open');
+        syncToggleAllLabel();
+      });
+    });
+
+    toggleAllBtn.addEventListener('click', () => {
+      const anyClosed = groups.some(g => !g.classList.contains('open'));
+      groups.forEach(g => g.classList.toggle('open', anyClosed));
+      syncToggleAllLabel();
+    });
+
+    // Auth logic
     const overlay = document.getElementById('loginOverlay');
     const greeting = document.getElementById('userGreeting');
     const errorEl = document.getElementById('loginError');
