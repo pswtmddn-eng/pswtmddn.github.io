@@ -127,6 +127,12 @@
       border-color: var(--accent);
     }
 
+    .login-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
     .login-error {
       color: var(--red);
       font-size: 0.8rem;
@@ -371,7 +377,7 @@
       text-transform: uppercase;
     }
 
-    .module-tag.soon {
+    .module-tag.beta {
       background: rgba(245, 158, 11, 0.14);
       color: var(--accent);
       border: 1px solid rgba(245, 158, 11, 0.3);
@@ -403,6 +409,120 @@
       letter-spacing: 0.08em;
       color: var(--accent);
       text-transform: uppercase;
+    }
+
+    /* Login History Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+    }
+
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .log-name {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .log-time {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+    }
+
+    .log-empty {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .m-btn {
+      background: var(--bg-panel-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .m-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .m-btn.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #f87171;
+    }
+
+    .m-btn.danger:hover {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.12);
     }
 
     footer {
@@ -440,6 +560,7 @@
       <div class="login-field">
         <label for="loginName">Name</label>
         <input type="text" id="loginName" placeholder="Enter your name" required autocomplete="off">
+        <div class="login-hint">Authorized: Park, Mal, Young, Bomi, Jungbo</div>
       </div>
 
       <div class="login-field">
@@ -450,6 +571,19 @@
       <div class="login-error" id="loginError"></div>
       <button type="submit" class="login-btn">ENTER JOI MATE</button>
     </form>
+  </div>
+
+  <!-- Login History Modal -->
+  <div class="modal-bg" id="logModalBg">
+    <div class="modal">
+      <h3>Login History</h3>
+      <div class="modal-sub">Recent staff sign-ins on this browser</div>
+      <div class="log-list" id="logList"></div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn danger" id="logoutBtn">Switch User / Log Out</button>
+        <button type="button" class="m-btn" id="closeLogBtn">Close</button>
+      </div>
+    </div>
   </div>
 
   <header class="topbar">
@@ -464,7 +598,7 @@
     </div>
     <div class="topbar-right">
       <span class="date-display" id="currentDate"></span>
-      <button class="user-pill" id="userPill" title="Click to switch user / log out">
+      <button class="user-pill" id="userPill" title="View login history or switch user">
         <span class="status-dot"></span>
         <span id="userGreeting">Hi, User</span>
       </button>
@@ -521,7 +655,7 @@
             <div class="icon-box">🧾</div>
             <div class="module-meta">
               <span class="module-code">MOD-03</span>
-              <span class="module-tag">Active</span>
+              <span class="module-tag beta">Beta</span>
             </div>
           </div>
           <h2>QUOTATION CHECK</h2>
@@ -539,7 +673,7 @@
             <div class="icon-box">📐</div>
             <div class="module-meta">
               <span class="module-code">MOD-04</span>
-              <span class="module-tag soon">Coming Soon</span>
+              <span class="module-tag">Active</span>
             </div>
           </div>
           <h2>QTY CHECK</h2>
@@ -557,7 +691,7 @@
             <div class="icon-box">📋</div>
             <div class="module-meta">
               <span class="module-code">MOD-05</span>
-              <span class="module-tag soon">New</span>
+              <span class="module-tag">Active</span>
             </div>
           </div>
           <h2>ORDER LIST GENERATOR</h2>
@@ -575,7 +709,7 @@
             <div class="icon-box">📍</div>
             <div class="module-meta">
               <span class="module-code">MOD-06</span>
-              <span class="module-tag soon">New</span>
+              <span class="module-tag">Active</span>
             </div>
           </div>
           <h2>SITE ADDRESS BOOK</h2>
@@ -596,7 +730,9 @@
 
   <script>
     const PASSCODE = '0131';
+    const ALLOWED_USERS = ['Park', 'Mal', 'Young', 'Bomi', 'Jungbo'];
     const USER_KEY = 'joi_mate_user_name';
+    const LOG_KEY = 'joi_mate_login_logs';
 
     const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
     document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', options).toUpperCase();
@@ -604,24 +740,61 @@
     const overlay = document.getElementById('loginOverlay');
     const greeting = document.getElementById('userGreeting');
     const errorEl = document.getElementById('loginError');
+    const logModalBg = document.getElementById('logModalBg');
+    const logList = document.getElementById('logList');
+
+    function findAllowedUser(rawName) {
+      const target = rawName.trim().toLowerCase();
+      return ALLOWED_USERS.find(u => u.toLowerCase() === target) || null;
+    }
+
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function addLog(name) {
+      const logs = getLogs();
+      const timeStr = new Date().toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      logs.unshift({ name, time: timeStr });
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      logList.innerHTML = logs.length
+        ? logs.map(l => `<div class="log-row"><span class="log-name">${l.name}</span><span class="log-time">${l.time}</span></div>`).join('')
+        : '<div class="log-empty">No login history yet.</div>';
+    }
 
     function applyAuth() {
       const savedName = localStorage.getItem(USER_KEY);
-      if (savedName) {
+      if (savedName && findAllowedUser(savedName)) {
         greeting.textContent = `Hi, ${savedName}`;
         overlay.classList.add('hidden');
       } else {
+        localStorage.removeItem(USER_KEY);
         overlay.classList.remove('hidden');
       }
     }
 
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('loginName').value.trim();
+      const rawName = document.getElementById('loginName').value;
       const code = document.getElementById('loginCode').value.trim();
 
-      if (!name) {
-        errorEl.textContent = 'Please enter your name.';
+      const matchedUser = findAllowedUser(rawName);
+      if (!matchedUser) {
+        errorEl.textContent = 'Unauthorized name. Allowed: Park, Mal, Young, Bomi, Jungbo.';
         return;
       }
       if (code !== PASSCODE) {
@@ -631,16 +804,29 @@
       }
 
       errorEl.textContent = '';
-      localStorage.setItem(USER_KEY, name);
+      localStorage.setItem(USER_KEY, matchedUser);
+      addLog(matchedUser);
       applyAuth();
     });
 
     document.getElementById('userPill').addEventListener('click', () => {
-      if (confirm('Switch user or log out?')) {
-        localStorage.removeItem(USER_KEY);
-        document.getElementById('loginForm').reset();
-        applyAuth();
-      }
+      renderLogs();
+      logModalBg.classList.add('open');
+    });
+
+    document.getElementById('closeLogBtn').addEventListener('click', () => {
+      logModalBg.classList.remove('open');
+    });
+
+    logModalBg.addEventListener('click', (e) => {
+      if (e.target === logModalBg) logModalBg.classList.remove('open');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      logModalBg.classList.remove('open');
+      localStorage.removeItem(USER_KEY);
+      document.getElementById('loginForm').reset();
+      applyAuth();
     });
 
     applyAuth();
