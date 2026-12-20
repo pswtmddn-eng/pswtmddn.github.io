@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stud Wall Calculator - Cutting Optimizer</title>
+  <title>Site Quantity Calculator</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: #0b0f17;
@@ -19,16 +15,52 @@
       background-size: 32px 32px;
       color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 28px 16px;
+      padding: 24px 16px 48px;
       min-height: 100vh;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top Bar & Hub Button */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    /* Top Tabs */
+    .hub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #131a26;
+      border: 1px solid #2a3950;
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .hub-btn:hover {
+      border-color: #f59e0b;
+      color: #f59e0b;
+    }
+
+    .page-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Tabs */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -40,7 +72,7 @@
       background: #131a26;
       border: 1px solid #243044;
       color: #cbd5e1;
-      padding: 9px 16px;
+      padding: 9px 15px;
       border-radius: 7px;
       font-size: 12px;
       font-weight: 700;
@@ -48,13 +80,18 @@
       cursor: pointer;
     }
 
+    .tab:hover { border-color: #475569; }
+
     .tab.active {
       background: #1a1f28;
       border-color: #f59e0b;
       color: #f59e0b;
     }
 
-    /* Main Card */
+    /* Calculator Panels */
+    .calc-panel { display: none; }
+    .calc-panel.active { display: block; }
+
     .calc-card {
       background: #0f1622;
       border: 1px solid #1e293b;
@@ -71,18 +108,11 @@
       text-transform: uppercase;
     }
 
-    /* Inputs Grid */
     .inputs-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
-    }
-
-    @media (max-width: 820px) {
-      .inputs-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     .field label {
@@ -109,9 +139,7 @@
     }
 
     .field input:focus,
-    .field select:focus {
-      border-color: #f59e0b;
-    }
+    .field select:focus { border-color: #f59e0b; }
 
     /* Result Box */
     .result-box {
@@ -147,23 +175,13 @@
       cursor: pointer;
     }
 
-    .copy-btn:hover {
-      border-color: #22c55e;
-      color: #22c55e;
-    }
+    .copy-btn:hover { border-color: #22c55e; color: #22c55e; }
 
-    /* Summary 4 Cards */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 820px) {
-      .stats-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      margin-bottom: 12px;
     }
 
     .stat-card {
@@ -189,32 +207,27 @@
       margin-bottom: 4px;
     }
 
-    .stat-sub {
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    .stat-sub { font-size: 11px; color: #94a3b8; }
 
-    /* Option Comparison 3 Cards */
+    /* Stud Wall Option Cards */
     .options-title {
       font-size: 11px;
       font-weight: 800;
       color: #f59e0b;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin: 6px 0 10px;
+      margin: 16px 0 10px;
     }
 
     .options-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     @media (max-width: 820px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
+      .options-grid { grid-template-columns: 1fr; }
     }
 
     .option-card {
@@ -222,7 +235,6 @@
       border: 1px solid #243247;
       border-radius: 8px;
       padding: 14px 16px;
-      position: relative;
     }
 
     .option-card.best {
@@ -230,9 +242,7 @@
       background: linear-gradient(180deg, rgba(34, 197, 94, 0.08) 0%, #0f1726 100%);
     }
 
-    .option-card.disabled {
-      opacity: 0.5;
-    }
+    .option-card.disabled { opacity: 0.5; }
 
     .opt-top {
       display: flex;
@@ -264,11 +274,7 @@
       margin-bottom: 4px;
     }
 
-    .opt-meta {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-bottom: 8px;
-    }
+    .opt-meta { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
 
     .opt-tip {
       font-size: 11px;
@@ -294,282 +300,17 @@
 </head>
 <body>
   <div class="container">
-    <!-- Top Tabs -->
-    <div class="tabs">
-      <button class="tab active" type="button">STUD WALL</button>
-      <button class="tab" type="button">CEILING JOIST</button>
-      <button class="tab" type="button">PLASTERBOARD</button>
-      <button class="tab" type="button">SCREED</button>
-      <button class="tab" type="button">MOT / HARDCORE</button>
-      <button class="tab" type="button">TILE</button>
-      <button class="tab" type="button">BEAM &amp; BLOCK</button>
-      <button class="tab" type="button">MASONRY</button>
+    <!-- Top Bar with HUB Button -->
+    <div class="topbar">
+      <a class="hub-btn" id="hubLink" href="index.html">← Back to Hub</a>
+      <div class="page-badge">Site Material &amp; Quantity Calculators</div>
     </div>
 
-    <!-- Calculator Card -->
-    <div class="calc-card">
-      <div class="section-title">Stud Wall Calculator</div>
-
-      <div class="inputs-grid">
-        <div class="field">
-          <label for="wallLength">Wall Length (m)</label>
-          <input id="wallLength" type="number" step="0.1" min="0.5" value="4.0" />
-        </div>
-        <div class="field">
-          <label for="wallHeight">Wall Height (m)</label>
-          <input id="wallHeight" type="number" step="0.1" min="0.5" value="2.4" />
-        </div>
-        <div class="field">
-          <label for="studCentres">Stud Centres (mm)</label>
-          <select id="studCentres">
-            <option value="400">400 mm</option>
-            <option value="600" selected>600 mm</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="noggingRows">Noggings (Rows)</label>
-          <select id="noggingRows">
-            <option value="0">0 Rows</option>
-            <option value="1" selected>1 Row</option>
-            <option value="2">2 Rows</option>
-            <option value="3">3 Rows</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="wasteAllowance">Waste Allowance</label>
-          <select id="wasteAllowance">
-            <option value="0">0%</option>
-            <option value="5">5%</option>
-            <option value="10" selected>10%</option>
-            <option value="15">15%</option>
-            <option value="20">20%</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Result Area -->
-      <div class="result-box">
-        <div class="result-header">
-          <div class="result-title">Stud Wall Estimate</div>
-          <button class="copy-btn" type="button" id="copyBtn">Copy Result</button>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Vertical Studs</div>
-            <div class="stat-value" id="outStuds">8 pcs</div>
-            <div class="stat-sub" id="outStudsSub">2.4m each</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Top + Bottom Plates</div>
-            <div class="stat-value" id="outPlates">8.0 m</div>
-            <div class="stat-sub">2 runs</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Noggings</div>
-            <div class="stat-value" id="outNoggings">4.0 m</div>
-            <div class="stat-sub" id="outNoggingsSub">1 row(s)</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Total Timber (Incl. Waste)</div>
-            <div class="stat-value" id="outTotal">34.3 m</div>
-            <div class="stat-sub" id="outTotalSub">≈ 15x (2.4m) or 12x (3.0m)</div>
-          </div>
-        </div>
-
-        <!-- Auto-generated OPTION 1 / 2 / 3 -->
-        <div class="options-title">Cutting &amp; Stock Options (2.4m / 3.0m / 3.6m Auto-Optimized)</div>
-        <div class="options-grid" id="optionsGrid"></div>
-
-        <div class="footnote">
-          Tip: Add extra studs manually for door/window openings (king/jack studs).
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const inputs = ['wallLength', 'wallHeight', 'studCentres', 'noggingRows', 'wasteAllowance'];
-    let lastSummaryText = '';
-
-    // 1D Bin Packing (First-Fit Decreasing)
-    function simulateStock(stockLen, wallLen, wallHeight, studCount, centresM, noggingRows) {
-      if (wallHeight > stockLen) {
-        return { valid: false, reason: `Wall height (${wallHeight}m) exceeds stock length (${stockLen}m).` };
-      }
-
-      const pieces = [];
-      // 1) Vertical studs
-      for (let i = 0; i < studCount; i++) {
-        pieces.push({ type: 'stud', len: wallHeight });
-      }
-      // 2) Top + Bottom plates (2 runs)
-      for (let r = 0; r < 2; r++) {
-        let rem = wallLen;
-        while (rem > 0.001) {
-          const cut = Math.min(rem, stockLen);
-          pieces.push({ type: 'plate', len: Number(cut.toFixed(2)) });
-          rem = Number((rem - cut).toFixed(2));
-        }
-      }
-      // 3) Noggings
-      const noggingCountPerRow = Math.max(1, Math.floor(wallLen / centresM));
-      const totalNoggings = noggingCountPerRow * noggingRows;
-      for (let i = 0; i < totalNoggings; i++) {
-        pieces.push({ type: 'nogging', len: centresM });
-      }
-
-      // Sort longest pieces first
-      pieces.sort((a, b) => b.len - a.len);
-
-      const bins = [];
-      for (const p of pieces) {
-        let bestIdx = -1;
-        let minRem = Infinity;
-        for (let i = 0; i < bins.length; i++) {
-          const remAfter = bins[i].rem - p.len;
-          if (remAfter >= -0.001 && remAfter < minRem) {
-            minRem = remAfter;
-            bestIdx = i;
-          }
-        }
-        if (bestIdx !== -1) {
-          bins[bestIdx].items.push(p);
-          bins[bestIdx].rem = Math.max(0, Number((bins[bestIdx].rem - p.len).toFixed(2)));
-        } else {
-          bins.push({
-            items: [p],
-            rem: Math.max(0, Number((stockLen - p.len).toFixed(2)))
-          });
-        }
-      }
-
-      // Count noggings reused from stud offcuts
-      const recycledNoggings = bins.filter(b =>
-        b.items.some(it => it.type === 'stud') && b.items.some(it => it.type === 'nogging')
-      ).reduce((sum, b) => sum + b.items.filter(it => it.type === 'nogging').length, 0);
-
-      const totalPurchased = Number((bins.length * stockLen).toFixed(1));
-      const totalWaste = Number(bins.reduce((s, b) => s + b.rem, 0).toFixed(2));
-      const wastePct = totalPurchased > 0 ? Math.round((totalWaste / totalPurchased) * 100) : 0;
-
-      // Practical site tip
-      const leftover = Number((stockLen - wallHeight).toFixed(2));
-      let tip = '';
-      if (recycledNoggings > 0 && leftover > 0) {
-        tip = `Reuses ${Math.round(leftover * 1000)}mm offcuts from ${stockLen}m studs for ${recycledNoggings} nogging(s)`;
-      } else if (Math.abs(stockLen - wallHeight) < 0.01) {
-        tip = `No vertical stud cuts (${wallHeight}m exact fit); cut plates & noggings only`;
-      } else {
-        tip = `Minimises cuts & plate joints with ${bins.length} length(s)`;
-      }
-
-      return {
-        valid: true,
-        stockLen,
-        qty: bins.length,
-        totalPurchased,
-        totalWaste,
-        wastePct,
-        tip,
-        studCount,
-        totalNoggings
-      };
-    }
-
-    function calculate() {
-      const length = Math.max(0.5, parseFloat(document.getElementById('wallLength').value) || 0);
-      const height = Math.max(0.5, parseFloat(document.getElementById('wallHeight').value) || 0);
-      const centresMm = parseInt(document.getElementById('studCentres').value, 10) || 600;
-      const noggingRows = parseInt(document.getElementById('noggingRows').value, 10) || 0;
-      const wastePct = parseInt(document.getElementById('wasteAllowance').value, 10) || 0;
-
-      const centresM = centresMm / 1000;
-      const studs = Math.ceil(length / centresM) + 1;
-      const platesLen = length * 2;
-      const noggingsLen = length * noggingRows;
-      const rawTotal = studs * height + platesLen + noggingsLen;
-      const totalWithWaste = rawTotal * (1 + wastePct / 100);
-
-      // Update 4 summary cards
-      document.getElementById('outStuds').textContent = `${studs} pcs`;
-      document.getElementById('outStudsSub').textContent = `${height.toFixed(1)}m each`;
-      document.getElementById('outPlates').textContent = `${platesLen.toFixed(1)} m`;
-      document.getElementById('outNoggings').textContent = `${noggingsLen.toFixed(1)} m`;
-      document.getElementById('outNoggingsSub').textContent = `${noggingRows} row(s)`;
-      document.getElementById('outTotal').textContent = `${totalWithWaste.toFixed(1)} m`;
-      document.getElementById('outTotalSub').textContent =
-        `≈ ${Math.ceil(totalWithWaste / 2.4)}x (2.4m) or ${Math.ceil(totalWithWaste / 3.0)}x (3.0m)`;
-
-      // Run OPTION 1 / 2 / 3 simulations
-      const options = [
-        { label: 'OPTION 1 · 2.4m', ...simulateStock(2.4, length, height, studs, centresM, noggingRows) },
-        { label: 'OPTION 2 · 3.0m', ...simulateStock(3.0, length, height, studs, centresM, noggingRows) },
-        { label: 'OPTION 3 · 3.6m', ...simulateStock(3.6, length, height, studs, centresM, noggingRows) }
-      ];
-
-      // Mark lowest-waste valid option as BEST
-      const validOpts = options.filter(o => o.valid);
-      const minWaste = validOpts.length > 0 ? Math.min(...validOpts.map(o => o.totalWaste)) : Infinity;
-
-      const grid = document.getElementById('optionsGrid');
-      grid.innerHTML = options.map(opt => {
-        if (!opt.valid) {
-          return `
-            <div class="option-card disabled">
-              <div class="opt-top">
-                <span class="opt-tag">${opt.label}</span>
-              </div>
-              <div class="opt-main">Not Suitable</div>
-              <div class="opt-detail">${opt.reason}</div>
-            </div>
-          `;
-        }
-        const isBest = opt.totalWaste === minWaste;
-        return `
-          <div class="option-card ${isBest ? 'best' : ''}">
-            <div class="opt-top">
-              <span class="opt-tag">${opt.label}</span>
-              ${isBest ? '<span class="best-badge">BEST</span>' : ''}
-            </div>
-            <div class="opt-main">${opt.stockLen.toFixed(1)}m × ${opt.qty} pcs</div>
-            <div class="opt-meta">Total ${opt.totalPurchased}m · Waste ${opt.totalWaste.toFixed(1)}m (${opt.wastePct}%)</div>
-            <div class="opt-tip">${opt.tip}</div>
-            <div class="opt-detail">Incl. ${opt.studCount} studs · 2 plates · ${opt.totalNoggings} noggings</div>
-          </div>
-        `;
-      }).join('');
-
-      // Copy Result text
-      lastSummaryText = [
-        `[STUD WALL ESTIMATE]`,
-        `Wall: ${length.toFixed(1)}m (L) x ${height.toFixed(1)}m (H) | Centres: ${centresMm}mm | Noggings: ${noggingRows} row(s) | Waste: ${wastePct}%`,
-        `Vertical Studs: ${studs} pcs (${height.toFixed(1)}m each)`,
-        `Plates: ${platesLen.toFixed(1)}m (2 runs) | Noggings: ${noggingsLen.toFixed(1)}m`,
-        `Total Timber (incl. waste): ${totalWithWaste.toFixed(1)}m`,
-        ``,
-        `[CUTTING OPTIONS]`,
-        ...options.map(o => o.valid
-          ? `- ${o.label}: ${o.stockLen.toFixed(1)}m x ${o.qty} pcs (Total ${o.totalPurchased}m, Waste ${o.totalWaste.toFixed(1)}m) | ${o.tip}`
-          : `- ${o.label}: N/A (${o.reason})`
-        )
-      ].join('\n');
-    }
-
-    inputs.forEach(id => {
-      document.getElementById(id).addEventListener('input', calculate);
-      document.getElementById(id).addEventListener('change', calculate);
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(lastSummaryText).then(() => {
-        const btn = document.getElementById('copyBtn');
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = 'Copy Result'; }, 1200);
-      });
-    });
-
-    calculate();
-  </script>
-</body>
-</html>
+    <!-- Tabs -->
+    <div class="tabs" id="tabBar">
+      <button class="tab active" type="button" data-tab="stud">STUD WALL</button>
+      <button class="tab" type="button" data-tab="joist">CEILING JOIST</button>
+      <button class="tab" type="button" data-tab="plaster">PLASTERBOARD</button>
+      <button class="tab" type="button" data-tab="screed">SCREED</button>
+      <button class="tab" type="button" data-tab="mot">MOT / HARDCORE</button>
+      <button class="tab" type="button" data-tab="tile">TILE
