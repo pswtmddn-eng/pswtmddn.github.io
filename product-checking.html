@@ -194,7 +194,7 @@ async function loadFromSheet() {
   try {
     const res = await fetch(PRICE_API_URL);
     const data = await res.json();
-   const list = Array.isArray(data)
+    const list = Array.isArray(data)
       ? data
       : (data.items || data.data || data.rows || null);
 
@@ -227,7 +227,15 @@ async function loadFromSheet() {
       badge.textContent = `Synced (${allItems.length})`;
       badge.className = 'status ok';
     } else {
-    } else {
+      badge.textContent = 'No data returned';
+      console.log('Raw API response:', data);
+    }
+  } catch (err) {
+    badge.textContent = 'API Offline';
+    console.error(err);
+  }
+  render();
+}
       badge.textContent = 'No data returned';
       console.log('Raw API response:', data);
     }
