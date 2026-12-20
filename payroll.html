@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Payroll | JOI MATE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
+
+/* Topbar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f172a;color:#f8fafc;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.hub-btn{background:#1e293b;border:1px solid #334155;color:#f8fafc;text-decoration:none;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:15px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+.top-btn.primary:hover{background:#fbbf24}
+.cloud-badge{font-size:11px;font-weight:800;padding:5px 10px;border-radius:99px;background:#dcfce7;color:#166534}
+.cloud-badge.syncing{background:#dbeafe;color:#1e40af}
+.cloud-badge.err{background:#fee2e2;color:#991b1b}
+
+.wrap{max-width:1260px;margin:0 auto;padding:18px 14px}
+
+/* Filter Toolbar */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tb-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+.toolbar select,.toolbar input{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:700;outline:none}
+.toolbar select:focus,.toolbar input:focus{border-color:#f59e0b;background:#fff}
+.nav-btn{background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:7px 11px;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer}
+.nav-btn:hover{background:#e2e8f0}
+
+/* KPI Summary Cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.kpi-card{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.kpi-card.dark{background:#0f172a;border-color:#0f172a;color:#f8fafc}
+.kpi-lbl{font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.kpi-card.dark .kpi-lbl{color:#cbd5e1}
+.kpi-val{font-size:24px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums}
+.kpi-card.dark .kpi-val{color:#fbbf24}
+.kpi-sub{font-size:11px;color:#64748b;margin-top:2px;font-weight:600}
+.kpi-card.dark .kpi-sub{color:#94a3b8}
+
+/* Section Card */
+.card{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:20px}
+.card-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+.card-head h2{font-size:15px;font-weight:900;color:#0f172a;text-transform:uppercase;letter-spacing:.03em}
+.card-head p{font-size:12px;color:#64748b;margin-top:2px}
+
+/* Payroll Table */
+table.data-tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.data-tbl th{background:#f8fafc;color:#475569;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;border-bottom:2px solid #cbd5e1;white-space:nowrap}
+table.data-tbl th.sortable{cursor:pointer}
+table.data-tbl th.sortable:hover{color:#0f172a;background:#f1f5f9}
+table.data-tbl td{padding:10px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
+table.data-tbl tbody tr:hover{background:#f8fafc}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.pay-amt{color:#059669;font-weight:900}
+.date-pill{display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;margin:2px 3px 2px 0}
+.tbc-tag{color:#94a3b8;font-weight:700;font-size:12px}
+
+/* Calendar Grid */
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center}
+.cal-dow{font-size:11px;font-weight:800;color:#64748b;text-transform:uppercase;padding:4px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-cell{min-height:84px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;transition:.12s}
+.cal-cell.empty{background:transparent;border-color:transparent}
+.cal-cell.in-week{background:#fffbeb;border-color:#fcd34d}
+.cal-cell.has-data{background:#ffffff;border-color:#cbd5e1}
+.cal-cell.has-data.in-week{background:#fffbeb;border:2px solid #f59e0b}
+.cal-cell.worker-hit{background:#dcfce7;border:2px solid #10b981}
+.cal-day{font-size:12px;font-weight:900;color:#0f172a;display:flex;justify-content:space-between;align-items:center}
+.cal-day.sun{color:#dc2626}
+.cal-cnt{font-size:10px;font-weight:800;background:#e2e8f0;color:#334155;padding:1px 5px;border-radius:99px}
+.cal-cell.worker-hit .cal-cnt{background:#10b981;color:#fff}
+.cal-cost{font-size:11px;font-weight:900;color:#059669;margin-top:4px;font-variant-numeric:tabular-nums}
+.cal-site{font-size:10px;color:#475569;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@media (max-width:720px){
+  .cal-cell{min-height:62px;padding:4px 5px}
+  .cal-site{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="index.html">&larr; Hub</a>
+    <div>
+      <div class="brand-title">Weekly Payroll</div>
+      <div class="brand-sub">JOI MATE · MOD-09</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
+    <button class="top-btn" id="refreshBtn" type="button">↻ Sync Sheet</button>
+    <button class="top-btn primary" id="exportCsvBtn" type="button">Export CSV</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- Controls -->
+  <div class="toolbar">
+    <div class="tb-group">
+      <button type="button" class="nav-btn" id="prevWeekBtn">◀ Prev Week</button>
+      <label for="weekStart">From</label>
+      <input type="date" id="weekStart">
+      <label for="weekEnd">To</label>
+      <input type="date" id="weekEnd">
+      <button type="button" class="nav-btn" id="nextWeekBtn">Next Week ▶</button>
+    </div>
+    <div class="tb-group">
+      <label for="workerFilter">Worker</label>
+      <select id="workerFilter"><option value="ALL">All Workers</option></select>
+      <label for="sortBy">Sort</label>
+      <select id="sortBy">
+        <option value="name_asc">Name (A → Z)</option>
+        <option value="name_desc">Name (Z → A)</option>
+        <option value="pay_desc">Total Pay (High → Low)</option>
+        <option value="days_desc">Days Worked (High → Low)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Summary KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card dark">
+      <div class="kpi-lbl">Total Payroll (Selected Range)</div>
+      <div class="kpi-val" id="kpiTotalPay">£0.00</div>
+      <div class="kpi-sub" id="kpiRangeLabel">—</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Total Man-Days</div>
+      <div class="kpi-val" id="kpiTotalDays">0</div>
+      <div class="kpi-sub">Active worker shifts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Workers Paid</div>
+      <div class="kpi-val" id="kpiWorkersCount">0</div>
+      <div class="kpi-sub">Excludes SUBCONTRACTOR &amp; OFF</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-lbl">Saved Days Found</div>
+      <div class="kpi-val" id="kpiSavedDays">0</div>
+      <div class="kpi-sub">Synced from Daily Labour</div>
+    </div>
+  </div>
+
+  <!-- Weekly Payroll Breakdown Table -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2>Weekly Payroll Breakdown</h2>
+        <p>Auto-calculated from <strong>Daily Labour (MOD-07)</strong>. Click column headers to sort quickly.</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="name">Worker Name ⇅</th>
+            <th>Trade</th>
+            <th class="sortable num" data-sort="days">Days ⇅</th>
+            <th class="num">Daily Rate (£)</th>
+            <th class="sortable num" data-sort="pay">Total Pay (£) ⇅</th>
+            <th>Worked Dates &amp; Sites</th>
+          </tr>
+        </thead>
+        <tbody id="payrollBody"></tbody>
+        <tfoot>
+          <tr style="background:#f8fafc;font-weight:900;">
+            <td colspan="2">TOTAL</td>
+            <td class="num" id="footDays">0</td>
+            <td class="num">—</td>
+            <td class="num pay-amt" id="footPay">£0.00</td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <!-- Monthly Attendance Calendar -->
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h2 id="calTitle">Calendar</h2>
+        <p>Yellow highlight = selected payroll week. Green highlight = filtered worker attended.</p>
+      </div>
+      <div class="tb-group">
+        <button type="button" class="nav-btn" id="prevMonthBtn">◀ Prev Month</button>
+        <button type="button" class="nav-btn" id="nextMonthBtn">Next Month ▶</button>
+      </div>
+    </div>
+    <div class="cal-head">
+      <div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div>
+      <div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div><div class="cal-dow" style="color:#dc2626;">Sun</div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+</div>
+
+<script>
+const API_URL     = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
+const HISTORY_KEY = 'joi_mate_daily_history_v2';
+const RATE_KEY    = 'joi_mate_labour_rates_v2';
+
+let historyMap = {};
+let labourRates = [];
+let calYear = 2026;
+let calMonth = 11; // 0-indexed: 11 = December
+
+const $ = id => document.getElementById(id);
+
+function loadLocal() {
+  try { historyMap = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}') || {}; } catch { historyMap = {}; }
+  try { labourRates = JSON.parse(localStorage.getItem(RATE_KEY) || '[]') || []; } catch { labourRates = []; }
+}
+
+function setCloudStatus(text, cls) {
+  const el = $('cloudBadge');
+  el.textContent = text;
+  el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+}
+
+async function pullFromSheet() {
+  setCloudStatus('☁ Loading...', 'syncing');
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+    if (json && json.ok && json.data) {
+      if (json.data.historyMap && Object.keys(json.data.historyMap).length) {
+        historyMap = json.data.historyMap;
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+      }
+      if (Array.isArray(json.data.labourRates) && json.data.labourRates.length) {
+        labourRates = json.data.labourRates;
+        localStorage.setItem(RATE_KEY, JSON.stringify(labourRates));
+      }
+    }
+    setCloudStatus('☁ Synced', '');
+    populateWorkerFilter();
+    render();
+  } catch {
+    setCloudStatus('☁ Offline', 'err');
+  }
+}
+
+function parseRateNum(str) {
+  if (!str) return 0;
+  const nums = String(str).match(/\d+(\.\d+)?/g);
+  if (!nums) return 0;
+  return nums.length >= 2 ? (parseFloat(nums[0]) + parseFloat(nums[1])) / 2 : (parseFloat(nums[0]) || 0);
+}
+
+function getRateObj(name) {
+  const target = (name || '').trim().toUpperCase();
+  return labourRates.find(l => l.name.trim().toUpperCase() === target) || null;
+}
+
+function fmtGBP(n) {
+  return '£' + Number(n || 0).toLocaleString('en-GB', { minimumFractionDigits:2, maximumFractionDigits:2 });
+}
+
+function isRowOff(r) {
+  return (r.name || '').trim().toUpperCase() === 'OFF' ||
+         (r.work || '').trim().toUpperCase() === 'OFF' ||
+         (r.site || '').trim().toUpperCase() === 'OFF';
+}
+
+function toISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function addDays(iso, delta) {
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() + delta);
+  return toISO(d);
+}
+
+function populateWorkerFilter() {
+  const names = new Set(labourRates.map(l => l.name.trim().toUpperCase()));
+  Object.values(historyMap).forEach(list => {
+    (list || []).forEach(r => {
+      if (!isRowOff(r)) {
+        const n = (r.name || '').trim().toUpperCase();
+        if (n && n !== 'SUBCONTRACTOR' && n !== 'OFF') names.add(n);
+      }
+    });
+  });
+  const cur = $('workerFilter').value;
+  const sorted = [...names].sort((a, b) => a.localeCompare(b));
+  $('workerFilter').innerHTML = '<option value="ALL">All Workers</option>' +
+    sorted.map(n => `<option value="${n}">${n}</option>`).join('');
+  if (sorted.includes(cur)) $('workerFilter').value = cur;
+}
+
+function computePayroll() {
+  const start = $('weekStart').value;
+  const end   = $('weekEnd').value;
+  const wFilter = $('workerFilter').value;
+  const sortMode = $('sortBy').value;
+
+  const map = new Map();
+  let savedDaysInRange = 0;
+
+  Object.entries(historyMap).forEach(([dStr, list]) => {
+    if (start && dStr < start) return;
+    if (end && dStr > end) return;
+    if (!Array.isArray(list) || !list.length) return;
+    savedDaysInRange++;
+
+    const seenToday = new Set();
+    list.forEach(r => {
+      if (isRowOff(r)) return;
+      const wName = (r.name || '').trim().toUpperCase();
+      if (!wName || wName === 'SUBCONTRACTOR' || seenToday.has(wName)) return;
+      if (wFilter !== 'ALL' && wName !== wFilter) return;
+      seenToday.add(wName);
+
+      if (!map.has(wName)) {
+        const rateObj = getRateObj(wName);
+        map.set(wName, {
+          name: wName,
+          trade: rateObj ? (rateObj.trade || '—') : '—',
+          rate: rateObj ? parseRateNum(rateObj.rate) : 0,
+          rateText: rateObj ? (rateObj.rate || 'TBC') : 'TBC',
+          days: 0,
+          entries: []
+        });
+      }
+      const entry = map.get(wName);
+      entry.days += 1;
+      entry.entries.push({ date: dStr, site: r.site || '' });
+    });
+  });
+
+  const arr = [...map.values()].map(w => ({ ...w, totalPay: w.days * w.rate }));
+  arr.sort((a, b) => {
+    if (sortMode === 'name_asc')  return a.name.localeCompare(b.name);
+    if (sortMode === 'name_desc') return b.name.localeCompare(a.name);
+    if (sortMode === 'pay_desc')  return b.totalPay - a.totalPay || a.name.localeCompare(b.name);
+    if (sortMode === 'days_desc') return b.days - a.days || a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  return { arr, savedDaysInRange };
+}
+
+function renderCalendar() {
+  const start = $('weekStart').value;
+  const end   = $('weekEnd').value;
+  const wFilter = $('workerFilter').value;
+
+  const first = new Date(calYear, calMonth, 1);
+  const monthLabel = first.toLocaleDateString('en-GB', { month:'long', year:'numeric' }).toUpperCase();
+  $('calTitle').textContent = `Attendance Calendar — ${monthLabel}`;
+
+  // Monday = 0, Sunday = 6
+  const startOffset = (first.getDay() + 6) % 7;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  let html = '';
+  for (let i = 0; i < startOffset; i++) {
+    html += `<div class="cal-cell empty"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const iso = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const dow = (startOffset + day - 1) % 7;
+    const inWeek = start && end && iso >= start && iso <= end;
+    const list = historyMap[iso] || [];
+
+    const activeRows = list.filter(r => !isRowOff(r) && (r.name||'').trim().toUpperCase() !== 'SUBCONTRACTOR');
+    const seen = new Set();
+    let dayCost = 0;
+    let workerSite = '';
+    let workerHit = false;
+
+    activeRows.forEach(r => {
+      const wn = (r.name||'').trim().toUpperCase();
+      if (seen.has(wn)) return;
+      seen.add(wn);
+      const ro = getRateObj(wn);
+      const rt = ro ? parseRateNum(ro.rate) : 0;
+      dayCost += rt;
+      if (wFilter !== 'ALL' && wn === wFilter) {
+        workerHit = true;
+        workerSite = (r.site || '').split(',')[0];
+      }
+    });
+
+    const cls = [
+      'cal-cell',
+      inWeek ? 'in-week' : '',
+      seen.size > 0 ? 'has-data' : '',
+      workerHit ? 'worker-hit' : ''
+    ].filter(Boolean).join(' ');
+
+    html += `<div class="${cls}">
+      <div class="cal-day ${dow===6?'sun':''}">
+        <span>${day}</span>
+        ${seen.size > 0 ? `<span class="cal-cnt">${workerHit ? '✓' : seen.size}</span>` : ''}
+      </div>
+      <div>
+        ${workerHit
+          ? `<div class="cal-site" title="${workerSite}">${workerSite || 'ON SITE'}</div>`
+          : (dayCost > 0 ? `<div class="cal-cost">${fmtGBP(dayCost)}</div>` : '')
+        }
+      </div>
+    </div>`;
+  }
+
+  $('calGrid').innerHTML = html;
+}
+
+function render() {
+  const start = $('weekStart').value;
+  const end   = $('weekEnd').value;
+  const { arr, savedDaysInRange } = computePayroll();
+
+  let totalDays = 0, totalPay = 0;
+  arr.forEach(w => { totalDays += w.days; totalPay += w.totalPay; });
+
+  $('kpiTotalPay').textContent = fmtGBP(totalPay);
+  $('kpiRangeLabel').textContent = `${start || '—'} to ${end || '—'}`;
+  $('kpiTotalDays').textContent = totalDays;
+  $('kpiWorkersCount').textContent = arr.length;
+  $('kpiSavedDays').textContent = savedDaysInRange;
+
+  $('payrollBody').innerHTML = arr.length ? arr.map(w => `
+    <tr>
+      <td style="font-weight:900;color:#0f172a;">${w.name}</td>
+      <td style="font-size:12px;color:#475569;">${w.trade}</td>
+      <td class="num">${w.days}</td>
+      <td class="num">${w.rate > 0 ? fmtGBP(w.rate) : `<span class="tbc-tag">TBC</span>`}</td>
+      <td class="num pay-amt">${fmtGBP(w.totalPay)}</td>
+      <td>${w.entries.sort((a,b)=>a.date.localeCompare(b.date)).map(e =>
+        `<span class="date-pill" title="${e.site}">${e.date.slice(5)}</span>`
+      ).join('')}</td>
+    </tr>
+  `).join('') : `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No saved attendance records found for this date range.</td></tr>`;
+
+  $('footDays').textContent = totalDays;
+  $('footPay').textContent = fmtGBP(totalPay);
+
+  renderCalendar();
+}
+
+// Events
+$('weekStart').onchange = () => {
+  const s = new Date($('weekStart').value + 'T12:00:00');
+  if (!isNaN(s)) { calYear = s.getFullYear(); calMonth = s.getMonth(); }
+  render();
+};
+$('weekEnd').onchange = render;
+$('workerFilter').onchange = render;
+$('sortBy').onchange = render;
+$('refreshBtn').onclick = pullFromSheet;
+
+$('prevWeekBtn').onclick = () => {
+  $('weekStart').value = addDays($('weekStart').value, -7);
+  $('weekEnd').value   = addDays($('weekEnd').value, -7);
+  const s = new Date($('weekStart').value + 'T12:00:00');
+  calYear = s.getFullYear(); calMonth = s.getMonth();
+  render();
+};
+$('nextWeekBtn').onclick = () => {
+  $('weekStart').value = addDays($('weekStart').value, 7);
+  $('weekEnd').value   = addDays($('weekEnd').value, 7);
+  const s = new Date($('weekStart').value + 'T12:00:00');
+  calYear = s.getFullYear(); calMonth = s.getMonth();
+  render();
+};
+
+$('prevMonthBtn').onclick = () => {
+  calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+};
+$('nextMonthBtn').onclick = () => {
+  calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+};
+
+document.querySelectorAll('th.sortable').forEach(th => {
+  th.onclick = () => {
+    const key = th.dataset.sort;
+    const cur = $('sortBy').value;
+    if (key === 'name') $('sortBy').value = cur === 'name_asc' ? 'name_desc' : 'name_asc';
+    else if (key === 'days') $('sortBy').value = 'days_desc';
+    else if (key === 'pay') $('sortBy').value = 'pay_desc';
+    render();
+  };
+});
+
+$('exportCsvBtn').onclick = () => {
+  const { arr } = computePayroll();
+  const csv = [
+    ['Worker', 'Trade', 'Days Worked', 'Daily Rate (GBP)', 'Total Pay (GBP)', 'Worked Dates'],
+    ...arr.map(w => [w.name, w.trade, w.days, w.rate.toFixed(2), w.totalPay.toFixed(2), w.entries.map(e=>e.date).join(' ')])
+  ].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
+  a.download = `JOI-Payroll-${$('weekStart').value}-to-${$('weekEnd').value}.csv`;
+  a.click();
+};
+
+// Default range: Mon 21 Dec – Sat 26 Dec 2026
+$('weekStart').value = '2026-12-21';
+$('weekEnd').value   = '2026-12-26';
+loadLocal();
+populateWorkerFilter();
+render();
+pullFromSheet();
+</script>
+</body>
+</html>
