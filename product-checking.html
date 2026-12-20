@@ -183,8 +183,12 @@ let currentFilter = 'ALL';
 
 const $ = id => document.getElementById(id);
 
-function fmtGBP(val) {
-  return (val === null || val === undefined || isNaN(val)) ? '—' : `£${Number(val).toFixed(2)}`;
+function fmtDate(val) {
+  if (!val) return '';
+  if (val === 'manual') return 'manual';
+  const d = new Date(val);
+  if (isNaN(d.getTime())) return String(val).slice(0, 15);
+  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 async function loadFromSheet() {
