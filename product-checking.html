@@ -236,14 +236,6 @@ async function loadFromSheet() {
   }
   render();
 }
-      badge.textContent = 'No data returned';
-      console.log('Raw API response:', data);
-  } catch (err) {
-    badge.textContent = 'API Offline';
-    console.error(err);
-  }
-  render();
-}
 
 function render() {
   const rawQ = $('searchInput').value.trim().toLowerCase();
