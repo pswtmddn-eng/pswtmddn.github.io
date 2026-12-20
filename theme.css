@@ -20,8 +20,72 @@ body {
   color: #111827 !important;
 }
 
+/* Top bar stays dark navy to match Job Prep & Daily Labour */
 .topbar {
   background: #0f172a !important;
   color: #f8fafc !important;
   border-bottom: 1px solid #1e293b !important;
+}
+
+.topbar .brand-name,
+.topbar .page-title,
+.topbar .brand-title {
+  color: #f8fafc !important;
+}
+
+.topbar .date-display {
+  color: #cbd5e1 !important;
+}
+
+.topbar .back-btn,
+.topbar .hub-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Light cards, panels, tables & inputs */
+.module-card,
+.panel,
+.card,
+.stat-card,
+.search-box,
+.table-wrap,
+table {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.module-card:hover {
+  background-color: #f8fafc !important;
+}
+
+.module-tag {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+input, select, textarea {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+thead th {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+tbody td {
+  border-bottom-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+footer {
+  background-color: #ffffff !important;
+  border-top: 1px solid #cbd5e1 !important;
+  color: #64748b !important;
 }
