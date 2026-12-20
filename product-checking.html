@@ -184,6 +184,9 @@ let currentFilter = 'ALL';
 const $ = id => document.getElementById(id);
 
 function fmtDate(val) {
+  function fmtGBP(val) {
+  return (val === null || val === undefined || isNaN(val)) ? '—' : `£${Number(val).toFixed(2)}`;
+}
   if (!val) return '';
   if (val === 'manual') return 'manual';
   const d = new Date(val);
