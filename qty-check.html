@@ -3,15 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Site Quantity Calculator</title>
+<title>Qty Check — Site Material Calculators</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px 16px 48px;min-height:100vh}
-.wrap{max-width:1100px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px;flex-wrap:wrap}
-.hub{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700}
-.hub:hover{border-color:#f59e0b;color:#f59e0b}
-.badge{font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase}
+body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:48px}
+
+/* Top Header Bar (Matches Site Tool Tracker) */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.topbar-left{display:flex;align-items:center;gap:14px}
+.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
+.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;line-height:1.15;text-transform:uppercase}
+.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
+.top-btn.primary:hover{background:#fbbf24}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .tab{background:#131a26;border:1px solid #243044;color:#cbd5e1;padding:9px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .tab.active{background:#1a1f28;border-color:#f59e0b;color:#f59e0b}
@@ -33,31 +43,44 @@ input:focus,select:focus{border-color:#f59e0b}
 .sv{font-size:20px;font-weight:800;color:#f8fafc;margin-bottom:4px}
 .ss{font-size:11px;color:#94a3b8}
 .otitle{font-size:11px;font-weight:800;color:#f59e0b;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 10px}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
-@media(max-width:820px){.opts{grid-template-columns:1fr}}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+@media(max-width:960px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
 .opt{background:#0f1726;border:1px solid #243247;border-radius:8px;padding:14px}
-.opt.best{border-color:#22c55e;background:linear-gradient(180deg,rgba(34,197,94,.08),#0f1726)}
+.opt.best{border-color:#22c55e;background:linear-gradient(180deg,rgba(34,197,94,.1),#0f1726)}
 .opt.off{opacity:.5}
-.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px}
 .otag{font-size:11px;font-weight:800;color:#f59e0b}
-.ob{font-size:10px;font-weight:800;color:#052e16;background:#22c55e;padding:2px 7px;border-radius:99px}
-.om{font-size:19px;font-weight:800;color:#f8fafc;margin-bottom:4px}
+.ob{font-size:10px;font-weight:800;color:#052e16;background:#22c55e;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.om{font-size:17px;font-weight:800;color:#f8fafc;margin-bottom:4px;line-height:1.25}
 .omt{font-size:12px;color:#cbd5e1;margin-bottom:8px}
 .otip{font-size:11px;color:#34d399;border-top:1px solid #1e293b;padding-top:8px;line-height:1.4}
 .od{font-size:11px;color:#94a3b8;margin-top:6px}
-.note{font-size:11px;color:#94a3b8;margin-top:6px}
+.note{font-size:11px;color:#94a3b8;margin-top:8px;line-height:1.45}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <a class="hub" id="hubLink" href="index.html">← Back to Hub</a>
-    <div class="badge">Site Material &amp; Quantity Calculators</div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" id="hubLink" href="index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Qty Check</div>
+      <div class="brand-sub">JOI MATE · SITE MATERIAL CALCULATORS</div>
+    </div>
   </div>
+  <div class="topbar-right">
+    <button class="top-btn" id="resetBtn" type="button">Reset</button>
+    <button class="top-btn primary" id="topCopyBtn" type="button">Copy Result</button>
+  </div>
+</header>
+
+<div class="wrap">
   <div class="tabs" id="tabs">
     <button class="tab active" data-t="stud">STUD WALL</button>
     <button class="tab" data-t="joist">CEILING JOIST</button>
     <button class="tab" data-t="pb">PLASTERBOARD</button>
+    <button class="tab" data-t="ins">INSULATION</button>
     <button class="tab" data-t="screed">SCREED</button>
     <button class="tab" data-t="mot">MOT / HARDCORE</button>
     <button class="tab" data-t="tile">TILE</button>
@@ -66,6 +89,7 @@ input:focus,select:focus{border-color:#f59e0b}
   </div>
   <div id="mount"></div>
 </div>
+
 <script>
 const HUB_URL = 'index.html';
 document.getElementById('hubLink').href = HUB_URL;
@@ -74,7 +98,7 @@ const panels = {
   stud: {
     t: 'Stud Wall Calculator', rt: 'Stud Wall Estimate',
     note: 'Tip: Add extra studs manually for door/window openings (king/jack studs).',
-    extra: '<div class="otitle">Cutting &amp; Stock Options (2.4m / 3.0m / 3.6m Auto-Optimized)</div><div class="opts" id="studOpts"></div>',
+    extra: '<div class="otitle">Cutting &amp; Stock Options (Mixed Auto-Optimized + Single Size)</div><div class="opts" id="studOpts"></div>',
     fields: [
       ['sL','Wall Length (m)','number',4.0,0.1],
       ['sH','Wall Height (m)','number',2.4,0.1],
@@ -86,7 +110,7 @@ const panels = {
   joist: {
     t: 'Ceiling Joist Calculator', rt: 'Ceiling Joist Estimate',
     note: 'Verify joist size & span tables with a structural engineer or Building Control.',
-    extra: '<div class="otitle">Cutting &amp; Stock Options (3.6m / 4.2m / 4.8m Auto-Optimized)</div><div class="opts" id="joistOpts"></div>',
+    extra: '<div class="otitle">Cutting &amp; Stock Options (Mixed Auto-Optimized + Single Size)</div><div class="opts" id="joistOpts"></div>',
     fields: [
       ['jS','Span / Length (m)','number',3.6,0.1],
       ['jR','Room Width / Run (m)','number',4.8,0.1],
@@ -97,12 +121,28 @@ const panels = {
   },
   pb: {
     t: 'Plasterboard Calculator', rt: 'Plasterboard Estimate',
-    note: 'Rule of thumb: ~32 screws per 2.4x1.2m board & ~10 m² per 25kg skim bag.',
+    note: 'Rule of thumb: ~32 screws per 2.4×1.2m board, ~10 m² per 25kg skim bag, ~1.3–1.6m joint tape per m².',
     fields: [
       ['pA','Area (m²)','number',25,0.5],
       ['pS','Board Size','select',[['2.88','2400 × 1200 mm (2.88 m²)'],['1.62','1800 × 900 mm (1.62 m²)'],['3.24','2700 × 1200 mm (3.24 m²)']],'2.88'],
       ['pL','Layers','select',[['1','1 Layer'],['2','2 Layers']],'1'],
       ['pW','Waste Allowance','select',[['5','5%'],['10','10%'],['15','15%']],'10']
+    ]
+  },
+  ins: {
+    t: 'Insulation Calculator (PIR & Mineral Wool)', rt: 'Insulation Estimate',
+    note: 'Mineral Wool is the generic term for brands like Rockwool / Knauf / Isover. Net fill area deducts timber footprint (joist/stud & nogging widths).',
+    fields: [
+      ['iType','Insulation Type','select',[['pir','PIR Rigid Board (2400×1200mm · 2.88m²)'],['mw','Mineral Wool Roll (Stone / Glass Wool)']],'pir'],
+      ['iL','Length / Span (m)','number',4.0,0.1],
+      ['iW','Width / Run (m)','number',3.6,0.1],
+      ['iDir','Joist / Stud Direction','select',[['len','Along Length (Span)'],['wid','Along Width (Run)']],'len'],
+      ['iC','Joist Centres (mm)','select',[['400','400 mm'],['450','450 mm'],['600','600 mm']],'400'],
+      ['iTW','Timber Width (mm)','select',[['47','47 mm (Standard)'],['50','50 mm'],['75','75 mm'],['38','38 mm (Stud)']],'47'],
+      ['iN','Noggings / Strutting Rows','select',[['0','0 Rows'],['1','1 Row'],['2','2 Rows'],['3','3 Rows']],'1'],
+      ['iRollCov','Mineral Wool Roll Coverage','select',[['5.0','~5.0 m² (100–150mm)'],['6.8','~6.8 m² (100mm)'],['8.3','~8.3 m² (50–75mm)'],['3.6','~3.6 m² (170–200mm)']],'5.0'],
+      ['iLay','Layers','select',[['1','1 Layer'],['2','2 Layers']],'1'],
+      ['iWaste','Waste Allowance','select',[['5','5%'],['10','10%'],['15','15%']],'10']
     ]
   },
   screed: {
@@ -179,17 +219,35 @@ const $ = id => document.getElementById(id);
 const num = id => parseFloat($(id).value) || 0;
 const box = (l,v,s) => `<div class="stat"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${s}</div></div>`;
 const sums = {};
-function cp(k,b){navigator.clipboard.writeText(sums[k]||'').then(()=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy Result',1200)})}
+let activeTab = 'stud';
+
+function cp(k,b){
+  navigator.clipboard.writeText(sums[k]||'').then(()=>{
+    const orig = b.textContent;
+    b.textContent='Copied!';
+    setTimeout(()=>b.textContent=orig,1200);
+  });
+}
+
+$('topCopyBtn').onclick = () => cp(activeTab, $('topCopyBtn'));
+$('resetBtn').onclick = () => {
+  Object.values(panels).forEach(p => {
+    p.fields.forEach(f => { $(f[0]).value = f[2]==='number' ? f[3] : f[4]; });
+  });
+  calcAll();
+};
 
 document.querySelectorAll('#tabs .tab').forEach(btn=>{
   btn.onclick=()=>{
+    activeTab = btn.dataset.t;
     document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('active',b===btn));
     document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+btn.dataset.t));
   };
 });
 
+// Single-stock cutting simulator
 function simStock(stock,len,h,studs,cM,nRows){
-  if(h>stock) return {ok:false,msg:`Wall height (${h}m) exceeds ${stock}m stock.`};
+  if(h>stock) return {ok:false,msg:`Height (${h}m) exceeds ${stock}m stock.`};
   const pieces=[];
   for(let i=0;i<studs;i++) pieces.push({t:'stud',l:h});
   for(let r=0;r<2;r++){let rem=len;while(rem>0.001){const c=Math.min(rem,stock);pieces.push({t:'plate',l:+c.toFixed(2)});rem=+(rem-c).toFixed(2)}}
@@ -208,10 +266,44 @@ function simStock(stock,len,h,studs,cM,nRows){
   const waste=+bins.reduce((s,b)=>s+b.rem,0).toFixed(2);
   const wp=tot>0?Math.round(waste/tot*100):0;
   const left=+(stock-h).toFixed(2);
-  let tip=`Minimises cuts & plate joints (${bins.length} lengths)`;
-  if(rec>0&&left>0) tip=`Reuses ${Math.round(left*1000)}mm offcuts from ${stock}m studs for ${rec} nogging(s)`;
+  let tip=`Minimises cuts & plate joints (${bins.length} pcs)`;
+  if(rec>0&&left>0) tip=`Reuses ${Math.round(left*1000)}mm offcuts for ${rec} nogging(s)`;
   else if(Math.abs(stock-h)<0.01) tip=`Exact ${h}m stud fit; cut plates & noggings only`;
   return {ok:true,stock,qty:bins.length,tot,waste,wp,tip,studs,nCnt};
+}
+
+// Mixed-stock cutting optimizer (combines e.g. 2.4m + 3.0m + 3.6m for lowest waste)
+function simMixed(stockSizes, pieces, labelNote){
+  const validSizes = stockSizes.filter(s => pieces.every(p => p.l <= s + 0.001));
+  if (!validSizes.length) return {ok:false, msg:'Some pieces exceed max stock length.'};
+  const sorted = [...pieces].sort((a,b) => b.l - a.l);
+  const bins = []; // { stock, rem, it }
+  for (const p of sorted) {
+    let bi = -1, mr = 1e9;
+    for (let i = 0; i < bins.length; i++) {
+      const ra = bins[i].rem - p.l;
+      if (ra >= -0.001 && ra < mr) { mr = ra; bi = i; }
+    }
+    if (bi !== -1) {
+      bins[bi].it.push(p);
+      bins[bi].rem = Math.max(0, +(bins[bi].rem - p.l).toFixed(2));
+    } else {
+      const fit = stockSizes.find(s => s >= p.l - 0.001) || stockSizes[stockSizes.length - 1];
+      bins.push({ stock: fit, it: [p], rem: Math.max(0, +(fit - p.l).toFixed(2)) });
+    }
+  }
+  const counts = {};
+  let tot = 0, waste = 0;
+  for (const b of bins) {
+    counts[b.stock] = (counts[b.stock] || 0) + 1;
+    tot += b.stock;
+    waste += b.rem;
+  }
+  tot = +tot.toFixed(1);
+  waste = +waste.toFixed(2);
+  const wp = tot > 0 ? Math.round((waste / tot) * 100) : 0;
+  const combo = Object.keys(counts).map(Number).sort((a,b)=>a-b).map(sz => `${sz.toFixed(1)}m×${counts[sz]}`).join(' + ');
+  return { ok:true, combo, qty: bins.length, tot, waste, wp, tip: `Combined lengths for lowest waste (${labelNote})` };
 }
 
 function simJoist(stock,span,run,joists,cM,nRows){
@@ -234,7 +326,7 @@ function simJoist(stock,span,run,joists,cM,nRows){
   const wp=tot>0?Math.round(waste/tot*100):0;
   const left=+(stock-span).toFixed(2);
   let tip=`Minimises cuts & extra lengths (${bins.length} pcs)`;
-  if(rec>0&&left>0) tip=`Reuses ${Math.round(left*1000)}mm offcuts from ${stock}m joists for ${rec} strut(s)`;
+  if(rec>0&&left>0) tip=`Reuses ${Math.round(left*1000)}mm offcuts for ${rec} strut(s)`;
   else if(Math.abs(stock-span)<0.01) tip=`Exact ${span}m span fit; cut strutting/noggings only`;
   return {ok:true,stock,qty:bins.length,tot,waste,wp,tip,joists,nCnt};
 }
@@ -244,51 +336,119 @@ function calcAll(){
   const sL=Math.max(.5,num('sL')), sH=Math.max(.5,num('sH')), sC=num('sC'), sN=num('sN'), sW=num('sW');
   const studs=Math.ceil(sL/(sC/1000))+1, plates=sL*2, nogs=sL*sN, sTot=(studs*sH+plates+nogs)*(1+sW/100);
   $('st-stud').innerHTML=box('Vertical Studs',`${studs} pcs`,`${sH.toFixed(1)}m each`)+box('Top + Bottom Plates',`${plates.toFixed(1)} m`,'2 runs')+box('Noggings',`${nogs.toFixed(1)} m`,`${sN} row(s)`)+box('Total Timber (Incl. Waste)',`${sTot.toFixed(1)} m`,`≈ ${Math.ceil(sTot/2.4)}x (2.4m) or ${Math.ceil(sTot/3)}x (3.0m)`);
-  const opts=[2.4,3.0,3.6].map((st,i)=>({lbl:`OPTION ${i+1} · ${st.toFixed(1)}m`,...simStock(st,sL,sH,studs,sC/1000,sN)}));
-  const minW=Math.min(...opts.filter(o=>o.ok).map(o=>o.waste),1e9);
-  $('studOpts').innerHTML=opts.map(o=>!o.ok?`<div class="opt off"><div class="oh"><span class="otag">${o.lbl}</span></div><div class="om">Not Suitable</div><div class="od">${o.msg}</div></div>`:`<div class="opt ${o.waste===minW?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${o.waste===minW?'<span class="ob">BEST</span>':''}</div><div class="om">${o.stock.toFixed(1)}m × ${o.qty} pcs</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">Incl. ${o.studs} studs · 2 plates · ${o.nCnt} noggings</div></div>`).join('');
-  sums.stud=`[STUD WALL] ${sL}m x ${sH}m | ${sC}mm | Total: ${sTot.toFixed(1)}m\n`+opts.map(o=>o.ok?`${o.lbl}: ${o.stock}m x ${o.qty} pcs (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
+
+  const sPieces = [];
+  for(let i=0;i<studs;i++) sPieces.push({t:'stud',l:sH});
+  for(let r=0;r<2;r++){let rem=sL;while(rem>0.001){const c=Math.min(rem,3.6);sPieces.push({t:'plate',l:+c.toFixed(2)});rem=+(rem-c).toFixed(2)}}
+  const sNCnt=Math.max(1,Math.floor(sL/(sC/1000)))*sN;
+  for(let i=0;i<sNCnt;i++) sPieces.push({t:'nog',l:sC/1000});
+
+  const sMix = { lbl:'MIXED (BEST)', isMix:true, ...simMixed([2.4,3.0,3.6], sPieces, `${studs} studs · 2 plates · ${sNCnt} noggings`) };
+  const sSingles = [2.4,3.0,3.6].map((st,i)=>({lbl:`SINGLE · ${st.toFixed(1)}m`, isMix:false, ...simStock(st,sL,sH,studs,sC/1000,sN)}));
+  const allS = [sMix, ...sSingles];
+  const minW = Math.min(...allS.filter(o=>o.ok).map(o=>o.waste), 1e9);
+
+  $('studOpts').innerHTML = allS.map(o => {
+    if (!o.ok) return `<div class="opt off"><div class="oh"><span class="otag">${o.lbl}</span></div><div class="om">Not Suitable</div><div class="od">${o.msg}</div></div>`;
+    const isBest = o.waste === minW;
+    const head = o.isMix ? o.combo : `${o.stock.toFixed(1)}m × ${o.qty} pcs`;
+    return `<div class="opt ${isBest?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${isBest?'<span class="ob">BEST</span>':''}</div><div class="om">${head}</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">${o.qty} length(s) total</div></div>`;
+  }).join('');
+  sums.stud=`[STUD WALL] ${sL}m x ${sH}m | ${sC}mm | Total: ${sTot.toFixed(1)}m\n`+allS.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
 
   // 2. CEILING JOIST
   const jS=Math.max(.5,num('jS')), jR=Math.max(.5,num('jR')), jC=num('jC'), jN=num('jN'), jW=num('jW');
   const joists=Math.ceil(jR/(jC/1000))+1, jTot=(joists*jS+jR*jN)*(1+jW/100);
   $('st-joist').innerHTML=box('Joist Count',`${joists} pcs`,`${jS.toFixed(1)}m each`)+box('Joist Hangers',`${joists*2} pcs`,'2 per joist')+box('Strutting',`${(jR*jN).toFixed(1)} m`,`${jN} row(s)`)+box('Total Timber',`${jTot.toFixed(1)} m`,`≈ ${Math.ceil(jTot/3.6)}x (3.6m) or ${Math.ceil(jTot/4.8)}x (4.8m)`);
-  const jOpts=[3.6,4.2,4.8].map((st,i)=>({lbl:`OPTION ${i+1} · ${st.toFixed(1)}m`,...simJoist(st,jS,jR,joists,jC/1000,jN)}));
-  const jMinW=Math.min(...jOpts.filter(o=>o.ok).map(o=>o.waste),1e9);
-  $('joistOpts').innerHTML=jOpts.map(o=>!o.ok?`<div class="opt off"><div class="oh"><span class="otag">${o.lbl}</span></div><div class="om">Not Suitable</div><div class="od">${o.msg}</div></div>`:`<div class="opt ${o.waste===jMinW?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${o.waste===jMinW?'<span class="ob">BEST</span>':''}</div><div class="om">${o.stock.toFixed(1)}m × ${o.qty} pcs</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">Incl. ${o.joists} joists · ${o.nCnt} struts</div></div>`).join('');
-  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | ${jTot.toFixed(1)}m\n`+jOpts.map(o=>o.ok?`${o.lbl}: ${o.stock}m x ${o.qty} pcs (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
 
-  // 3. PLASTERBOARD
+  const jPieces = [];
+  for(let i=0;i<joists;i++) jPieces.push({t:'joist',l:jS});
+  const jNCnt=Math.max(1,Math.floor(jR/(jC/1000)))*jN;
+  for(let i=0;i<jNCnt;i++) jPieces.push({t:'strut',l:jC/1000});
+
+  const jMix = { lbl:'MIXED (BEST)', isMix:true, ...simMixed([3.6,4.2,4.8], jPieces, `${joists} joists · ${jNCnt} struts`) };
+  const jSingles = [3.6,4.2,4.8].map((st)=>({lbl:`SINGLE · ${st.toFixed(1)}m`, isMix:false, ...simJoist(st,jS,jR,joists,jC/1000,jN)}));
+  const allJ = [jMix, ...jSingles];
+  const jMinW = Math.min(...allJ.filter(o=>o.ok).map(o=>o.waste), 1e9);
+
+  $('joistOpts').innerHTML = allJ.map(o => {
+    if (!o.ok) return `<div class="opt off"><div class="oh"><span class="otag">${o.lbl}</span></div><div class="om">Not Suitable</div><div class="od">${o.msg}</div></div>`;
+    const isBest = o.waste === jMinW;
+    const head = o.isMix ? o.combo : `${o.stock.toFixed(1)}m × ${o.qty} pcs`;
+    return `<div class="opt ${isBest?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${isBest?'<span class="ob">BEST</span>':''}</div><div class="om">${head}</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">${o.qty} length(s) total</div></div>`;
+  }).join('');
+  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | ${jTot.toFixed(1)}m\n`+allJ.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
+
+  // 3. PLASTERBOARD (Incl. Joint Tape)
   const pA=Math.max(1,num('pA')), pS=num('pS'), pL=num('pL'), pW=num('pW');
   const pbTot=pA*pL*(1+pW/100), boards=Math.ceil(pbTot/pS);
-  $('st-pb').innerHTML=box('Boards Needed',`${boards} sheets`,`incl. ${pW}% waste`)+box('Total Area',`${pbTot.toFixed(1)} m²`,`${pL} layer(s)`)+box('Drywall Screws',`~${boards*32} pcs`,`≈ ${Math.ceil(boards*32/1000)} box(es)`)+box('Skim Plaster',`~${Math.ceil(pA/10)} bags`,'25kg bags');
-  sums.pb=`[PLASTERBOARD] ${pA}m² x ${pL} | ${boards} sheets | ~${boards*32} screws`;
+  const tapeM=Math.ceil(pA*pL*1.5); // approx 1.5m joint tape per m² of board
+  const tapeRolls45=Math.ceil(tapeM/45), tapeRolls90=Math.ceil(tapeM/90);
+  $('st-pb').innerHTML=
+    box('Boards Needed',`${boards} sheets`,`incl. ${pW}% waste`)+
+    box('Total Area',`${pbTot.toFixed(1)} m²`,`${pL} layer(s)`)+
+    box('Drywall Screws',`~${boards*32} pcs`,`≈ ${Math.ceil(boards*32/1000)} box(es)`)+
+    box('Skim Plaster',`~${Math.ceil(pA/10)} bags`,'25kg bags')+
+    box('Joint Tape',`~${tapeM} m`,`${tapeRolls45}× 45m roll(s) / ${tapeRolls90}× 90m roll(s)`);
+  sums.pb=`[PLASTERBOARD] ${pA}m² x ${pL} | ${boards} sheets | ~${boards*32} screws | Joint Tape ~${tapeM}m (${tapeRolls45}x 45m or ${tapeRolls90}x 90m)`;
 
-  // 4. SCREED
+  // 4. INSULATION (PIR & MINERAL WOOL)
+  const iType=$('iType').value, iL=Math.max(.5,num('iL')), iW=Math.max(.5,num('iW'));
+  const iDir=$('iDir').value, iC=num('iC')/1000, iTW=num('iTW')/1000, iN=num('iN');
+  const iRollCov=num('iRollCov'), iLay=num('iLay'), iWaste=num('iWaste');
+
+  const grossArea = iL * iW;
+  const runLen = iDir === 'len' ? iW : iL;
+  const spanLen = iDir === 'len' ? iL : iW;
+  const joistCnt = Math.ceil(runLen / iC) + 1;
+  const nogTotalLen = runLen * iN;
+  const timberArea = (joistCnt * spanLen * iTW) + (nogTotalLen * iTW);
+  const netFillArea = Math.max(0.1, grossArea - timberArea);
+  const reqArea = netFillArea * iLay * (1 + iWaste / 100);
+
+  if (iType === 'pir') {
+    const sheets = Math.ceil(reqArea / 2.88);
+    $('st-ins').innerHTML =
+      box('PIR Boards (2.4×1.2m)',`${sheets} sheets`,`incl. ${iWaste}% waste`)+
+      box('Net Fill Area',`${netFillArea.toFixed(2)} m²`,`Gross ${grossArea.toFixed(1)} − Timber ${timberArea.toFixed(2)} m²`)+
+      box('Required (Incl. Waste)',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
+      box('Framing Deducted',`${joistCnt} joists + ${iN} nog row(s)`,`@${Math.round(iC*1000)}mm c/c · ${Math.round(iTW*1000)}mm wide`);
+    sums.ins = `[INSULATION · PIR] ${iL}m x ${iW}m | ${sheets} sheets (2400x1200) | Net Fill: ${netFillArea.toFixed(2)}m² | ${joistCnt} joists, ${iN} nog row(s)`;
+  } else {
+    const rolls = Math.ceil(reqArea / iRollCov);
+    $('st-ins').innerHTML =
+      box('Mineral Wool Rolls',`${rolls} rolls`,`~${iRollCov}m²/roll · incl. ${iWaste}% waste`)+
+      box('Net Fill Area',`${netFillArea.toFixed(2)} m²`,`Gross ${grossArea.toFixed(1)} − Timber ${timberArea.toFixed(2)} m²`)+
+      box('Required (Incl. Waste)',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
+      box('Framing Deducted',`${joistCnt} joists + ${iN} nog row(s)`,`@${Math.round(iC*1000)}mm c/c · ${Math.round(iTW*1000)}mm wide`);
+    sums.ins = `[INSULATION · MINERAL WOOL] ${iL}m x ${iW}m | ${rolls} rolls (~${iRollCov}m²/roll) | Net Fill: ${netFillArea.toFixed(2)}m² | ${joistCnt} joists, ${iN} nog row(s)`;
+  }
+
+  // 5. SCREED
   const cA=Math.max(1,num('cA')), cD=Math.max(10,num('cD')), cW=num('cW');
   const vol=cA*(cD/1000)*(1+cW/100);
   $('st-screed').innerHTML=box('Volume',`${vol.toFixed(2)} m³`,`incl. ${cW}% waste`)+box('Sharp Sand',`~${Math.ceil(vol/.5)} bags`,'~850kg bulk bags')+box('Cement (25kg)',`~${Math.ceil(vol*16)} bags`,'approx. 1:4 mix');
   sums.screed=`[SCREED] ${cA}m² @ ${cD}mm | ${vol.toFixed(2)}m³ | Sand ~${Math.ceil(vol/.5)} bulk bags`;
 
-  // 5. MOT
+  // 6. MOT
   const mA=Math.max(1,num('mA')), mD=Math.max(50,num('mD')), mF=num('mF');
   const mVol=mA*(mD/1000), tonnes=mVol*mF;
   $('st-mot').innerHTML=box('Volume',`${mVol.toFixed(2)} m³`,`${mD}mm depth`)+box('Total Weight',`${tonnes.toFixed(2)} t`,`@ ${mF} t/m³`)+box('Bulk Bags (~850kg)',`${Math.ceil(tonnes/.85)} bags`,'jumbo bags');
   sums.mot=`[MOT] ${mA}m² @ ${mD}mm | ${tonnes.toFixed(2)}t | ${Math.ceil(tonnes/.85)} bulk bags`;
 
-  // 6. TILE
+  // 7. TILE
   const tA=Math.max(1,num('tA')), tW=Math.max(50,num('tW')), tH=Math.max(50,num('tH')), tL=num('tL');
   const tTot=tA*(1+tL/100), tiles=Math.ceil(tTot/((tW/1000)*(tH/1000)));
   $('st-tile').innerHTML=box('Tiles Needed',`${tiles} pcs`,`${tW}×${tH}mm`)+box('Area (Incl. Waste)',`${tTot.toFixed(1)} m²`,`incl. ${tL}%`)+box('Adhesive (20kg)',`~${Math.ceil(tTot/4)} bags`,'~4 m²/bag');
   sums.tile=`[TILE] ${tA}m² | ${tiles} pcs (${tW}x${tH}mm)`;
 
-  // 7. BEAM & BLOCK
+  // 8. BEAM & BLOCK
   const bS=Math.max(1,num('bS')), bW=Math.max(1,num('bW')), bC=num('bC'), bL=num('bL');
   const bArea=bS*bW, beams=Math.ceil(bW/(bC/1000))+1, blocks=Math.ceil(bArea*10*(1+bL/100));
   $('st-bb').innerHTML=box('Floor Area',`${bArea.toFixed(1)} m²`,`${bS}×${bW}m`)+box('Beams',`${beams} pcs`,`${bS.toFixed(1)}m each`)+box('Infill Blocks',`${blocks} pcs`,`incl. ${bL}% waste`);
   sums.bb=`[BEAM & BLOCK] ${bArea.toFixed(1)}m² | ${beams} beams | ${blocks} blocks`;
 
-  // 8. MASONRY
+  // 9. MASONRY
   const aA=Math.max(1,num('aA')), aT=num('aT'), aW=num('aW');
   const units=Math.ceil(aA*aT*(1+aW/100)), sand=Math.ceil(aA*(aT===10?15:42)*(1+aW/100));
   $('st-mas').innerHTML=box(aT===10?'Blocks':'Bricks',`${units} pcs`,`incl. ${aW}% waste`)+box('Building Sand',`~${sand} kg`,`≈ ${Math.ceil(sand/850)} bulk bag(s)`)+box('Cement (25kg)',`~${Math.ceil(sand/120)} bags`,'mortar mix');
