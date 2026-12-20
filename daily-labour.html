@@ -23,42 +23,58 @@ body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
 .top-btn.green:hover{background:#34d399}
 
 /* Toolbar */
-.wrap{max-width:1320px;margin:0 auto;padding:18px 14px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.wrap{max-width:1360px;margin:0 auto;padding:18px 14px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .toolbar label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
 .toolbar input,.toolbar select{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:600;outline:none}
-.toolbar input:focus,.toolbar select:focus{border-color:#f59e0b}
 .saved-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfce7;color:#166534}
 .saved-badge.empty{background:#fef9c3;color:#854d0e}
 
-/* Saved Dates Quick Strip */
+/* Saved Dates Strip */
 .saved-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .saved-strip .lbl{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-right:4px}
 .date-chip{background:#ffffff;border:1px solid #cbd5e1;color:#334155;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
-.date-chip:hover{border-color:#f59e0b;color:#0f172a}
 .date-chip.active{background:#0f172a;border-color:#0f172a;color:#fbbf24}
 
 /* Printable / Capturable Excel Sheet */
 .sheet-scroll{overflow-x:auto;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:20px}
-.sheet-box{background:#ffffff;border:2px solid #111827;min-width:1040px}
+.sheet-box{background:#ffffff;border:2px solid #111827;min-width:1100px}
 .sheet-date{text-align:center;font-size:24px;font-weight:900;color:#000;letter-spacing:.03em;padding:14px 10px;border-bottom:2px solid #111827;text-transform:uppercase}
 
 table.excel{width:100%;border-collapse:collapse;table-layout:fixed}
-table.excel thead th{background:#ffffff;color:#000000;font-size:14px;font-weight:800;text-align:center;padding:8px 6px;border-bottom:2px solid #111827;border-right:1px solid #111827}
+table.excel thead th{background:#ffffff;color:#000000;font-size:13px;font-weight:800;text-align:center;padding:8px 6px;border-bottom:2px solid #111827;border-right:1px solid #111827}
 table.excel thead th:last-child{border-right:none}
-table.excel tbody td{padding:5px 7px;border-bottom:1px solid #334155;border-right:1px solid #334155;font-size:12px;font-weight:600;color:#111827;vertical-align:middle;word-break:break-word}
+table.excel tbody td{padding:3px 5px;border-bottom:1px solid #334155;border-right:1px solid #334155;font-size:12px;font-weight:600;color:#111827;vertical-align:middle;word-break:break-word}
 table.excel tbody td:last-child{border-right:none}
 table.excel tbody td.col-mgr{border-left:1px solid #334155 !important;border-right:1px solid #334155 !important}
 table.excel tbody td.col-work{border-right:1px solid #334155 !important}
 table.excel tbody tr.site-top td{border-top:2px solid #111827}
 
-.click-name{cursor:pointer;font-weight:800;color:#000;display:block;width:100%}
-.click-name:hover{text-decoration:underline}
-.click-cell{cursor:pointer}
-.click-cell:hover{filter:brightness(.95)}
+/* Inline Spreadsheet Controls */
+.in-sel,.in-txt,.in-ta{
+  width:100%;background:transparent;border:1px solid transparent;
+  color:inherit;font-size:12px;font-weight:inherit;font-family:inherit;
+  padding:3px 4px;border-radius:4px;outline:none
+}
+.in-sel:hover,.in-txt:hover,.in-ta:hover{border-color:rgba(15,23,42,.25);background:rgba(255,255,255,.4)}
+.in-sel:focus,.in-txt:focus,.in-ta:focus{border-color:#0f172a;background:#ffffff}
+.in-sel{cursor:pointer;font-weight:800}
+.in-ta{resize:none;overflow:hidden;line-height:1.3;min-height:24px;display:block}
+.site-cell-wrap{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.mini-add{background:#0f172a;color:#fbbf24;border:none;border-radius:4px;width:20px;height:20px;min-width:20px;font-size:13px;font-weight:900;cursor:pointer;line-height:1}
+.mini-add:hover{background:#f59e0b;color:#0f172a}
+.mini-del{background:transparent;border:none;color:#64748b;font-size:13px;font-weight:800;cursor:pointer;padding:2px 5px;border-radius:4px}
+.mini-del:hover{color:#dc2626;background:rgba(220,38,38,.12)}
+.mgr-click{cursor:pointer;font-weight:800;text-align:center;min-height:28px;display:flex;align-items:center;justify-content:center}
+.mgr-click:hover{text-decoration:underline}
 .center{text-align:center}
 .note-red{color:#dc2626;font-weight:700}
+
+/* Hide UI controls during PNG capture */
+.capturing .no-cap{display:none !important}
+.capturing .in-sel{-webkit-appearance:none;appearance:none;border:none !important;background:transparent !important}
+.capturing .in-txt,.capturing .in-ta{border:none !important;background:transparent !important}
 
 /* Cards */
 .card{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:20px}
@@ -76,7 +92,6 @@ table.excel tbody tr.site-top td{border-top:2px solid #111827}
 .sc-val{font-size:18px;font-weight:900;color:#0f172a;font-variant-numeric:tabular-nums}
 .sc-workers{font-size:11px;color:#64748b;line-height:1.35}
 
-/* Tables inside cards */
 table.data-tbl{width:100%;border-collapse:collapse;font-size:13px}
 table.data-tbl th{background:#f8fafc;color:#475569;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;border-bottom:2px solid #cbd5e1}
 table.data-tbl td{padding:9px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
@@ -89,38 +104,28 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
 .btn{padding:7px 12px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer}
 .btn:hover{background:#e2e8f0}
 .btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
-.btn.primary:hover{background:#fbbf24}
 .btn.dark{background:#0f172a;border-color:#0f172a;color:#fbbf24}
 .btn.danger{border-color:#fca5a5;color:#dc2626;background:#fef2f2}
-.btn.danger:hover{background:#fee2e2}
 .tbl-btn{padding:4px 9px;border-radius:5px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:11px;font-weight:700;cursor:pointer}
-.tbl-btn:hover{background:#e2e8f0}
 .tbl-btn.del{border-color:#fca5a5;color:#dc2626;background:#fef2f2}
-
 .range-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .range-bar input[type="date"]{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:6px 9px;border-radius:6px;font-size:12px;font-weight:700}
 
-/* Modal */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px;z-index:100;overflow-y:auto}
+/* Modal (for Manager picker, New Site, Labour Rate) */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px;z-index:100}
 .modal-bg.open{display:flex}
-.modal{width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:20px;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal{width:100%;max-width:460px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:20px;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .modal h3{font-size:16px;font-weight:900;color:#0f172a;margin-bottom:4px}
 .modal-sub{font-size:12px;color:#64748b;margin-bottom:14px}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:5px;letter-spacing:.04em}
-.field input,.field select,.field textarea{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:8px 10px;border-radius:7px;font-size:13px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#f59e0b;background:#fff}
+.field label{display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:5px}
+.field input,.field select{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:8px 10px;border-radius:7px;font-size:13px;outline:none}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}
-.pill:hover{border-color:#0f172a}
+.pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
 .pill.active{background:#0f172a;border-color:#0f172a;color:#fbbf24}
-.pill.subcon.active{background:#2563eb;border-color:#2563eb;color:#fff}
-.pill.off.active{background:#dc2626;border-color:#dc2626;color:#fff}
-.mgr-hint{font-size:11px;color:#64748b;margin-top:4px}
 .modal-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
 </style>
-  <link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 
@@ -133,7 +138,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
     </div>
   </div>
   <div class="topbar-right">
-    <button class="top-btn" id="addRowBtn" type="button">+ Add Worker</button>
+    <button class="top-btn" id="addSiteBtn" type="button">+ Add Site</button>
     <button class="top-btn" id="copyTextBtn" type="button">Copy Text</button>
     <button class="top-btn green" id="saveImgBtn" type="button">📸 Save as Image (PNG)</button>
   </div>
@@ -149,11 +154,11 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <select id="filterSite"><option value="ALL">All Sites</option></select>
     </div>
     <div class="toolbar-left">
+      <span style="font-size:12px;color:#64748b;font-weight:600;">Edit directly inside the table. Click <strong>+</strong> beside any site to add a row.</span>
       <button class="btn" id="resetBtn" type="button" style="padding:6px 10px;font-size:11px;">Reset Sample</button>
     </div>
   </div>
 
-  <!-- Quick switch between saved dates -->
   <div class="saved-strip" id="savedStrip"></div>
 
   <!-- Capturable Excel Sheet -->
@@ -162,13 +167,14 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <div class="sheet-date" id="sheetDateHeader">21. DECEMBER.2026</div>
       <table class="excel">
         <colgroup>
-          <col style="width:90px">
-          <col style="width:140px">
-          <col style="width:52px">
-          <col style="width:230px">
+          <col style="width:76px">
+          <col style="width:155px">
+          <col style="width:58px">
+          <col style="width:240px">
           <col style="width:270px">
           <col style="width:110px">
-          <col style="width:210px">
+          <col style="width:190px">
+          <col class="no-cap" style="width:34px">
         </colgroup>
         <thead>
           <tr>
@@ -179,6 +185,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
             <th>Work description</th>
             <th>Manager</th>
             <th>Material / Note</th>
+            <th class="no-cap"></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -186,7 +193,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
     </div>
   </div>
 
-  <!-- Today's Labour Cost by Site -->
+  <!-- Selected Day Cost by Site -->
   <div class="card">
     <div class="card-head">
       <div>
@@ -201,7 +208,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
     <div class="cost-grid" id="costGrid"></div>
   </div>
 
-  <!-- Weekly / Date-Range Payroll Summary -->
+  <!-- Weekly Payroll Summary -->
   <div class="card">
     <div class="card-head">
       <div>
@@ -219,28 +226,20 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <table class="data-tbl">
         <thead>
           <tr>
-            <th>Worker</th>
-            <th>Days Worked</th>
-            <th>Daily Rate (£)</th>
-            <th>Total Pay (£)</th>
-            <th>Dates</th>
+            <th>Worker</th><th>Days Worked</th><th>Daily Rate (£)</th><th>Total Pay (£)</th><th>Dates</th>
           </tr>
         </thead>
         <tbody id="payrollBody"></tbody>
         <tfoot>
           <tr style="background:#f8fafc;font-weight:900;">
-            <td>TOTAL</td>
-            <td id="payTotalDays">0</td>
-            <td>—</td>
-            <td id="payTotalAmt" style="color:#0f172a;">£0.00</td>
-            <td></td>
+            <td>TOTAL</td><td id="payTotalDays">0</td><td>—</td><td id="payTotalAmt">£0.00</td><td></td>
           </tr>
         </tfoot>
       </table>
     </div>
   </div>
 
-  <!-- Admin Labour Rate Table -->
+  <!-- Labour Rate Table -->
   <div class="card">
     <div class="card-head">
       <div>
@@ -256,12 +255,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <table class="data-tbl">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Trade / Skill</th>
-            <th>Daily Rate (£)</th>
-            <th>Experience</th>
-            <th>Today Status</th>
-            <th style="width:130px;text-align:right;">Actions</th>
+            <th>Name</th><th>Trade / Skill</th><th>Daily Rate (£)</th><th>Experience</th><th>Today Status</th><th style="width:130px;text-align:right;">Actions</th>
           </tr>
         </thead>
         <tbody id="rateBody"></tbody>
@@ -270,74 +264,49 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
   </div>
 </div>
 
-<!-- Edit Allocation Modal -->
-<div class="modal-bg" id="modalBg">
+<!-- Manager Picker Modal -->
+<div class="modal-bg" id="mgrModalBg">
   <div class="modal">
-    <h3 id="modalTitle">Edit Allocation</h3>
-    <div class="modal-sub">Select options below and click Save to update this date.</div>
-    <form id="rowForm">
+    <h3>Select Managers (Max 2)</h3>
+    <div class="modal-sub" id="mgrModalSite">—</div>
+    <div class="pills" id="mgrPills"></div>
+    <div style="font-size:11px;color:#64748b;margin-top:8px;" id="mgrCount">Selected: 0 / 2</div>
+    <div class="modal-actions" style="justify-content:flex-end;">
+      <button type="button" class="btn" id="cancelMgrBtn">Cancel</button>
+      <button type="button" class="btn primary" id="saveMgrBtn">Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Site Modal -->
+<div class="modal-bg" id="siteModalBg">
+  <div class="modal">
+    <h3>Add New Site</h3>
+    <div class="modal-sub">Creates a new site block at the bottom of the active list.</div>
+    <form id="siteForm">
       <div class="field">
-        <label>Select Name / Type (Click)</label>
-        <div class="pills" id="workerPills"></div>
-        <input type="text" id="fName" required placeholder="Or type custom name" style="margin-top:8px;">
+        <label for="sAddr">Site Address</label>
+        <input type="text" id="sAddr" required placeholder="e.g. 51 Loftus Road, W12 7EH">
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="fTime">Time</label>
-          <input type="text" id="fTime" placeholder="e.g. 8 AM">
+          <label for="sTime">Start Time</label>
+          <input type="text" id="sTime" value="8 AM">
         </div>
         <div class="field">
-          <label for="fTitle">Title</label>
-          <select id="fTitle">
-            <option value="">(None)</option>
-            <option value="组长">组长</option>
+          <label for="sColor">Color</label>
+          <select id="sColor">
+            <option value="purple">Purple</option>
+            <option value="orange">Orange</option>
+            <option value="yellow">Yellow</option>
+            <option value="blue">Blue (Subcon)</option>
+            <option value="white">White (OFF)</option>
           </select>
         </div>
       </div>
-      <div class="field">
-        <label for="fSite">Site Address</label>
-        <input type="text" id="fSite" required list="siteList" placeholder="Select or type site address">
-        <datalist id="siteList"></datalist>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>Quick Status</label>
-          <div class="pills" id="statusPills">
-            <button type="button" class="pill" data-st="active">ON SITE</button>
-            <button type="button" class="pill subcon" data-st="subcon">SUBCON</button>
-            <button type="button" class="pill off" data-st="off">OFF</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="fGroup">Color Group</label>
-          <select id="fGroup">
-            <option value="purple">Purple (Albemarle)</option>
-            <option value="orange">Orange (Cleveland)</option>
-            <option value="yellow">Yellow (Timber / Team)</option>
-            <option value="blue">Blue (Subcontractor)</option>
-            <option value="white">White (OFF Sites)</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="fWork">Work description</label>
-        <textarea id="fWork" rows="2" placeholder="Work to be done (enter OFF to move site to bottom)"></textarea>
-      </div>
-      <div class="field">
-        <label>Manager (Select up to 2)</label>
-        <div class="pills" id="mgrPills"></div>
-        <div class="mgr-hint" id="mgrCount">Selected: 0 / 2</div>
-      </div>
-      <div class="field">
-        <label for="fNote">Material / Note</label>
-        <input type="text" id="fNote" placeholder="e.g. FLEX TILE ADHESIVE (FAST)">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn danger" id="deleteBtn">Delete</button>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn" id="cancelBtn">Cancel</button>
-          <button type="submit" class="btn primary">Save</button>
-        </div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn" id="cancelSiteBtn">Cancel</button>
+        <button type="submit" class="btn primary">Add Site</button>
       </div>
     </form>
   </div>
@@ -345,27 +314,15 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
 
 <!-- Add / Edit Labour Rate Modal -->
 <div class="modal-bg" id="rateModalBg">
-  <div class="modal" style="max-width:460px;">
+  <div class="modal">
     <h3 id="rateModalTitle">Add Labour</h3>
     <div class="modal-sub">Update worker details and daily rate for payroll reference.</div>
     <form id="rateForm">
-      <div class="field">
-        <label for="rName">Name</label>
-        <input type="text" id="rName" required placeholder="e.g. JAY">
-      </div>
-      <div class="field">
-        <label for="rTrade">Trade / Skill</label>
-        <input type="text" id="rTrade" placeholder="e.g. CARPENTER / LABOUR">
-      </div>
+      <div class="field"><label for="rName">Name</label><input type="text" id="rName" required></div>
+      <div class="field"><label for="rTrade">Trade / Skill</label><input type="text" id="rTrade"></div>
       <div class="grid-2">
-        <div class="field">
-          <label for="rRate">Daily Rate (£)</label>
-          <input type="text" id="rRate" placeholder="e.g. 160.00">
-        </div>
-        <div class="field">
-          <label for="rExp">Experience</label>
-          <input type="text" id="rExp" placeholder="e.g. 5 YEARS">
-        </div>
+        <div class="field"><label for="rRate">Daily Rate (£)</label><input type="text" id="rRate" placeholder="e.g. 160.00"></div>
+        <div class="field"><label for="rExp">Experience</label><input type="text" id="rExp" placeholder="e.g. 5 YEARS"></div>
       </div>
       <div class="modal-actions">
         <button type="button" class="btn danger" id="deleteRateBtn">Delete</button>
@@ -394,20 +351,14 @@ const DEFAULT_RATES = [
   { name:'LIN', trade:'LABOUR', rate:'80.00', exp:'1 MONTH' },
   { name:'ZHANG', trade:'LABOUR', rate:'100.00', exp:'3 YEARS' },
   { name:'NAM', trade:'PLUMBER', rate:'160.00', exp:'20 YEARS' },
-  { name:'XING HUA', trade:'LABOUR', rate:'95.00', exp:'4 YEARS' },
+  { name:'XING HUA(ADI BRO)', trade:'LABOUR', rate:'95.00', exp:'4 YEARS' },
   { name:'JI HUI', trade:'LABOUR', rate:'100.00', exp:'4 YEARS' },
-  { name:'XIAO TING', trade:'BRICK / SKIMMING / STEEL', rate:'160.00', exp:'15 YEARS' },
+  { name:'XIAO TING (BRICK)', trade:'BRICK / SKIMMING / STEEL', rate:'160.00', exp:'15 YEARS' },
   { name:'YUBO', trade:'TILE', rate:'100.00', exp:'1 YEAR' },
   { name:'CHEN', trade:'LABOUR', rate:'TBC', exp:'—' }
 ];
 
-const COLOR_MAP = {
-  purple: '#ddd6fe',
-  orange: '#f5b873',
-  yellow: '#fef08a',
-  blue:   '#93b4f5',
-  white:  '#ffffff'
-};
+const COLOR_MAP = { purple:'#ddd6fe', orange:'#f5b873', yellow:'#fef08a', blue:'#93b4f5', white:'#ffffff' };
 
 const DEFAULT_ROWS = [
   { time:'8 AM', name:'Electric Hun', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'Electric Work (Ceiling light, Socket, Switch)', managers:['JUNGBO'], note:'FLEX TILE ADHESIVE (FAST)', color:'purple' },
@@ -416,7 +367,7 @@ const DEFAULT_ROWS = [
   { time:'8 AM', name:'SSOON', title:'组长', site:'38 Cleveland Rd, London W13 8AR', work:'MANAGE WORKS', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
   { time:'8 AM', name:'ADI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
   { time:'8 AM', name:'WE', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'XIAO TING', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'LINTEL INSTALLATION', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
+  { time:'8 AM', name:'XIAO TING (BRICK)', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'LINTEL INSTALLATION', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
   { time:'8 AM', name:'JI HUI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
   { time:'8 AM', name:'ZHANG', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
   { time:'8 AM', name:'CHEN', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
@@ -436,64 +387,45 @@ const DEFAULT_ROWS = [
 ];
 
 let labourRates = [];
-try {
-  const sr = JSON.parse(localStorage.getItem(RATE_KEY));
-  labourRates = Array.isArray(sr) && sr.length ? sr : structuredClone(DEFAULT_RATES);
-} catch { labourRates = structuredClone(DEFAULT_RATES); }
+try { const sr = JSON.parse(localStorage.getItem(RATE_KEY)); labourRates = Array.isArray(sr) && sr.length ? sr : structuredClone(DEFAULT_RATES); } catch { labourRates = structuredClone(DEFAULT_RATES); }
 
 let historyMap = {};
-try {
-  const sh = JSON.parse(localStorage.getItem(HISTORY_KEY));
-  historyMap = sh && typeof sh === 'object' ? sh : {};
-} catch { historyMap = {}; }
-
-if (!Object.keys(historyMap).length) {
-  historyMap['2026-12-21'] = structuredClone(DEFAULT_ROWS);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
-}
+try { const sh = JSON.parse(localStorage.getItem(HISTORY_KEY)); historyMap = sh && typeof sh === 'object' ? sh : {}; } catch { historyMap = {}; }
+if (!Object.keys(historyMap).length) { historyMap['2026-12-21'] = structuredClone(DEFAULT_ROWS); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); }
 
 const $ = id => document.getElementById(id);
 const curDate = () => $('planDate').value || '2026-12-21';
 let rows = structuredClone(historyMap[curDate()] || []);
-let editIdx = -1;
-let editRateIdx = -1;
+let activeMgrSite = '';
 let selectedManagers = [];
+let editRateIdx = -1;
 
-const saveHistory = () => {
-  historyMap[curDate()] = structuredClone(rows);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
-};
+const saveHistory = () => { historyMap[curDate()] = structuredClone(rows); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); };
 const saveRates = () => localStorage.setItem(RATE_KEY, JSON.stringify(labourRates));
 
 function parseRateNum(str) {
   if (!str) return 0;
   const nums = String(str).match(/\d+(\.\d+)?/g);
   if (!nums) return 0;
-  if (nums.length >= 2) return (parseFloat(nums[0]) + parseFloat(nums[1])) / 2;
-  return parseFloat(nums[0]) || 0;
+  return nums.length >= 2 ? (parseFloat(nums[0]) + parseFloat(nums[1])) / 2 : (parseFloat(nums[0]) || 0);
 }
-
 function getRateForName(name) {
-  const target = (name || '').trim().toUpperCase();
-  const found = labourRates.find(l => l.name.trim().toUpperCase() === target);
-  return found ? parseRateNum(found.rate) : 0;
+  const f = labourRates.find(l => l.name.trim().toUpperCase() === (name || '').trim().toUpperCase());
+  return f ? parseRateNum(f.rate) : 0;
 }
-
-function fmtGBP(n) {
-  return '£' + Number(n || 0).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
+function fmtGBP(n) { return '£' + Number(n || 0).toLocaleString('en-GB', { minimumFractionDigits:2, maximumFractionDigits:2 }); }
 function isRowOff(r) {
-  return (r.name || '').trim().toUpperCase() === 'OFF' ||
-         (r.work || '').trim().toUpperCase() === 'OFF' ||
-         (r.site || '').trim().toUpperCase() === 'OFF';
+  return (r.name || '').trim().toUpperCase() === 'OFF' || (r.work || '').trim().toUpperCase() === 'OFF' || (r.site || '').trim().toUpperCase() === 'OFF';
+}
+function esc(s) { return String(s ?? '').replace(/"/g, '&quot;'); }
+
+function getWorkerOptions(selected) {
+  const base = [...labourRates.map(l => l.name), 'Electric Hun', 'SUBCONTRACTOR', 'OFF'];
+  if (selected && !base.some(x => x.toUpperCase() === selected.toUpperCase())) base.unshift(selected);
+  return base.map(n => `<option value="${esc(n)}" ${n.toUpperCase() === (selected||'').toUpperCase() ? 'selected' : ''}>${n}</option>`).join('');
 }
 
-function loadDate(dateStr) {
-  $('planDate').value = dateStr;
-  rows = structuredClone(historyMap[dateStr] || []);
-  render();
-}
+window.loadDate = dateStr => { $('planDate').value = dateStr; rows = structuredClone(historyMap[dateStr] || []); render(); };
 
 function renderSavedStrip() {
   const dates = Object.keys(historyMap).sort().reverse();
@@ -501,15 +433,11 @@ function renderSavedStrip() {
   const hasCurrent = !!historyMap[active] && historyMap[active].length > 0;
   $('savedBadge').textContent = hasCurrent ? 'Saved' : 'No Data Yet';
   $('savedBadge').classList.toggle('empty', !hasCurrent);
-
-  $('savedStrip').innerHTML = `<span class="lbl">Saved Logs:</span>` + dates.map(d => `
-    <button type="button" class="date-chip ${d === active ? 'active' : ''}" onclick="loadDate('${d}')">${d}</button>
-  `).join('');
+  $('savedStrip').innerHTML = `<span class="lbl">Saved Logs:</span>` + dates.map(d => `<button type="button" class="date-chip ${d===active?'active':''}" onclick="loadDate('${d}')">${d}</button>`).join('');
 }
 
 function updateDateHeaders() {
-  const v = curDate();
-  const d = new Date(v + 'T12:00:00');
+  const d = new Date(curDate() + 'T12:00:00');
   $('sheetDateHeader').textContent = `${d.toLocaleDateString('en-GB',{day:'2-digit'})}. ${d.toLocaleDateString('en-GB',{month:'long'}).toUpperCase()}.${d.getFullYear()}`;
   $('dayHeader').textContent = d.toLocaleDateString('en-GB',{weekday:'long'}).toUpperCase();
 }
@@ -517,56 +445,61 @@ function updateDateHeaders() {
 function populateSites() {
   const sites = [...new Set(rows.map(r => r.site).filter(Boolean))];
   const cur = $('filterSite').value;
-  $('filterSite').innerHTML = '<option value="ALL">All Sites</option>' + sites.map(s => `<option value="${s}">${s}</option>`).join('');
+  $('filterSite').innerHTML = '<option value="ALL">All Sites</option>' + sites.map(s => `<option value="${esc(s)}">${s}</option>`).join('');
   if (sites.includes(cur)) $('filterSite').value = cur;
-  $('siteList').innerHTML = sites.map(s => `<option value="${s}">`).join('');
 }
 
-function renderWorkerPills() {
-  const allNames = [...labourRates.map(l => l.name), 'Electric Hun', 'SUBCONTRACTOR', 'OFF'];
-  const cur = $('fName').value.trim().toUpperCase();
-  $('workerPills').innerHTML = allNames.map(n => {
-    const cls = n === 'SUBCONTRACTOR' ? 'subcon' : (n === 'OFF' ? 'off' : '');
-    return `<button type="button" class="pill ${cls} ${cur === n.toUpperCase() ? 'active' : ''}" data-n="${n}">${n}</button>`;
-  }).join('');
-  document.querySelectorAll('#workerPills .pill').forEach(btn => {
-    btn.onclick = () => {
-      const n = btn.dataset.n;
-      $('fName').value = n;
-      if (n === 'SUBCONTRACTOR') $('fGroup').value = 'blue';
-      else if (n === 'OFF') { $('fWork').value = 'OFF'; $('fGroup').value = 'white'; }
-      renderWorkerPills();
-    };
-  });
-}
+window.updateRow = (idx, field, val) => {
+  rows[idx][field] = val;
+  if (field === 'name' && val === 'SUBCONTRACTOR') rows[idx].color = 'blue';
+  if (field === 'name' && val === 'OFF') { rows[idx].work = 'OFF'; rows[idx].color = 'white'; }
+  saveHistory();
+  if (field === 'name' || field === 'work') renderSideCards();
+  if (field === 'name' && (val === 'OFF' || val === 'SUBCONTRACTOR')) render();
+};
 
-function renderManagerPills() {
-  $('mgrPills').innerHTML = MANAGERS.map(m => `
-    <button type="button" class="pill ${selectedManagers.includes(m) ? 'active' : ''}" data-m="${m}">${m}</button>
-  `).join('');
-  $('mgrCount').textContent = `Selected: ${selectedManagers.length} / 2 ${selectedManagers.length ? '(' + selectedManagers.join(' / ') + ')' : ''}`;
+window.updateSiteField = (site, field, val) => {
+  rows.forEach(r => { if (r.site === site) r[field] = val; });
+  saveHistory();
+};
+
+window.addRowToSite = site => {
+  const lastIdx = rows.findLastIndex(r => r.site === site);
+  const ref = lastIdx !== -1 ? rows[lastIdx] : { time:'8 AM', managers:[], note:'', color:'purple' };
+  const newItem = { time: ref.time, name:'LIN', title:'', site, work:'', managers:[...(ref.managers||[])], note: ref.note||'', color: ref.color||'purple' };
+  if (lastIdx !== -1) rows.splice(lastIdx + 1, 0, newItem);
+  else rows.push(newItem);
+  saveHistory();
+  render();
+};
+
+window.delRow = idx => {
+  rows.splice(idx, 1);
+  saveHistory();
+  render();
+};
+
+window.openMgrModal = site => {
+  activeMgrSite = site;
+  const sample = rows.find(r => r.site === site);
+  selectedManagers = sample && Array.isArray(sample.managers) ? [...sample.managers].slice(0,2) : [];
+  $('mgrModalSite').textContent = site;
+  renderMgrPills();
+  $('mgrModalBg').classList.add('open');
+};
+
+function renderMgrPills() {
+  $('mgrPills').innerHTML = MANAGERS.map(m => `<button type="button" class="pill ${selectedManagers.includes(m)?'active':''}" data-m="${m}">${m}</button>`).join('');
+  $('mgrCount').textContent = `Selected: ${selectedManagers.length} / 2 ${selectedManagers.length?'('+selectedManagers.join(' / ')+')':''}`;
   document.querySelectorAll('#mgrPills .pill').forEach(btn => {
     btn.onclick = () => {
       const m = btn.dataset.m;
       if (selectedManagers.includes(m)) selectedManagers = selectedManagers.filter(x => x !== m);
-      else {
-        if (selectedManagers.length >= 2) { alert('You can select up to 2 managers.'); return; }
-        selectedManagers.push(m);
-      }
-      renderManagerPills();
+      else { if (selectedManagers.length >= 2) { alert('You can select up to 2 managers.'); return; } selectedManagers.push(m); }
+      renderMgrPills();
     };
   });
 }
-
-document.querySelectorAll('#statusPills .pill').forEach(btn => {
-  btn.onclick = () => {
-    const st = btn.dataset.st;
-    document.querySelectorAll('#statusPills .pill').forEach(b => b.classList.toggle('active', b === btn));
-    if (st === 'subcon') { $('fName').value = 'SUBCONTRACTOR'; $('fGroup').value = 'blue'; }
-    else if (st === 'off') { $('fWork').value = 'OFF'; $('fGroup').value = 'white'; }
-    renderWorkerPills();
-  };
-});
 
 function getActiveWorkerNames() {
   return new Set(rows.filter(r => !isRowOff(r)).map(r => r.name.trim().toUpperCase()));
@@ -577,11 +510,11 @@ function renderCostSummary() {
   let grandTotal = 0;
   rows.forEach(r => {
     if (isRowOff(r)) return;
-    if (!bySite.has(r.site)) bySite.set(r.site, { site: r.site, total: 0, count: 0, details: [] });
-    const entry = bySite.get(r.site);
+    if (!bySite.has(r.site)) bySite.set(r.site, { site:r.site, total:0, count:0, details:[] });
+    const e = bySite.get(r.site);
     const rate = getRateForName(r.name);
-    entry.count++; entry.total += rate; grandTotal += rate;
-    entry.details.push(`${r.name}${rate > 0 ? ` (£${rate})` : ''}`);
+    e.count++; e.total += rate; grandTotal += rate;
+    e.details.push(`${r.name}${rate>0?` (£${rate})`:''}`);
   });
   $('totalCostVal').textContent = fmtGBP(grandTotal);
   const cards = [...bySite.values()].map(s => `
@@ -595,10 +528,8 @@ function renderCostSummary() {
 }
 
 function getPayrollData() {
-  const start = $('payStart').value;
-  const end   = $('payEnd').value;
+  const start = $('payStart').value, end = $('payEnd').value;
   const map = new Map();
-
   Object.entries(historyMap).forEach(([dStr, list]) => {
     if (start && dStr < start) return;
     if (end && dStr > end) return;
@@ -608,26 +539,22 @@ function getPayrollData() {
       const wName = r.name.trim().toUpperCase();
       if (wName === 'SUBCONTRACTOR' || seenToday.has(wName)) return;
       seenToday.add(wName);
-      if (!map.has(wName)) map.set(wName, { name: wName, days: 0, rate: getRateForName(wName), dates: [] });
-      const e = map.get(wName);
-      e.days += 1;
-      e.dates.push(dStr.slice(5));
+      if (!map.has(wName)) map.set(wName, { name:wName, days:0, rate:getRateForName(wName), dates:[] });
+      const e = map.get(wName); e.days++; e.dates.push(dStr.slice(5));
     });
   });
-
-  return [...map.values()].sort((a, b) => (b.days * b.rate) - (a.days * a.rate) || a.name.localeCompare(b.name));
+  return [...map.values()].sort((a,b) => (b.days*b.rate)-(a.days*a.rate) || a.name.localeCompare(b.name));
 }
 
 function renderPayroll() {
   const list = getPayrollData();
   let tDays = 0, tAmt = 0;
   $('payrollBody').innerHTML = list.length ? list.map(w => {
-    const pay = w.days * w.rate;
-    tDays += w.days; tAmt += pay;
+    const pay = w.days * w.rate; tDays += w.days; tAmt += pay;
     return `<tr>
       <td style="font-weight:800;color:#0f172a;">${w.name}</td>
       <td style="font-weight:700;">${w.days}</td>
-      <td class="rate-val">${w.rate > 0 ? fmtGBP(w.rate) : 'TBC'}</td>
+      <td class="rate-val">${w.rate>0?fmtGBP(w.rate):'TBC'}</td>
       <td class="rate-val" style="color:#059669;">${fmtGBP(pay)}</td>
       <td style="font-size:11px;color:#64748b;">${w.dates.sort().join(', ')}</td>
     </tr>`;
@@ -639,15 +566,15 @@ function renderPayroll() {
 function renderRateTable() {
   const activeSet = getActiveWorkerNames();
   const sorted = labourRates
-    .map((l, idx) => ({ ...l, idx, rateNum: parseRateNum(l.rate), isOn: activeSet.has(l.name.toUpperCase()) }))
-    .sort((a, b) => b.rateNum - a.rateNum || a.name.localeCompare(b.name));
+    .map((l, idx) => ({ ...l, idx, rateNum:parseRateNum(l.rate), isOn:activeSet.has(l.name.toUpperCase()) }))
+    .sort((a,b) => b.rateNum-a.rateNum || a.name.localeCompare(b.name));
   $('rateBody').innerHTML = sorted.map(l => `
     <tr>
       <td style="font-weight:800;color:#0f172a;">${l.name}</td>
-      <td style="font-size:12px;color:#475569;">${l.trade || '—'}</td>
-      <td class="rate-val">${!l.rate || l.rate === 'TBC' ? '<span style="color:#94a3b8;">TBC</span>' : '£' + l.rate}</td>
-      <td style="font-size:12px;color:#64748b;">${l.exp || '—'}</td>
-      <td><span class="status-pill ${l.isOn ? 'on' : 'off'}">${l.isOn ? 'ON SITE' : 'OFF'}</span></td>
+      <td style="font-size:12px;color:#475569;">${l.trade||'—'}</td>
+      <td class="rate-val">${!l.rate||l.rate==='TBC'?'<span style="color:#94a3b8;">TBC</span>':'£'+l.rate}</td>
+      <td style="font-size:12px;color:#64748b;">${l.exp||'—'}</td>
+      <td><span class="status-pill ${l.isOn?'on':'off'}">${l.isOn?'ON SITE':'OFF'}</span></td>
       <td style="text-align:right;white-space:nowrap;">
         <button type="button" class="tbl-btn" onclick="openRateEdit(${l.idx})">Edit</button>
         <button type="button" class="tbl-btn del" onclick="deleteRate(${l.idx})">Delete</button>
@@ -656,18 +583,24 @@ function renderRateTable() {
   `).join('');
 }
 
+function renderSideCards() {
+  renderCostSummary();
+  renderPayroll();
+  renderRateTable();
+}
+
 function render() {
   updateDateHeaders();
   renderSavedStrip();
   populateSites();
 
   const filter = $('filterSite').value;
-  const visible = rows.map((r, i) => ({ ...r, idx: i })).filter(r => filter === 'ALL' || r.site === filter);
+  const visible = rows.map((r, i) => ({ ...r, idx:i })).filter(r => filter === 'ALL' || r.site === filter);
 
   const activeGroups = [], offGroups = [], seen = new Map();
   visible.forEach(r => {
     if (!seen.has(r.site)) {
-      const g = { site: r.site, items: [] };
+      const g = { site:r.site, items:[] };
       seen.set(r.site, g);
       if (isRowOff(r)) offGroups.push(g);
       else activeGroups.push(g);
@@ -682,41 +615,81 @@ function render() {
   let html = '';
   groups.forEach(g => {
     const span = g.items.length, first = g.items[0];
-    const mgrText = (first.managers || []).join(' / ');
-    const noteText = first.note || '';
+    const mgrText = (first.managers || []).join(' / ') || 'Select';
     const isWhite = first.color === 'white';
     const mergeBg = COLOR_MAP[first.color] || '#ffffff';
+    const safeSite = esc(g.site).replace(/'/g, "\\'");
 
     g.items.forEach((r, idx) => {
       const bg = COLOR_MAP[r.color] || '#ffffff';
-      const textStyle = isWhite && isRowOff(r) ? 'color:#b91c1c;font-weight:700;' : '';
-      html += `<tr class="${idx === 0 ? 'site-top' : ''}">`;
-      if (idx === 0) html += `<td rowspan="${span}" class="center click-cell" style="background:${mergeBg};" onclick="openEdit(${first.idx})">${first.time || ''}</td>`;
-      html += `<td style="background:${bg};${textStyle}"><span class="click-name" onclick="openEdit(${r.idx})">${r.name}</span></td>`;
-      html += `<td class="center" style="background:${bg};color:#b91c1c;font-weight:800;">${r.title || ''}</td>`;
-      html += `<td class="click-cell" style="background:${bg};${textStyle}" onclick="openEdit(${r.idx})">${r.site}</td>`;
-      html += `<td class="click-cell col-work" style="background:${bg};${textStyle}" onclick="openEdit(${r.idx})">${r.work || ''}</td>`;
-      if (idx === 0) html += `<td rowspan="${span}" class="center click-cell col-mgr" style="background:${mergeBg};font-weight:800;" onclick="openEdit(${first.idx})">${mgrText}</td>`;
-      if (idx === 0) html += `<td rowspan="${span}" class="click-cell note-red" style="background:${isWhite ? mergeBg : '#ffffff'};" onclick="openEdit(${first.idx})">${noteText}</td>`;
-      html += `</tr>`;
+      const offStyle = isWhite && isRowOff(r) ? 'color:#b91c1c;font-weight:700;' : '';
+
+      html += `<tr class="${idx===0?'site-top':''}">`;
+      if (idx === 0) {
+        html += `<td rowspan="${span}" class="center" style="background:${mergeBg};">
+          <input class="in-txt center" value="${esc(first.time)}" placeholder="—" onchange="updateSiteField('${safeSite}','time',this.value)">
+        </td>`;
+      }
+
+      // Inline Name Dropdown
+      html += `<td style="background:${bg};${offStyle}">
+        <select class="in-sel" onchange="updateRow(${r.idx},'name',this.value)">${getWorkerOptions(r.name)}</select>
+      </td>`;
+
+      // Inline Title Dropdown
+      html += `<td class="center" style="background:${bg};color:#b91c1c;font-weight:800;">
+        <select class="in-sel center" style="color:#b91c1c;" onchange="updateRow(${r.idx},'title',this.value)">
+          <option value="" ${!r.title?'selected':''}></option>
+          <option value="组长" ${r.title==='组长'?'selected':''}>组长</option>
+        </select>
+      </td>`;
+
+      // Site + Quick Add Row button on first row of site
+      html += `<td style="background:${bg};${offStyle}">
+        <div class="site-cell-wrap">
+          <span>${r.site}</span>
+          ${idx===0 ? `<button type="button" class="mini-add no-cap" title="Add worker to this site" onclick="addRowToSite('${safeSite}')">+</button>` : ''}
+        </div>
+      </td>`;
+
+      // Inline Work description input
+      html += `<td class="col-work" style="background:${bg};${offStyle}">
+        <textarea class="in-ta" rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" onchange="updateRow(${r.idx},'work',this.value)">${r.work||''}</textarea>
+      </td>`;
+
+      // Merged Manager click picker
+      if (idx === 0) {
+        html += `<td rowspan="${span}" class="col-mgr" style="background:${mergeBg};">
+          <div class="mgr-click" style="color:${first.managers&&first.managers.length?'#000':'#64748b'};" onclick="openMgrModal('${safeSite}')">${mgrText}</div>
+        </td>`;
+      }
+
+      // Merged Note inline editor
+      if (idx === 0) {
+        html += `<td rowspan="${span}" class="note-red" style="background:${isWhite?mergeBg:'#ffffff'};">
+          <textarea class="in-ta note-red" rows="2" placeholder="Note..." onchange="updateSiteField('${safeSite}','note',this.value)">${first.note||''}</textarea>
+        </td>`;
+      }
+
+      html += `<td class="no-cap center" style="background:#f8fafc;">
+        <button type="button" class="mini-del" title="Remove row" onclick="delRow(${r.idx})">✕</button>
+      </td></tr>`;
     });
   });
 
   if (filter === 'ALL') {
     const activeSet = getActiveWorkerNames();
     labourRates.filter(l => !activeSet.has(l.name.toUpperCase())).forEach((w, idx) => {
-      html += `<tr class="${idx === 0 ? 'site-top' : ''}" style="background:#ffff00;">
-        <td></td><td style="font-weight:800;">${w.name}</td><td></td>
-        <td style="font-weight:800;color:#b91c1c;">OFF</td>
-        <td class="col-work"></td><td class="col-mgr"></td><td></td>
+      html += `<tr class="${idx===0?'site-top':''}" style="background:#ffff00;">
+        <td></td><td style="font-weight:800;padding:5px 7px;">${w.name}</td><td></td>
+        <td style="font-weight:800;color:#b91c1c;padding:5px 7px;">OFF</td>
+        <td class="col-work"></td><td class="col-mgr"></td><td></td><td class="no-cap"></td>
       </tr>`;
     });
   }
 
   $('tbody').innerHTML = html;
-  renderCostSummary();
-  renderPayroll();
-  renderRateTable();
+  renderSideCards();
 }
 
 /* Events */
@@ -730,99 +703,65 @@ $('copyPrevBtn').onclick = () => {
   if (!prevDates.length) { alert('No previous saved date found.'); return; }
   const lastDate = prevDates[prevDates.length - 1];
   if (rows.length && !confirm(`Overwrite ${curDate()} with schedule from ${lastDate}?`)) return;
-  rows = structuredClone(historyMap[lastDate]);
-  saveHistory();
-  render();
+  rows = structuredClone(historyMap[lastDate]); saveHistory(); render();
 };
 
 $('resetBtn').onclick = () => {
   if (!confirm(`Reset ${curDate()} to sample data?`)) return;
-  rows = structuredClone(DEFAULT_ROWS);
-  saveHistory();
-  render();
+  rows = structuredClone(DEFAULT_ROWS); saveHistory(); render();
 };
 
-$('exportCsvBtn').onclick = () => {
-  const list = getPayrollData();
-  const csv = [['Worker','Days Worked','Daily Rate (GBP)','Total Pay (GBP)','Dates'], ...list.map(w => [w.name, w.days, w.rate, (w.days*w.rate).toFixed(2), w.dates.join(' ')])]
-    .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv' }));
-  a.download = `JOI-Payroll-${$('payStart').value || 'all'}-to-${$('payEnd').value || 'all'}.csv`;
-  a.click();
+$('saveMgrBtn').onclick = () => {
+  rows.forEach(r => { if (r.site === activeMgrSite) r.managers = [...selectedManagers]; });
+  saveHistory(); $('mgrModalBg').classList.remove('open'); render();
 };
+$('cancelMgrBtn').onclick = () => $('mgrModalBg').classList.remove('open');
+$('mgrModalBg').onclick = e => { if (e.target === $('mgrModalBg')) $('mgrModalBg').classList.remove('open'); };
 
-/* Allocation Modal */
-window.openEdit = idx => {
-  editIdx = idx;
-  const r = rows[idx];
-  $('modalTitle').textContent = `Edit: ${r.name}`;
-  $('fTime').value = r.time || ''; $('fTitle').value = r.title || ''; $('fName').value = r.name || '';
-  $('fGroup').value = r.color || 'purple'; $('fSite').value = r.site || ''; $('fWork').value = r.work || ''; $('fNote').value = r.note || '';
-  selectedManagers = Array.isArray(r.managers) ? [...r.managers].slice(0, 2) : [];
-  $('deleteBtn').style.display = 'inline-block';
-  renderWorkerPills(); renderManagerPills();
-  document.querySelectorAll('#statusPills .pill').forEach(b => b.classList.remove('active'));
-  $('modalBg').classList.add('open');
-};
-
-$('addRowBtn').onclick = () => {
-  editIdx = -1; $('modalTitle').textContent = 'Add Worker Allocation'; $('rowForm').reset();
-  $('fGroup').value = 'purple'; selectedManagers = []; $('deleteBtn').style.display = 'none';
-  renderWorkerPills(); renderManagerPills();
-  document.querySelectorAll('#statusPills .pill').forEach(b => b.classList.remove('active'));
-  $('modalBg').classList.add('open');
-};
-
-$('cancelBtn').onclick = () => $('modalBg').classList.remove('open');
-$('modalBg').onclick = e => { if (e.target === $('modalBg')) $('modalBg').classList.remove('open'); };
-$('deleteBtn').onclick = () => {
-  if (editIdx === -1 || !confirm(`Delete ${rows[editIdx].name}?`)) return;
-  rows.splice(editIdx, 1); saveHistory(); $('modalBg').classList.remove('open'); render();
-};
-
-$('rowForm').onsubmit = e => {
+$('addSiteBtn').onclick = () => { $('siteForm').reset(); $('siteModalBg').classList.add('open'); };
+$('cancelSiteBtn').onclick = () => $('siteModalBg').classList.remove('open');
+$('siteModalBg').onclick = e => { if (e.target === $('siteModalBg')) $('siteModalBg').classList.remove('open'); };
+$('siteForm').onsubmit = e => {
   e.preventDefault();
-  const site = $('fSite').value.trim();
-  const item = { time:$('fTime').value.trim(), title:$('fTitle').value, name:$('fName').value.trim(), color:$('fGroup').value, site, work:$('fWork').value.trim(), managers:[...selectedManagers], note:$('fNote').value.trim() };
-  if (editIdx === -1) rows.push(item); else rows[editIdx] = item;
-  rows.forEach(r => { if (r.site === site) { r.managers = [...item.managers]; r.note = item.note; if (item.time) r.time = item.time; } });
-  saveHistory(); $('modalBg').classList.remove('open'); render();
+  const addr = $('sAddr').value.trim();
+  const color = $('sColor').value;
+  rows.push({ time:$('sTime').value.trim(), name:color==='white'?'OFF':'LIN', title:'', site:addr, work:color==='white'?'OFF':'', managers:[], note:'', color });
+  saveHistory(); $('siteModalBg').classList.remove('open'); render();
 };
 
-/* Labour Rate Modal */
-$('addRateBtn').onclick = () => {
-  editRateIdx = -1; $('rateModalTitle').textContent = 'Add Labour'; $('rateForm').reset();
-  $('deleteRateBtn').style.display = 'none'; $('rateModalBg').classList.add('open');
-};
+$('addRateBtn').onclick = () => { editRateIdx = -1; $('rateModalTitle').textContent = 'Add Labour'; $('rateForm').reset(); $('deleteRateBtn').style.display = 'none'; $('rateModalBg').classList.add('open'); };
 window.openRateEdit = idx => {
   editRateIdx = idx; const l = labourRates[idx];
   $('rateModalTitle').textContent = `Edit Labour: ${l.name}`;
-  $('rName').value = l.name || ''; $('rTrade').value = l.trade || ''; $('rRate').value = l.rate || ''; $('rExp').value = l.exp || '';
+  $('rName').value = l.name||''; $('rTrade').value = l.trade||''; $('rRate').value = l.rate||''; $('rExp').value = l.exp||'';
   $('deleteRateBtn').style.display = 'inline-block'; $('rateModalBg').classList.add('open');
 };
-window.deleteRate = idx => {
-  if (!confirm(`Remove ${labourRates[idx].name} from the Labour Rate Table?`)) return;
-  labourRates.splice(idx, 1); saveRates(); render();
-};
+window.deleteRate = idx => { if (!confirm(`Remove ${labourRates[idx].name}?`)) return; labourRates.splice(idx,1); saveRates(); render(); };
 $('cancelRateBtn').onclick = () => $('rateModalBg').classList.remove('open');
-$('rateModalBg').onclick = e => { if (e.target === $('rateModalBg')) $('rateModalBg').classList.remove('open'); };
-$('deleteRateBtn').onclick = () => {
-  if (editRateIdx === -1 || !confirm(`Remove ${labourRates[editRateIdx].name}?`)) return;
-  labourRates.splice(editRateIdx, 1); saveRates(); $('rateModalBg').classList.remove('open'); render();
-};
+$('deleteRateBtn').onclick = () => { if (editRateIdx===-1 || !confirm(`Remove ${labourRates[editRateIdx].name}?`)) return; labourRates.splice(editRateIdx,1); saveRates(); $('rateModalBg').classList.remove('open'); render(); };
 $('rateForm').onsubmit = e => {
   e.preventDefault();
-  const item = { name:$('rName').value.trim().toUpperCase(), trade:$('rTrade').value.trim().toUpperCase(), rate:$('rRate').value.trim() || 'TBC', exp:$('rExp').value.trim().toUpperCase() || '—' };
+  const item = { name:$('rName').value.trim().toUpperCase(), trade:$('rTrade').value.trim().toUpperCase(), rate:$('rRate').value.trim()||'TBC', exp:$('rExp').value.trim().toUpperCase()||'—' };
   if (editRateIdx === -1) labourRates.push(item); else labourRates[editRateIdx] = item;
   saveRates(); $('rateModalBg').classList.remove('open'); render();
 };
 
 $('sortRateHighBtn').onclick = renderRateTable;
 
+$('exportCsvBtn').onclick = () => {
+  const list = getPayrollData();
+  const csv = [['Worker','Days Worked','Daily Rate (GBP)','Total Pay (GBP)','Dates'], ...list.map(w => [w.name,w.days,w.rate,(w.days*w.rate).toFixed(2),w.dates.join(' ')])]
+    .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+  a.download = `JOI-Payroll-${$('payStart').value||'all'}-to-${$('payEnd').value||'all'}.csv`; a.click();
+};
+
 $('saveImgBtn').onclick = async () => {
-  const btn = $('saveImgBtn'); btn.textContent = 'Saving...';
-  const canvas = await html2canvas($('captureArea'), { scale: 2, backgroundColor: '#ffffff' });
+  const btn = $('saveImgBtn'), area = $('captureArea');
+  btn.textContent = 'Saving...';
+  area.classList.add('capturing');
+  const canvas = await html2canvas(area, { scale:2, backgroundColor:'#ffffff' });
+  area.classList.remove('capturing');
   const link = document.createElement('a');
   link.download = `JOI-Daily-Labour-${curDate()}.png`;
   link.href = canvas.toDataURL('image/png'); link.click();
@@ -835,20 +774,15 @@ $('copyTextBtn').onclick = () => {
   let out = `📅 *${$('sheetDateHeader').textContent}*\n`;
   Object.entries(grouped).forEach(([site, list]) => {
     const mgr = (list[0].managers || []).join(' / ');
-    out += `\n📍 *${site}*${mgr ? ` (${mgr})` : ''}\n`;
-    list.forEach(r => { out += `• ${r.name}${r.title ? ' [' + r.title + ']' : ''}: ${r.work || '—'}\n`; });
+    out += `\n📍 *${site}*${mgr?` (${mgr})`:''}\n`;
+    list.forEach(r => { out += `• ${r.name}${r.title?' ['+r.title+']':''}: ${r.work||'—'}\n`; });
     if (list[0].note) out += `  ↳ Note: ${list[0].note}\n`;
   });
-  navigator.clipboard.writeText(out).then(() => {
-    const btn = $('copyTextBtn'); btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy Text', 1300);
-  });
+  navigator.clipboard.writeText(out).then(() => { const b = $('copyTextBtn'); b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy Text', 1300); });
 };
 
-// Default payroll range to Dec 21–26
 $('payStart').value = '2026-12-21';
 $('payEnd').value   = '2026-12-26';
-
 render();
 </script>
 </body>
