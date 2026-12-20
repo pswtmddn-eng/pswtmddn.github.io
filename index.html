@@ -1,591 +1,866 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Labour | JOI MATE</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOI MATE | JOI CONSTRUCTION LTD</title>
+  <style>
+    :root {
+      --bg-base: #0b0f14;
+      --bg-panel: #121820;
+      --bg-panel-hover: #18202b;
+      --bg-input: #0e1319;
+      --border: #232d3b;
+      --border-strong: #334155;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.12);
+      --green: #10b981;
+      --red: #ef4444;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
 
-/* Top Control Bar */
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f172a;color:#f8fafc;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:30;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.topbar-left{display:flex;align-items:center;gap:12px}
-.hub-btn{background:#1e293b;border:1px solid #334155;color:#f8fafc;text-decoration:none;padding:7px 13px;border-radius:7px;font-size:12px;font-weight:700}
-.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
-.brand-title{font-size:15px;font-weight:900;letter-spacing:.04em;text-transform:uppercase}
-.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase}
-.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.top-btn{background:#1e293b;border:1px solid #334155;color:#f8fafc;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
-.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
-.top-btn.green{background:#10b981;border-color:#10b981;color:#052e16}
-.top-btn.green:hover{background:#34d399}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
 
-/* Toolbar */
-.wrap{max-width:1320px;margin:0 auto;padding:18px 14px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.toolbar label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
-.toolbar input,.toolbar select{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:600;outline:none}
-.toolbar input:focus,.toolbar select:focus{border-color:#f59e0b}
-.hint{font-size:12px;color:#64748b;font-weight:600}
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-/* Printable / Capturable Excel Sheet */
-.sheet-scroll{overflow-x:auto;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:24px}
-.sheet-box{background:#ffffff;border:2px solid #111827;min-width:1040px}
-.sheet-date{text-align:center;font-size:24px;font-weight:900;color:#000;letter-spacing:.03em;padding:14px 10px;border-bottom:2px solid #111827;text-transform:uppercase}
+    /* Login Gate Overlay */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 100;
+    }
 
-table.excel{width:100%;border-collapse:collapse;table-layout:fixed}
-table.excel thead th{background:#ffffff;color:#000000;font-size:14px;font-weight:800;text-align:center;padding:8px 6px;border-bottom:2px solid #111827;border-right:1px solid #111827}
-table.excel thead th:last-child{border-right:none}
-table.excel tbody td{padding:5px 7px;border-bottom:1px solid #334155;border-right:1px solid #334155;font-size:12px;font-weight:600;color:#111827;vertical-align:middle;word-break:break-word}
-table.excel tbody td:last-child{border-right:none}
-table.excel tbody tr.site-top td{border-top:2px solid #111827}
+    .login-overlay.hidden {
+      display: none;
+    }
 
-.click-name{cursor:pointer;font-weight:800;color:#000;display:block;width:100%}
-.click-name:hover{text-decoration:underline}
-.click-cell{cursor:pointer}
-.click-cell:hover{filter:brightness(.95)}
-.center{text-align:center}
-.note-red{color:#dc2626;font-weight:700}
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
 
-/* Labour Rate Reference Table (Admin Section below screenshot area) */
-.rate-card{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.rate-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.rate-head h2{font-size:16px;font-weight:900;color:#0f172a;text-transform:uppercase;letter-spacing:.03em}
-.rate-head p{font-size:12px;color:#64748b}
-.sort-btns{display:flex;gap:6px;flex-wrap:wrap}
-.s-btn{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:6px 11px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
-.s-btn.active{background:#0f172a;border-color:#0f172a;color:#fbbf24}
-table.rate-tbl{width:100%;border-collapse:collapse;font-size:13px}
-table.rate-tbl th{background:#f8fafc;color:#475569;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:10px 12px;border-bottom:2px solid #cbd5e1}
-table.rate-tbl td{padding:9px 12px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
-table.rate-tbl tbody tr:hover{background:#f8fafc}
-.rate-val{font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums}
-.status-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:800}
-.status-pill.on{background:#dcfce7;color:#166534}
-.status-pill.off{background:#fef9c3;color:#854d0e}
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
 
-/* Modal */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);align-items:center;justify-content:center;padding:16px;z-index:100}
-.modal-bg.open{display:flex}
-.modal{width:100%;max-width:500px;background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:20px;color:#0f172a;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.modal h3{font-size:16px;font-weight:900;color:#0f172a;margin-bottom:4px}
-.modal-sub{font-size:12px;color:#64748b;margin-bottom:14px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;margin-bottom:4px;letter-spacing:.04em}
-.field input,.field select,.field textarea{width:100%;background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:8px 10px;border-radius:7px;font-size:13px;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#f59e0b;background:#fff}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .login-brand img {
+      height: 36px;
+      width: auto;
+      border-radius: 4px;
+      display: block;
+    }
 
-.mgr-pills{display:flex;flex-wrap:wrap;gap:6px}
-.mgr-pill{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;cursor:pointer}
-.mgr-pill.active{background:#0f172a;border-color:#0f172a;color:#fbbf24}
-.mgr-hint{font-size:11px;color:#64748b;margin-top:4px}
+    .login-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
 
-.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
-.btn{padding:8px 14px;border-radius:7px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:800;cursor:pointer}
-.btn:hover{background:#e2e8f0}
-.btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
-.btn.primary:hover{background:#fbbf24}
-.btn.danger{border-color:#fca5a5;color:#dc2626;background:#fef2f2}
-.btn.danger:hover{background:#fee2e2}
-</style>
+    .login-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .login-field {
+      margin-bottom: 1rem;
+    }
+
+    .login-field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .login-field input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.7rem 0.9rem;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .login-field input:focus {
+      border-color: var(--accent);
+    }
+
+    .login-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .login-error {
+      color: var(--red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 7px;
+      color: #0b0f14;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .login-btn:hover {
+      background: #fbbf24;
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 68px;
+      background-color: rgba(18, 24, 32, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .logo-box {
+      background: transparent;
+      padding: 0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      height: 100%;
+      width: auto;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.8rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .user-pill:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .workspace-header {
+      margin-bottom: 2.25rem;
+      padding-left: 1rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .workspace-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .workspace-header h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.4rem;
+    }
+
+    .workspace-header p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .module-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.7rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 230px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .module-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--border-strong);
+      transition: background-color 0.18s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-3px);
+      background-color: var(--bg-panel-hover);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .module-card:hover::before {
+      background-color: var(--accent);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.25rem;
+    }
+
+    .module-meta { text-align: right; }
+
+    .module-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .module-tag {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 0.16rem 0.45rem;
+      border-radius: 3px;
+      background: #1e293b;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .module-card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.55rem;
+      color: var(--text-primary);
+    }
+
+    .module-card p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* Login History Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal h3 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+    }
+
+    .log-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.4rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .log-name {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .log-time {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+    }
+
+    .log-empty {
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .m-btn {
+      background: var(--bg-panel-hover);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 0.55rem 0.95rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .m-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .m-btn.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #f87171;
+    }
+
+    .m-btn.danger:hover {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    footer {
+      padding: 1.4rem 2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: rgba(11, 15, 20, 0.9);
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0 1.2rem; }
+      .date-display { display: none; }
+      main { padding: 2rem 1.1rem; }
+      footer { flex-direction: column; gap: 0.45rem; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar-left">
-    <a class="hub-btn" href="index.html">← Hub</a>
-    <div>
-      <div class="brand-title">Daily Labour</div>
-      <div class="brand-sub">JOI MATE · MOD-07</div>
-    </div>
-  </div>
-  <div class="topbar-right">
-    <button class="top-btn" id="addRowBtn" type="button">+ Add Worker</button>
-    <button class="top-btn" id="copyTextBtn" type="button">Copy Text</button>
-    <button class="top-btn green" id="saveImgBtn" type="button">📸 Save as Image (PNG)</button>
-  </div>
-</header>
+  <!-- Login Overlay -->
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-box" id="loginForm">
+      <div class="login-brand">
+        <img src="./logo.jpg" alt="JOI Construction Logo">
+        <div>
+          <div class="login-title">JOI MATE</div>
+          <div class="login-sub">Staff Access Required</div>
+        </div>
+      </div>
 
-<div class="wrap">
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <label for="planDate">Date</label>
-      <input type="date" id="planDate" value="2026-12-18">
-      <select id="filterSite"><option value="ALL">All Sites</option></select>
-    </div>
-    <div class="toolbar-left">
-      <span class="hint">💡 이름·작업·노트 칸을 클릭해 수정하세요. (하단 임금표는 캡쳐 제외)</span>
-      <button class="btn" id="resetBtn" type="button" style="padding:5px 10px;font-size:11px;">Reset Sample</button>
-    </div>
-  </div>
+      <div class="login-field">
+        <label for="loginName">Name</label>
+        <input type="text" id="loginName" placeholder="Enter your name" required autocomplete="off">
+        <div class="login-hint">Authorized: Park, Mal, Young, Bomi, Jungbo</div>
+      </div>
 
-  <!-- Capturable Excel Sheet -->
-  <div class="sheet-scroll">
-    <div class="sheet-box" id="captureArea">
-      <div class="sheet-date" id="sheetDateHeader">18. DECEMBER.2026</div>
-      <table class="excel">
-        <colgroup>
-          <col style="width:90px">
-          <col style="width:140px">
-          <col style="width:52px">
-          <col style="width:230px">
-          <col style="width:270px">
-          <col style="width:110px">
-          <col style="width:210px">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Name</th>
-            <th>Title</th>
-            <th id="dayHeader">FRIDAY</th>
-            <th>Work description</th>
-            <th>Manager</th>
-            <th>Material / Note</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </div>
+      <div class="login-field">
+        <label for="loginCode">Passcode</label>
+        <input type="password" id="loginCode" inputmode="numeric" placeholder="Enter passcode" required>
+      </div>
 
-  <!-- Admin Labour Rate & Payroll Reference Table -->
-  <div class="rate-card">
-    <div class="rate-head">
-      <div>
-        <h2>Labour Rate Table (Admin Only)</h2>
-        <p>주간 임금 정산 시 참고용 직종·일당·경력 기준표입니다. (위 PNG 캡쳐에는 포함되지 않습니다)</p>
-      </div>
-      <div class="sort-btns">
-        <button type="button" class="s-btn active" data-sort="name">Sort: Name</button>
-        <button type="button" class="s-btn" data-sort="rate_desc">Sort: Rate (High)</button>
-        <button type="button" class="s-btn" data-sort="rate_asc">Sort: Rate (Low)</button>
-        <button type="button" class="s-btn" data-sort="status">Sort: Today Status</button>
-      </div>
-    </div>
-    <div style="overflow-x:auto;">
-      <table class="rate-tbl">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Trade / Skill</th>
-            <th>Daily Rate (£)</th>
-            <th>Experience</th>
-            <th>Today Status</th>
-          </tr>
-        </thead>
-        <tbody id="rateBody"></tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<!-- Edit Worker Modal -->
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3 id="modalTitle">Edit Allocation</h3>
-    <div class="modal-sub">수정 후 Save를 누르면 표에 바로 반영됩니다.</div>
-    <form id="rowForm">
-      <div class="grid-2">
-        <div class="field">
-          <label for="fTime">Time</label>
-          <input type="text" id="fTime" placeholder="e.g. 8 AM">
-        </div>
-        <div class="field">
-          <label for="fTitle">Title</label>
-          <select id="fTitle">
-            <option value="">(None)</option>
-            <option value="组长">组长</option>
-          </select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label for="fName">Name (Select or Type)</label>
-          <input type="text" id="fName" required list="workerList" placeholder="Select worker">
-          <datalist id="workerList"></datalist>
-        </div>
-        <div class="field">
-          <label for="fGroup">Color Group</label>
-          <select id="fGroup">
-            <option value="purple">Purple (Albemarle)</option>
-            <option value="orange">Orange (Cleveland)</option>
-            <option value="yellow">Yellow (Timber / Team)</option>
-            <option value="blue">Blue (Subcontractor)</option>
-            <option value="white">White (OFF Sites)</option>
-            <option value="off_yellow">Bright Yellow (OFF Workers)</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label for="fSite">Site Address</label>
-        <input type="text" id="fSite" required list="siteList" placeholder="Select or type site address">
-        <datalist id="siteList"></datalist>
-      </div>
-      <div class="field">
-        <label for="fWork">Work description</label>
-        <textarea id="fWork" rows="2" placeholder="Work to be done"></textarea>
-      </div>
-      <div class="field">
-        <label>Manager (Select up to 2)</label>
-        <div class="mgr-pills" id="mgrPills"></div>
-        <div class="mgr-hint" id="mgrCount">Selected: 0 / 2</div>
-      </div>
-      <div class="field">
-        <label for="fNote">Material / Note</label>
-        <input type="text" id="fNote" placeholder="e.g. FLEX TILE ADHESIVE (FAST)">
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn danger" id="deleteBtn">Delete</button>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="btn" id="cancelBtn">Cancel</button>
-          <button type="submit" class="btn primary">Save</button>
-        </div>
-      </div>
+      <div class="login-error" id="loginError"></div>
+      <button type="submit" class="login-btn">ENTER JOI MATE</button>
     </form>
   </div>
-</div>
 
-<script>
-const STORE_KEY = 'joi_mate_daily_excel_v3';
-const MANAGERS = ['MAL', 'YOUNG', 'JINO', 'JUNGBO', 'PARK'];
+  <!-- Login History Modal -->
+  <div class="modal-bg" id="logModalBg">
+    <div class="modal">
+      <h3>Login History</h3>
+      <div class="modal-sub">Recent staff sign-ins on this browser</div>
+      <div class="log-list" id="logList"></div>
+      <div class="modal-actions">
+        <button type="button" class="m-btn danger" id="logoutBtn">Switch User / Log Out</button>
+        <button type="button" class="m-btn" id="closeLogBtn">Close</button>
+      </div>
+    </div>
+  </div>
 
-const LABOUR_RATES = [
-  { name:'JAY', trade:'CARPENTER', rate:'250.00', rateNum:250, exp:'20 YEARS' },
-  { name:'KIM', trade:'PAINTER', rate:'160.00', rateNum:160, exp:'20 YEARS' },
-  { name:'ADI', trade:'BRICK / SKIMMING / STEEL / TILE', rate:'175.00', rateNum:175, exp:'15 YEARS' },
-  { name:'MING', trade:'ELECTRIC / PLUMBING / CARPENTRY / FINISHING / STEEL', rate:'170.00', rateNum:170, exp:'12 YEARS' },
-  { name:'SSOON', trade:'BRICK / SKIMMING / STEEL / TILE', rate:'190.00', rateNum:190, exp:'20 YEARS' },
-  { name:'WE', trade:'BRICK / SKIMMING', rate:'170.00', rateNum:170, exp:'20 YEARS' },
-  { name:'WANG', trade:'SIMPLE PLUMBING / ELECTRIC / BASIC-MID CARPENTRY', rate:'130.00', rateNum:130, exp:'4 YEARS' },
-  { name:'LIN', trade:'LABOUR', rate:'80.00', rateNum:80, exp:'1 MONTH' },
-  { name:'ZHANG', trade:'LABOUR', rate:'100.00', rateNum:100, exp:'3 YEARS' },
-  { name:'NAM', trade:'PLUMBER', rate:'160.00', rateNum:160, exp:'20 YEARS' },
-  { name:'XING HUA(ADI BRO)', trade:'LABOUR', rate:'95.00', rateNum:95, exp:'4 YEARS' },
-  { name:'JI HUI', trade:'LABOUR', rate:'100.00', rateNum:100, exp:'4 YEARS' },
-  { name:'XIAO TING (BRICK)', trade:'BRICK / SKIMMING / STEEL', rate:'160.00', rateNum:160, exp:'15 YEARS' },
-  { name:'YUBO', trade:'TILE', rate:'100~110', rateNum:105, exp:'1 YEAR' },
-  { name:'CHEN', trade:'LABOUR', rate:'TBC', rateNum:0, exp:'—' }
-];
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">
+        <img src="./logo.jpg" alt="JOI Construction Logo">
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">JOI MATE</span>
+        <span class="brand-sub">JOI CONSTRUCTION LTD</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="date-display" id="currentDate"></span>
+      <button class="user-pill" id="userPill" title="View login history or switch user">
+        <span class="status-dot"></span>
+        <span id="userGreeting">Hi, User</span>
+      </button>
+    </div>
+  </header>
 
-const COLOR_MAP = {
-  purple: '#ddd6fe',
-  orange: '#f5b873',
-  yellow: '#fef08a',
-  blue:   '#93b4f5',
-  white:  '#ffffff',
-  off_yellow: '#ffff00'
-};
+  <main>
+    <section class="workspace-header">
+      <div class="workspace-kicker">Your Daily Site &amp; Admin Mate</div>
+      <h1>JOI MATE Workspace</h1>
+      <p>Tools, supplier pricing, job prep, quantity takeoff, and site schedules in one place.</p>
+    </section>
 
-const DEFAULT_ROWS = [
-  { time:'8 AM', name:'Electric Hun', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'Electric Work (Ceiling light, Socket, Switch)', managers:['JUNGBO'], note:'FLEX TILE ADHESIVE (FAST)', color:'purple' },
-  { time:'8 AM', name:'NAM', title:'组长', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'BATHROOM 2ND FIX PLUMBING', managers:['JUNGBO'], note:'FLEX TILE ADHESIVE (FAST)', color:'purple' },
-  { time:'8 AM', name:'MING', title:'', site:'37 ALBEMARLE GARDENS, KT3 5BB', work:'UTILITY - ELECTRIC WORK, MOVE UFH WIRE / 2ND FIX PLUMBING / SKIRTING', managers:['JUNGBO'], note:'FLEX TILE ADHESIVE (FAST)', color:'purple' },
+    <div class="module-grid">
+      <a href="./site-tool-tracker.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧰</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-01</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>SITE TOOL TRACKER</h2>
+          <p>Track equipment quantities across all active sites and vans with quick tap updates and CSV export.</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Tracker</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-  { time:'8 AM', name:'SSOON', title:'组长', site:'38 Cleveland Rd, London W13 8AR', work:'MANAGE WORKS', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'ADI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'WE', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'XIAO TING (BRICK)', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'LINTEL INSTALLATION', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'JI HUI', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'ZHANG', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'CHEN', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'YUBO', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'BLOCK & BEAM WORK', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'orange' },
-  { time:'8 AM', name:'JAY', title:'组长', site:'38 Cleveland Rd, London W13 8AR', work:'JOIST & MANAGE TIMBER WORKS', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'yellow' },
-  { time:'8 AM', name:'WANG', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'JOIST', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'yellow' },
-  { time:'8 AM', name:'LIN', title:'', site:'38 Cleveland Rd, London W13 8AR', work:'HELP JOIST', managers:['MAL','PARK'], note:'GLAZING SURVEY', color:'yellow' },
+      <a href="./product-checking.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">💷</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-02</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>COMPARING PRICE</h2>
+          <p>Compare product pricing across Lawsons, MGN, Screwfix, and Toolstation side by side.</p>
+        </div>
+        <div class="card-footer">
+          <span>Compare Prices</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-  { time:'', name:'SUBCONTRACTOR', title:'', site:'11 Bemish Rd, SW15 1DG', work:'STRIP OUT', managers:['YOUNG'], note:'Young Choi to take some photos', color:'blue' },
-  { time:'', name:'SUBCONTRACTOR', title:'', site:'49 Elmfield Road, SW17', work:'BATHROOM TILING / KITCHEN TILING', managers:['YOUNG'], note:'Young Choi to get info of the installation of AC', color:'blue' },
-  { time:'', name:'SUBCONTRACTOR', title:'', site:'58 The Mall, N14 6LL', work:'OFF', managers:['MAL'], note:'', color:'blue' },
-  { time:'', name:'SUBCONTRACTOR', title:'', site:'16 ENMORE ROAD, SW15 6LL', work:'OFF', managers:['JUNGBO'], note:'', color:'blue' },
+      <a href="./job-prep.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🛠️</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-03</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>JOB PREP</h2>
+          <p>Task-by-task checklists for power tools, hand tools, and materials before heading to site.</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Checklist</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-  { time:'', name:'OFF', title:'', site:'25 DICKERAGE ROAD', work:'OFF', managers:[], note:'', color:'white' },
-  { time:'', name:'OFF', title:'', site:'37 THE DOWNS, SW20 8HG', work:'OFF', managers:[], note:'', color:'white' },
-  { time:'', name:'OFF', title:'', site:'177 London Road, KT2 6PA', work:'OFF', managers:[], note:'', color:'white' },
-  { time:'', name:'OFF', title:'', site:'51 LOFTUS ROAD, W12 7EH', work:'OFF', managers:[], note:'', color:'white' },
-  { time:'', name:'OFF', title:'', site:'70 Meadowcourt Road, SE3 9DP', work:'OFF', managers:[], note:'', color:'white' }
-];
+      <a href="./qty-check.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📐</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-04</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>QTY CHECK</h2>
+          <p>Calculate required materials by area for timber, cement &amp; ballast, sand, tile, and plasterboard works.</p>
+        </div>
+        <div class="card-footer">
+          <span>View Module</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-let rows = [];
-try {
-  const saved = JSON.parse(localStorage.getItem(STORE_KEY));
-  rows = Array.isArray(saved) && saved.length ? saved : structuredClone(DEFAULT_ROWS);
-} catch {
-  rows = structuredClone(DEFAULT_ROWS);
-}
+      <a href="./order-list.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📋</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-05</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>ORDER LIST GENERATOR</h2>
+          <p>Collect items and copy clean, ready-to-send order lists for WhatsApp or email to suppliers.</p>
+        </div>
+        <div class="card-footer">
+          <span>Build Order</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-let editIdx = -1;
-let selectedManagers = [];
-let rateSort = 'name';
+      <a href="./site-book.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📍</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-06</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>SITE ADDRESS BOOK</h2>
+          <p>Quick reference for active site addresses, postcodes, key safe codes, parking, and delivery notes.</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Book</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-const $ = id => document.getElementById(id);
-const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(rows));
+      <a href="./daily-labour.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">👷</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-07</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>DAILY LABOUR</h2>
+          <p>Update daily site allocations, click worker profiles, and copy clean Excel-style plans for WhatsApp.</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Daily Plan</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
 
-function populateDatalists() {
-  const names = [...LABOUR_RATES.map(l => l.name), 'Electric Hun', 'SUBCONTRACTOR', 'OFF'];
-  $('workerList').innerHTML = names.map(n => `<option value="${n}">`).join('');
-  const sites = [...new Set(rows.map(r => r.site).filter(Boolean))];
-  const cur = $('filterSite').value;
-  $('filterSite').innerHTML = '<option value="ALL">All Sites</option>' + sites.map(s => `<option value="${s}">${s}</option>`).join('');
-  if (sites.includes(cur)) $('filterSite').value = cur;
-  $('siteList').innerHTML = sites.map(s => `<option value="${s}">`).join('');
-}
+      <a href="./weekly-schedule.html" class="module-card">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📅</div>
+            <div class="module-meta">
+              <span class="module-code">MOD-08</span>
+              <span class="module-tag">Active</span>
+            </div>
+          </div>
+          <h2>WEEKLY SCHEDULE</h2>
+          <p>Plan Mon–Sat work, labour, weather, and materials by site with quick chat export.</p>
+        </div>
+        <div class="card-footer">
+          <span>Open Schedule</span>
+          <span>&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </main>
 
-function updateDateHeaders() {
-  const v = $('planDate').value;
-  if (!v) return;
-  const d = new Date(v + 'T12:00:00');
-  const day = d.toLocaleDateString('en-GB', { day:'2-digit' });
-  const month = d.toLocaleDateString('en-GB', { month:'long' }).toUpperCase();
-  const year = d.getFullYear();
-  const weekday = d.toLocaleDateString('en-GB', { weekday:'long' }).toUpperCase();
-  $('sheetDateHeader').textContent = `${day}. ${month}.${year}`;
-  $('dayHeader').textContent = weekday;
-}
+  <footer>
+    <span>&copy; 2026 JOI CONSTRUCTION LTD</span>
+    <span>JOI MATE &middot; Internal Operations Hub</span>
+  </footer>
 
-function renderManagerPills() {
-  $('mgrPills').innerHTML = MANAGERS.map(m => `
-    <button type="button" class="mgr-pill ${selectedManagers.includes(m) ? 'active' : ''}" data-m="${m}">${m}</button>
-  `).join('');
-  $('mgrCount').textContent = `Selected: ${selectedManagers.length} / 2 ${selectedManagers.length ? '(' + selectedManagers.join(' / ') + ')' : ''}`;
+  <script>
+    const PASSCODE = '0131';
+    const ALLOWED_USERS = ['Park', 'Mal', 'Young', 'Bomi', 'Jungbo'];
+    const USER_KEY = 'joi_mate_user_name';
+    const LOG_KEY = 'joi_mate_login_logs';
 
-  document.querySelectorAll('.mgr-pill').forEach(btn => {
-    btn.onclick = () => {
-      const m = btn.dataset.m;
-      if (selectedManagers.includes(m)) selectedManagers = selectedManagers.filter(x => x !== m);
-      else {
-        if (selectedManagers.length >= 2) { alert('Manager는 최대 2명까지 선택할 수 있습니다.'); return; }
-        selectedManagers.push(m);
-      }
-      renderManagerPills();
-    };
-  });
-}
+    const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
+    document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', options).toUpperCase();
 
-function getActiveWorkerNames() {
-  return new Set(
-    rows
-      .filter(r => r.site.toUpperCase() !== 'OFF' && r.work.toUpperCase() !== 'OFF' && r.name.toUpperCase() !== 'OFF')
-      .map(r => r.name.trim().toUpperCase())
-  );
-}
+    const overlay = document.getElementById('loginOverlay');
+    const greeting = document.getElementById('userGreeting');
+    const errorEl = document.getElementById('loginError');
+    const logModalBg = document.getElementById('logModalBg');
+    const logList = document.getElementById('logList');
 
-function renderRateTable() {
-  const activeSet = getActiveWorkerNames();
-  const list = LABOUR_RATES.map(l => ({
-    ...l,
-    isOn: activeSet.has(l.name.toUpperCase())
-  }));
-
-  list.sort((a, b) => {
-    if (rateSort === 'rate_desc') return b.rateNum - a.rateNum;
-    if (rateSort === 'rate_asc') return a.rateNum - b.rateNum;
-    if (rateSort === 'status') return (b.isOn ? 1 : 0) - (a.isOn ? 1 : 0);
-    return a.name.localeCompare(b.name);
-  });
-
-  $('rateBody').innerHTML = list.map(l => `
-    <tr>
-      <td style="font-weight:800;color:#0f172a;">${l.name}</td>
-      <td style="font-size:12px;color:#475569;">${l.trade}</td>
-      <td class="rate-val">${l.rate === 'TBC' ? '<span style="color:#94a3b8;">TBC</span>' : '£' + l.rate}</td>
-      <td style="font-size:12px;color:#64748b;">${l.exp}</td>
-      <td><span class="status-pill ${l.isOn ? 'on' : 'off'}">${l.isOn ? 'ON SITE' : 'OFF'}</span></td>
-    </tr>
-  `).join('');
-}
-
-function render() {
-  updateDateHeaders();
-  populateDatalists();
-
-  const filter = $('filterSite').value;
-  const visible = rows.map((r, i) => ({ ...r, idx: i })).filter(r => filter === 'ALL' || r.site === filter);
-
-  const groups = [];
-  visible.forEach(r => {
-    const last = groups[groups.length - 1];
-    if (last && last.site === r.site) last.items.push(r);
-    else groups.push({ site: r.site, items: [r] });
-  });
-
-  let html = '';
-  groups.forEach(g => {
-    const span = g.items.length;
-    const first = g.items[0];
-    const mgrText = (first.managers || []).join(' / ');
-    const noteText = first.note || '';
-    const isWhite = first.color === 'white';
-    const mergeBg = COLOR_MAP[first.color] || '#ffffff';
-
-    g.items.forEach((r, idx) => {
-      const bg = COLOR_MAP[r.color] || '#ffffff';
-      const isOffText = r.name.toUpperCase() === 'OFF' || r.work.toUpperCase() === 'OFF';
-      const textStyle = isWhite && isOffText ? 'color:#b91c1c;font-weight:700;' : '';
-
-      html += `<tr class="${idx === 0 ? 'site-top' : ''}">`;
-      if (idx === 0) html += `<td rowspan="${span}" class="center click-cell" style="background:${mergeBg};" onclick="openEdit(${first.idx})">${first.time || ''}</td>`;
-      html += `<td style="background:${bg};${textStyle}"><span class="click-name" onclick="openEdit(${r.idx})">${r.name}</span></td>`;
-      html += `<td class="center" style="background:${bg};color:#b91c1c;font-weight:800;">${r.title || ''}</td>`;
-      html += `<td class="click-cell" style="background:${bg};${textStyle}" onclick="openEdit(${r.idx})">${r.site}</td>`;
-      html += `<td class="click-cell" style="background:${bg};${textStyle}" onclick="openEdit(${r.idx})">${r.work || ''}</td>`;
-      if (idx === 0) html += `<td rowspan="${span}" class="center click-cell" style="background:${mergeBg};font-weight:800;" onclick="openEdit(${first.idx})">${mgrText}</td>`;
-      if (idx === 0) html += `<td rowspan="${span}" class="click-cell note-red" style="background:${isWhite||first.color==='off_yellow'?mergeBg:'#ffffff'};" onclick="openEdit(${first.idx})">${noteText}</td>`;
-      html += `</tr>`;
-    });
-  });
-
-  // Auto-append OFF workers (from LABOUR_RATES who are not currently assigned) in bright yellow
-  if (filter === 'ALL') {
-    const activeSet = getActiveWorkerNames();
-    const offWorkers = LABOUR_RATES.filter(l => !activeSet.has(l.name.toUpperCase()));
-    offWorkers.forEach((w, idx) => {
-      html += `<tr class="${idx === 0 ? 'site-top' : ''}" style="background:#ffff00;">
-        <td></td>
-        <td style="font-weight:800;">${w.name}</td>
-        <td></td>
-        <td style="font-weight:800;color:#b91c1c;">OFF</td>
-        <td></td><td></td><td></td>
-      </tr>`;
-    });
-  }
-
-  $('tbody').innerHTML = html;
-  renderRateTable();
-}
-
-window.openEdit = idx => {
-  editIdx = idx;
-  const r = rows[idx];
-  $('modalTitle').textContent = `Edit: ${r.name}`;
-  $('fTime').value = r.time || '';
-  $('fTitle').value = r.title || '';
-  $('fName').value = r.name || '';
-  $('fGroup').value = r.color || 'purple';
-  $('fSite').value = r.site || '';
-  $('fWork').value = r.work || '';
-  $('fNote').value = r.note || '';
-  selectedManagers = Array.isArray(r.managers) ? [...r.managers].slice(0, 2) : [];
-  $('deleteBtn').style.display = 'inline-block';
-  renderManagerPills();
-  $('modalBg').classList.add('open');
-};
-
-$('addRowBtn').onclick = () => {
-  editIdx = -1;
-  $('modalTitle').textContent = 'Add Worker Allocation';
-  $('rowForm').reset();
-  $('fGroup').value = 'purple';
-  selectedManagers = [];
-  $('deleteBtn').style.display = 'none';
-  renderManagerPills();
-  $('modalBg').classList.add('open');
-};
-
-$('cancelBtn').onclick = () => $('modalBg').classList.remove('open');
-$('modalBg').onclick = e => { if (e.target === $('modalBg')) $('modalBg').classList.remove('open'); };
-
-$('deleteBtn').onclick = () => {
-  if (editIdx === -1) return;
-  if (!confirm(`Delete ${rows[editIdx].name}?`)) return;
-  rows.splice(editIdx, 1);
-  save();
-  $('modalBg').classList.remove('open');
-  render();
-};
-
-$('rowForm').onsubmit = e => {
-  e.preventDefault();
-  const site = $('fSite').value.trim();
-  const item = {
-    time: $('fTime').value.trim(),
-    title: $('fTitle').value,
-    name: $('fName').value.trim(),
-    color: $('fGroup').value,
-    site,
-    work: $('fWork').value.trim(),
-    managers: [...selectedManagers],
-    note: $('fNote').value.trim()
-  };
-
-  if (editIdx === -1) {
-    const sameIdx = rows.findLastIndex(r => r.site === site);
-    if (sameIdx !== -1) rows.splice(sameIdx + 1, 0, item);
-    else rows.push(item);
-  } else {
-    rows[editIdx] = item;
-  }
-
-  rows.forEach(r => {
-    if (r.site === site) {
-      r.managers = [...item.managers];
-      if (item.note !== undefined) r.note = item.note;
-      if (item.time) r.time = item.time;
+    function findAllowedUser(rawName) {
+      const target = rawName.trim().toLowerCase();
+      return ALLOWED_USERS.find(u => u.toLowerCase() === target) || null;
     }
-  });
 
-  save();
-  $('modalBg').classList.remove('open');
-  render();
-};
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
 
-document.querySelectorAll('.s-btn').forEach(btn => {
-  btn.onclick = () => {
-    rateSort = btn.dataset.sort;
-    document.querySelectorAll('.s-btn').forEach(b => b.classList.toggle('active', b === btn));
-    renderRateTable();
-  };
-});
+    function addLog(name) {
+      const logs = getLogs();
+      const timeStr = new Date().toLocaleString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      logs.unshift({ name, time: timeStr });
+      localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+    }
 
-$('planDate').onchange = render;
-$('filterSite').onchange = render;
+    function renderLogs() {
+      const logs = getLogs();
+      logList.innerHTML = logs.length
+        ? logs.map(l => `<div class="log-row"><span class="log-name">${l.name}</span><span class="log-time">${l.time}</span></div>`).join('')
+        : '<div class="log-empty">No login history yet.</div>';
+    }
 
-$('resetBtn').onclick = () => {
-  if (!confirm('Reset to sample 18 Dec layout?')) return;
-  rows = structuredClone(DEFAULT_ROWS);
-  save();
-  render();
-};
+    function applyAuth() {
+      const savedName = localStorage.getItem(USER_KEY);
+      if (savedName && findAllowedUser(savedName)) {
+        greeting.textContent = `Hi, ${savedName}`;
+        overlay.classList.add('hidden');
+      } else {
+        localStorage.removeItem(USER_KEY);
+        overlay.classList.remove('hidden');
+      }
+    }
 
-$('saveImgBtn').onclick = async () => {
-  const btn = $('saveImgBtn');
-  btn.textContent = 'Saving...';
-  const canvas = await html2canvas($('captureArea'), { scale: 2, backgroundColor: '#ffffff' });
-  const link = document.createElement('a');
-  link.download = `JOI-Daily-Labour-${$('planDate').value || 'plan'}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
-  btn.textContent = '📸 Save as Image (PNG)';
-};
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawName = document.getElementById('loginName').value;
+      const code = document.getElementById('loginCode').value.trim();
 
-$('copyTextBtn').onclick = () => {
-  const dateHeader = $('sheetDateHeader').textContent;
-  const grouped = {};
-  rows.forEach(r => {
-    if (!grouped[r.site]) grouped[r.site] = [];
-    grouped[r.site].push(r);
-  });
-  let out = `📅 *${dateHeader}*\n`;
-  Object.entries(grouped).forEach(([site, list]) => {
-    const mgr = (list[0].managers || []).join(' / ');
-    out += `\n📍 *${site}*${mgr ? ` (${mgr})` : ''}\n`;
-    list.forEach(r => {
-      out += `• ${r.name}${r.title ? ' [' + r.title + ']' : ''}: ${r.work || '—'}\n`;
+      const matchedUser = findAllowedUser(rawName);
+      if (!matchedUser) {
+        errorEl.textContent = 'Unauthorized name. Allowed: Park, Mal, Young, Bomi, Jungbo.';
+        return;
+      }
+      if (code !== PASSCODE) {
+        errorEl.textContent = 'Incorrect passcode. Please try again.';
+        document.getElementById('loginCode').value = '';
+        return;
+      }
+
+      errorEl.textContent = '';
+      localStorage.setItem(USER_KEY, matchedUser);
+      addLog(matchedUser);
+      applyAuth();
     });
-    if (list[0].note) out += `  ↳ Note: ${list[0].note}\n`;
-  });
-  navigator.clipboard.writeText(out).then(() => {
-    const btn = $('copyTextBtn');
-    btn.textContent = 'Copied!';
-    setTimeout(() => btn.textContent = 'Copy Text', 1300);
-  });
-};
 
-render();
-</script>
+    document.getElementById('userPill').addEventListener('click', () => {
+      renderLogs();
+      logModalBg.classList.add('open');
+    });
+
+    document.getElementById('closeLogBtn').addEventListener('click', () => {
+      logModalBg.classList.remove('open');
+    });
+
+    logModalBg.addEventListener('click', (e) => {
+      if (e.target === logModalBg) logModalBg.classList.remove('open');
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      logModalBg.classList.remove('open');
+      localStorage.removeItem(USER_KEY);
+      document.getElementById('loginForm').reset();
+      applyAuth();
+    });
+
+    applyAuth();
+  </script>
+
 </body>
 </html>
