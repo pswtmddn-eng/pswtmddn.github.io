@@ -30,6 +30,8 @@ body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
 .toolbar input,.toolbar select{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:600;outline:none}
 .saved-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfce7;color:#166534}
 .saved-badge.empty{background:#fef9c3;color:#854d0e}
+.saved-badge.syncing{background:#dbeafe;color:#1e40af}
+.saved-badge.err{background:#fee2e2;color:#991b1b}
 
 /* Saved Dates Strip */
 .saved-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -162,6 +164,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
       <label for="planDate">Date</label>
       <input type="date" id="planDate" value="2026-12-21">
       <span class="saved-badge" id="savedBadge">Saved</span>
+      <span class="saved-badge syncing" id="cloudBadge">☁ Loading...</span>
       <button class="btn primary" id="copyPrevBtn" type="button" style="padding:6px 10px;font-size:11px;">Copy from Previous Day</button>
       <select id="filterSite"><option value="ALL">All Sites</option></select>
     </div>
@@ -360,7 +363,7 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
 </div>
 
 <script>
-  const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec'; 
+const API_URL     = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
 const HISTORY_KEY = 'joi_mate_daily_history_v2';
 const RATE_KEY    = 'joi_mate_labour_rates_v2';
 const OFF_KEY     = 'joi_mate_daily_off_v1';
@@ -442,10 +445,82 @@ let activeMgrSite = '';
 let selectedManagers = [];
 let editRateIdx = -1;
 let colorTargetIdx = -1;
+let syncTimer = null;
 
-const saveHistory = () => { historyMap[curDate()] = structuredClone(rows); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); };
-const saveOffExtras = () => localStorage.setItem(OFF_KEY, JSON.stringify(offExtrasMap));
-const saveRates = () => localStorage.setItem(RATE_KEY, JSON.stringify(labourRates));
+function setCloudStatus(text, cls) {
+  const el = $('cloudBadge');
+  el.textContent = text;
+  el.className = 'saved-badge' + (cls ? ' ' + cls : '');
+}
+
+function pushToSheet() {
+  if (!API_URL) return;
+  setCloudStatus('☁ Syncing...', 'syncing');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ historyMap, offExtrasMap, labourRates })
+    })
+    .then(res => res.json())
+    .then(json => {
+      if (json && json.ok) setCloudStatus('☁ Synced', '');
+      else setCloudStatus('☁ Sync Error', 'err');
+    })
+    .catch(() => setCloudStatus('☁ Offline', 'err'));
+  }, 600);
+}
+
+async function pullFromSheet() {
+  if (!API_URL) return;
+  setCloudStatus('☁ Loading...', 'syncing');
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+    if (!json || !json.ok || !json.data) {
+      setCloudStatus('☁ Ready', '');
+      return;
+    }
+    let updated = false;
+    if (json.data.historyMap && Object.keys(json.data.historyMap).length) {
+      historyMap = json.data.historyMap;
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+      updated = true;
+    }
+    if (json.data.offExtrasMap) {
+      offExtrasMap = json.data.offExtrasMap;
+      localStorage.setItem(OFF_KEY, JSON.stringify(offExtrasMap));
+      updated = true;
+    }
+    if (Array.isArray(json.data.labourRates) && json.data.labourRates.length) {
+      labourRates = json.data.labourRates;
+      localStorage.setItem(RATE_KEY, JSON.stringify(labourRates));
+      updated = true;
+    }
+    if (updated) {
+      rows = structuredClone(historyMap[curDate()] || []);
+      render();
+    }
+    setCloudStatus('☁ Synced', '');
+  } catch {
+    setCloudStatus('☁ Offline', 'err');
+  }
+}
+
+const saveHistory = () => {
+  historyMap[curDate()] = structuredClone(rows);
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+  pushToSheet();
+};
+const saveOffExtras = () => {
+  localStorage.setItem(OFF_KEY, JSON.stringify(offExtrasMap));
+  pushToSheet();
+};
+const saveRates = () => {
+  localStorage.setItem(RATE_KEY, JSON.stringify(labourRates));
+  pushToSheet();
+};
 
 $('sTime').innerHTML = TIME_OPTS.map(t => `<option value="${t}" ${t==='8 AM'?'selected':''}>${t||'—'}</option>`).join('');
 
@@ -483,7 +558,6 @@ function getSiteOrder() {
   return seen;
 }
 
-// Pick a colour NOT currently used by any other active site
 function pickUniqueActiveColor(excludeSite) {
   const used = new Set();
   rows.forEach(r => {
@@ -529,7 +603,6 @@ function getFirstUnassignedWorker() {
   return free ? free.name : (labourRates[0]?.name || 'LIN');
 }
 
-// Inline updates
 window.updateRow = (idx, field, val) => {
   const r = rows[idx];
   const site = r.site;
@@ -545,7 +618,6 @@ window.updateRow = (idx, field, val) => {
     } else {
       if ((r.work || '').trim().toUpperCase() === 'OFF') r.work = '';
       if (!r.time) r.time = '8 AM';
-      // If site was OFF (white), give all rows of this site a UNIQUE unused colour
       if (rows.some(item => item.site === site && item.color === 'white')) {
         const newColor = pickUniqueActiveColor(site);
         rows.forEach(item => { if (item.site === site && item.color === 'white') item.color = newColor; });
@@ -567,7 +639,6 @@ window.updateSiteField = (site, field, val) => {
   saveHistory();
 };
 
-// Move entire site block up or down
 window.moveSite = (site, dir) => {
   const order = getSiteOrder();
   const i = order.indexOf(site);
@@ -581,7 +652,6 @@ window.moveSite = (site, dir) => {
   render();
 };
 
-// + button on site
 window.addRowToSite = site => {
   const siteIdxs = rows.map((r, i) => ({ r, i })).filter(x => x.r.site === site);
   const allOff = siteIdxs.length > 0 && siteIdxs.every(x => isRowOff(x.r));
@@ -620,7 +690,6 @@ window.delRow = idx => {
   render();
 };
 
-// Individual Row Colour Picker Modal
 window.openColorModal = idx => {
   colorTargetIdx = idx;
   const r = rows[idx];
@@ -650,7 +719,6 @@ $('applyAllSiteColorBtn').onclick = () => {
 $('cancelColorBtn').onclick = () => $('colorModalBg').classList.remove('open');
 $('colorModalBg').onclick = e => { if (e.target === $('colorModalBg')) $('colorModalBg').classList.remove('open'); };
 
-// Yellow OFF section controls
 window.addOffRow = () => {
   if (!offExtrasMap[curDate()]) offExtrasMap[curDate()] = [];
   offExtrasMap[curDate()].push(labourRates[0]?.name || 'KIM');
@@ -660,7 +728,6 @@ window.addOffRow = () => {
 window.updateOffExtra = (eIdx, val) => { offExtrasMap[curDate()][eIdx] = val; saveOffExtras(); };
 window.delOffExtra = eIdx => { offExtrasMap[curDate()].splice(eIdx, 1); saveOffExtras(); render(); };
 
-// Manager picker modal
 window.openMgrModal = site => {
   activeMgrSite = site;
   const sample = rows.find(r => r.site === site);
@@ -852,7 +919,6 @@ function render() {
     });
   });
 
-  // Editable Yellow OFF Section
   if (filter === 'ALL') {
     const activeSet = getActiveWorkerNames();
     const autoOff = labourRates.filter(l => !activeSet.has(l.name.toUpperCase())).map(l => l.name);
@@ -989,6 +1055,7 @@ $('copyTextBtn').onclick = () => {
 $('payStart').value = '2026-12-21';
 $('payEnd').value   = '2026-12-26';
 render();
+pullFromSheet();
 </script>
 </body>
 </html>
