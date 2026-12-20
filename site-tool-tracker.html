@@ -78,7 +78,18 @@
     .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
     .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
 
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+    .cloud-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.35rem 0.7rem;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
+    .cloud-badge.err { background: #fee2e2; color: #991b1b; }
 
     .btn {
       padding: 0.5rem 0.85rem;
@@ -459,6 +470,7 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
       <button class="btn" id="openAddBtn">+ Add Tool</button>
       <button class="btn" id="resetBtn">Reset</button>
       <button class="btn btn-primary" id="exportBtn">Export CSV</button>
@@ -540,12 +552,13 @@
   </div>
 
   <footer>
-    Changes are saved automatically in this browser. Use <strong>Export CSV</strong> to download the updated sheet.
+    Changes sync automatically with Google Sheets across all devices. Use <strong>Export CSV</strong> to download a backup sheet.
   </footer>
 
   <button class="scroll-top-btn" id="scrollTopBtn" title="Back to top" aria-label="Back to top">&uarr;</button>
 
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
     const STORAGE_KEY = 'joi_excel_tool_tracker_v2';
 
     const SITES = [
@@ -687,6 +700,49 @@
     let activeSiteIdx = 0;
     let activeCat = null;
     let pickerTargetIdx = null;
+    let syncTimer = null;
+
+    function setCloudStatus(text, cls) {
+      const el = document.getElementById('cloudBadge');
+      el.textContent = text;
+      el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+    }
+
+    function pushToolsToSheet() {
+      if (!API_URL) return;
+      setCloudStatus('☁ Syncing...', 'syncing');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ toolTracker: items })
+        })
+        .then(res => res.json())
+        .then(json => {
+          if (json && json.ok) setCloudStatus('☁ Synced', '');
+          else setCloudStatus('☁ Sync Error', 'err');
+        })
+        .catch(() => setCloudStatus('☁ Offline', 'err'));
+      }, 600);
+    }
+
+    async function pullToolsFromSheet() {
+      if (!API_URL) return;
+      setCloudStatus('☁ Loading...', 'syncing');
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json && json.ok && json.data && Array.isArray(json.data.toolTracker) && json.data.toolTracker.length) {
+          items = json.data.toolTracker;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+          render();
+        }
+        setCloudStatus('☁ Synced', '');
+      } catch {
+        setCloudStatus('☁ Offline', 'err');
+      }
+    }
 
     function loadItems() {
       try {
@@ -698,6 +754,7 @@
 
     function saveItems() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      pushToolsToSheet();
     }
 
     function sumArray(arr) {
@@ -933,6 +990,7 @@
     });
 
     render();
+    pullToolsFromSheet();
   </script>
 </body>
 </html>
