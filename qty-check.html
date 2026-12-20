@@ -86,6 +86,7 @@ const panels = {
   joist: {
     t: 'Ceiling Joist Calculator', rt: 'Ceiling Joist Estimate',
     note: 'Verify joist size & span tables with a structural engineer or Building Control.',
+    extra: '<div class="otitle">Cutting &amp; Stock Options (3.6m / 4.2m / 4.8m Auto-Optimized)</div><div class="opts" id="joistOpts"></div>',
     fields: [
       ['jS','Span / Length (m)','number',3.6,0.1],
       ['jR','Room Width / Run (m)','number',4.8,0.1],
@@ -213,6 +214,31 @@ function simStock(stock,len,h,studs,cM,nRows){
   return {ok:true,stock,qty:bins.length,tot,waste,wp,tip,studs,nCnt};
 }
 
+function simJoist(stock,span,run,joists,cM,nRows){
+  if(span>stock) return {ok:false,msg:`Joist span (${span}m) exceeds ${stock}m stock.`};
+  const pieces=[];
+  for(let i=0;i<joists;i++) pieces.push({t:'joist',l:span});
+  const nCnt=Math.max(1,Math.floor(run/cM))*nRows;
+  for(let i=0;i<nCnt;i++) pieces.push({t:'strut',l:cM});
+  pieces.sort((a,b)=>b.l-a.l);
+  const bins=[];
+  for(const p of pieces){
+    let bi=-1,mr=1e9;
+    for(let i=0;i<bins.length;i++){const ra=bins[i].rem-p.l;if(ra>=-0.001&&ra<mr){mr=ra;bi=i}}
+    if(bi!==-1){bins[bi].it.push(p);bins[bi].rem=Math.max(0,+(bins[bi].rem-p.l).toFixed(2))}
+    else bins.push({it:[p],rem:Math.max(0,+(stock-p.l).toFixed(2))});
+  }
+  const rec=bins.filter(b=>b.it.some(x=>x.t==='joist')&&b.it.some(x=>x.t==='strut')).reduce((s,b)=>s+b.it.filter(x=>x.t==='strut').length,0);
+  const tot=+(bins.length*stock).toFixed(1);
+  const waste=+bins.reduce((s,b)=>s+b.rem,0).toFixed(2);
+  const wp=tot>0?Math.round(waste/tot*100):0;
+  const left=+(stock-span).toFixed(2);
+  let tip=`Minimises cuts & extra lengths (${bins.length} pcs)`;
+  if(rec>0&&left>0) tip=`Reuses ${Math.round(left*1000)}mm offcuts from ${stock}m joists for ${rec} strut(s)`;
+  else if(Math.abs(stock-span)<0.01) tip=`Exact ${span}m span fit; cut strutting/noggings only`;
+  return {ok:true,stock,qty:bins.length,tot,waste,wp,tip,joists,nCnt};
+}
+
 function calcAll(){
   // 1. STUD WALL
   const sL=Math.max(.5,num('sL')), sH=Math.max(.5,num('sH')), sC=num('sC'), sN=num('sN'), sW=num('sW');
@@ -226,8 +252,11 @@ function calcAll(){
   // 2. CEILING JOIST
   const jS=Math.max(.5,num('jS')), jR=Math.max(.5,num('jR')), jC=num('jC'), jN=num('jN'), jW=num('jW');
   const joists=Math.ceil(jR/(jC/1000))+1, jTot=(joists*jS+jR*jN)*(1+jW/100);
-  $('st-joist').innerHTML=box('Joist Count',`${joists} pcs`,`${jS.toFixed(1)}m each`)+box('Joist Hangers',`${joists*2} pcs`,'2 per joist')+box('Strutting',`${(jR*jN).toFixed(1)} m`,`${jN} row(s)`)+box('Total Timber',`${jTot.toFixed(1)} m`,`≈ ${Math.ceil(jTot/3.6)}x (3.6m)`);
-  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | ${jTot.toFixed(1)}m`;
+  $('st-joist').innerHTML=box('Joist Count',`${joists} pcs`,`${jS.toFixed(1)}m each`)+box('Joist Hangers',`${joists*2} pcs`,'2 per joist')+box('Strutting',`${(jR*jN).toFixed(1)} m`,`${jN} row(s)`)+box('Total Timber',`${jTot.toFixed(1)} m`,`≈ ${Math.ceil(jTot/3.6)}x (3.6m) or ${Math.ceil(jTot/4.8)}x (4.8m)`);
+  const jOpts=[3.6,4.2,4.8].map((st,i)=>({lbl:`OPTION ${i+1} · ${st.toFixed(1)}m`,...simJoist(st,jS,jR,joists,jC/1000,jN)}));
+  const jMinW=Math.min(...jOpts.filter(o=>o.ok).map(o=>o.waste),1e9);
+  $('joistOpts').innerHTML=jOpts.map(o=>!o.ok?`<div class="opt off"><div class="oh"><span class="otag">${o.lbl}</span></div><div class="om">Not Suitable</div><div class="od">${o.msg}</div></div>`:`<div class="opt ${o.waste===jMinW?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${o.waste===jMinW?'<span class="ob">BEST</span>':''}</div><div class="om">${o.stock.toFixed(1)}m × ${o.qty} pcs</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">Incl. ${o.joists} joists · ${o.nCnt} struts</div></div>`).join('');
+  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | ${jTot.toFixed(1)}m\n`+jOpts.map(o=>o.ok?`${o.lbl}: ${o.stock}m x ${o.qty} pcs (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
 
   // 3. PLASTERBOARD
   const pA=Math.max(1,num('pA')), pS=num('pS'), pL=num('pL'), pW=num('pW');
