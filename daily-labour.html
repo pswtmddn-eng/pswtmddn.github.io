@@ -501,6 +501,11 @@ async function pullFromSheet() {
     if (updated) {
       rows = structuredClone(historyMap[curDate()] || []);
       render();
+      // 모든 textarea 높이를 내용에 맞게 자동 조절 (잘림 방지)
+  document.querySelectorAll('#tbody textarea.in-ta').forEach(ta => {
+    ta.style.height = 'auto';
+    ta.style.height = ta.scrollHeight + 'px';
+  });
     }
     setCloudStatus('☁ Synced', '');
   } catch {
@@ -906,7 +911,7 @@ function render() {
 
       if (idx === 0) {
         html += `<td rowspan="${span}" class="note-red" style="background:${isWhite?mergeBg:'#ffffff'};">
-          <textarea class="in-ta note-red" rows="2" placeholder="Note..." onchange="updateSiteField('${safeSite}','note',this.value)">${first.note||''}</textarea>
+          <textarea class="in-ta note-red" rows="2" placeholder="Note..." oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" onchange="updateSiteField('${safeSite}','note',this.value)">${first.note||''}</textarea>
         </td>`;
       }
 
