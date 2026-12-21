@@ -81,6 +81,7 @@ input:focus,select:focus{border-color:#f59e0b}
     <button class="tab active" data-t="stud">STUD WALL</button>
     <button class="tab" data-t="joist">CEILING JOIST</button>
     <button class="tab" data-t="pb">PLASTERBOARD</button>
+    <button class="tab" data-t="sheet">PLYWOOD / CHIPBOARD</button>
     <button class="tab" data-t="ins">INSULATION</button>
     <button class="tab" data-t="screed">SCREED</button>
     <button class="tab" data-t="mot">MOT / HARDCORE</button>
@@ -95,6 +96,17 @@ input:focus,select:focus{border-color:#f59e0b}
 const HUB_URL = 'index.html';
 document.getElementById('hubLink').href = HUB_URL;
 
+const ADJ_OPTS = [
+  ['-15','-15% (Order less)'],
+  ['-10','-10% (Order less)'],
+  ['-5','-5% (Order less)'],
+  ['0','0% (Exact)'],
+  ['5','+5% Waste'],
+  ['10','+10% Waste'],
+  ['15','+15% Waste'],
+  ['20','+20% Waste']
+];
+
 const panels = {
   stud: {
     t: 'Stud Wall Calculator', rt: 'Stud Wall Estimate',
@@ -105,7 +117,7 @@ const panels = {
       ['sH','Wall Height (m)','number',2.4,0.1],
       ['sC','Stud Centres (mm)','select',[['400','400 mm'],['600','600 mm']],'600'],
       ['sN','Noggings (Rows)','select',[['0','0 Rows'],['1','1 Row'],['2','2 Rows'],['3','3 Rows']],'1'],
-      ['sW','Waste Allowance','select',[['0','0%'],['5','5%'],['10','10%'],['15','15%'],['20','20%']],'10']
+      ['sW','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   },
   joist: {
@@ -117,7 +129,7 @@ const panels = {
       ['jR','Room Width / Run (m)','number',4.8,0.1],
       ['jC','Joist Centres (mm)','select',[['400','400 mm'],['450','450 mm'],['600','600 mm']],'400'],
       ['jN','Strutting Rows','select',[['0','0 Rows'],['1','1 Row'],['2','2 Rows']],'1'],
-      ['jW','Waste Allowance','select',[['0','0%'],['5','5%'],['10','10%'],['15','15%']],'10']
+      ['jW','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   },
   pb: {
@@ -127,7 +139,17 @@ const panels = {
       ['pA','Area (m²)','number',25,0.5],
       ['pS','Board Size','select',[['2.88','2400 × 1200 mm (2.88 m²)'],['1.62','1800 × 900 mm (1.62 m²)'],['3.24','2700 × 1200 mm (3.24 m²)']],'2.88'],
       ['pL','Layers','select',[['1','1 Layer'],['2','2 Layers']],'1'],
-      ['pW','Waste Allowance','select',[['5','5%'],['10','10%'],['15','15%']],'10']
+      ['pW','Allowance / Adjust','select',ADJ_OPTS,'10']
+    ]
+  },
+  sheet: {
+    t: 'Plywood / Chipboard Calculator', rt: 'Sheet Material Estimate',
+    note: 'Standard UK sizes: Plywood 2440×1220mm (2.98 m²), T&G Chipboard Flooring 2400×600mm (1.44 m²).',
+    fields: [
+      ['shType','Board Type','select',[['ply','Plywood (2440 × 1220 mm · 2.98 m²)'],['chip','Chipboard Flooring (2400 × 600 mm · 1.44 m²)']],'ply'],
+      ['shA','Area (m²) — optional if L×W used','number',20,0.5],
+      ['shLay','Layers','select',[['1','1 Layer'],['2','2 Layers']],'1'],
+      ['shW','Allowance / Adjust','select',ADJ_OPTS,'-10']
     ]
   },
   ins: {
@@ -143,7 +165,7 @@ const panels = {
       ['iN','Noggings / Strutting Rows','select',[['0','0 Rows'],['1','1 Row'],['2','2 Rows'],['3','3 Rows']],'1'],
       ['iRollCov','Mineral Wool Roll Coverage','select',[['5.0','~5.0 m² (100–150mm)'],['6.8','~6.8 m² (100mm)'],['8.3','~8.3 m² (50–75mm)'],['3.6','~3.6 m² (170–200mm)']],'5.0'],
       ['iLay','Layers','select',[['1','1 Layer'],['2','2 Layers']],'1'],
-      ['iWaste','Waste Allowance','select',[['5','5%'],['10','10%'],['15','15%']],'10']
+      ['iWaste','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   },
   screed: {
@@ -152,7 +174,7 @@ const panels = {
     fields: [
       ['cA','Floor Area (m²)','number',20,0.5],
       ['cD','Depth (mm)','number',65,5],
-      ['cW','Waste Allowance','select',[['0','0%'],['5','5%'],['10','10%'],['15','15%']],'10']
+      ['cW','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   },
   mot: {
@@ -171,7 +193,7 @@ const panels = {
       ['tA','Area (m²)','number',12,0.5],
       ['tW','Tile Width (mm)','number',600,10],
       ['tH','Tile Length (mm)','number',600,10],
-      ['tL','Waste Allowance','select',[['10','10% (Grid)'],['15','15% (Diagonal)'],['20','20% (Herringbone)']],'10']
+      ['tL','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   },
   bb: {
@@ -181,7 +203,7 @@ const panels = {
       ['bS','Beam Span (m)','number',4.2,0.1],
       ['bW','Floor Width (m)','number',6.0,0.1],
       ['bC','Beam Centres','select',[['520','520 mm (Standard)'],['325','325 mm (Double)']],'520'],
-      ['bL','Block Waste','select',[['5','5%'],['10','10%']],'5']
+      ['bL','Allowance / Adjust','select',ADJ_OPTS,'5']
     ]
   },
   mas: {
@@ -190,7 +212,7 @@ const panels = {
     fields: [
       ['aA','Wall Area (m²)','number',15,0.5],
       ['aT','Unit Type','select',[['60','UK Bricks (60/m²)'],['120','Double Skin Bricks (120/m²)'],['10','Blocks 440×215 (10/m²)']],'60'],
-      ['aW','Waste Allowance','select',[['5','5%'],['10','10%'],['15','15%']],'10']
+      ['aW','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   }
 };
@@ -218,6 +240,7 @@ mount.innerHTML = Object.entries(panels).map(([k, p], idx) => `
 
 const $ = id => document.getElementById(id);
 const num = id => parseFloat($(id).value) || 0;
+const fmtPct = v => (v > 0 ? `+${v}%` : `${v}%`);
 const box = (l,v,s) => `<div class="stat"><div class="sl">${l}</div><div class="sv">${v}</div><div class="ss">${s}</div></div>`;
 const sums = {};
 let activeTab = 'stud';
@@ -246,7 +269,6 @@ document.querySelectorAll('#tabs .tab').forEach(btn=>{
   };
 });
 
-// Single-stock cutting simulator
 function simStock(stock,len,h,studs,cM,nRows){
   if(h>stock) return {ok:false,msg:`Height (${h}m) exceeds ${stock}m stock.`};
   const pieces=[];
@@ -273,12 +295,11 @@ function simStock(stock,len,h,studs,cM,nRows){
   return {ok:true,stock,qty:bins.length,tot,waste,wp,tip,studs,nCnt};
 }
 
-// Mixed-stock cutting optimizer (combines e.g. 2.4m + 3.0m + 3.6m for lowest waste)
 function simMixed(stockSizes, pieces, labelNote){
   const validSizes = stockSizes.filter(s => pieces.every(p => p.l <= s + 0.001));
   if (!validSizes.length) return {ok:false, msg:'Some pieces exceed max stock length.'};
   const sorted = [...pieces].sort((a,b) => b.l - a.l);
-  const bins = []; // { stock, rem, it }
+  const bins = [];
   for (const p of sorted) {
     let bi = -1, mr = 1e9;
     for (let i = 0; i < bins.length; i++) {
@@ -336,7 +357,7 @@ function calcAll(){
   // 1. STUD WALL
   const sL=Math.max(.5,num('sL')), sH=Math.max(.5,num('sH')), sC=num('sC'), sN=num('sN'), sW=num('sW');
   const studs=Math.ceil(sL/(sC/1000))+1, plates=sL*2, nogs=sL*sN, sTot=(studs*sH+plates+nogs)*(1+sW/100);
-  $('st-stud').innerHTML=box('Vertical Studs',`${studs} pcs`,`${sH.toFixed(1)}m each`)+box('Top + Bottom Plates',`${plates.toFixed(1)} m`,'2 runs')+box('Noggings',`${nogs.toFixed(1)} m`,`${sN} row(s)`)+box('Total Timber (Incl. Waste)',`${sTot.toFixed(1)} m`,`≈ ${Math.ceil(sTot/2.4)}x (2.4m) or ${Math.ceil(sTot/3)}x (3.0m)`);
+  $('st-stud').innerHTML=box('Vertical Studs',`${studs} pcs`,`${sH.toFixed(1)}m each`)+box('Top + Bottom Plates',`${plates.toFixed(1)} m`,'2 runs')+box('Noggings',`${nogs.toFixed(1)} m`,`${sN} row(s)`)+box(`Total Timber (${fmtPct(sW)})`,`${sTot.toFixed(1)} m`,`≈ ${Math.ceil(sTot/2.4)}x (2.4m) or ${Math.ceil(sTot/3)}x (3.0m)`);
 
   const sPieces = [];
   for(let i=0;i<studs;i++) sPieces.push({t:'stud',l:sH});
@@ -345,7 +366,7 @@ function calcAll(){
   for(let i=0;i<sNCnt;i++) sPieces.push({t:'nog',l:sC/1000});
 
   const sMix = { lbl:'MIXED (BEST)', isMix:true, ...simMixed([2.4,3.0,3.6], sPieces, `${studs} studs · 2 plates · ${sNCnt} noggings`) };
-  const sSingles = [2.4,3.0,3.6].map((st,i)=>({lbl:`SINGLE · ${st.toFixed(1)}m`, isMix:false, ...simStock(st,sL,sH,studs,sC/1000,sN)}));
+  const sSingles = [2.4,3.0,3.6].map((st)=>({lbl:`SINGLE · ${st.toFixed(1)}m`, isMix:false, ...simStock(st,sL,sH,studs,sC/1000,sN)}));
   const allS = [sMix, ...sSingles];
   const minW = Math.min(...allS.filter(o=>o.ok).map(o=>o.waste), 1e9);
 
@@ -355,12 +376,12 @@ function calcAll(){
     const head = o.isMix ? o.combo : `${o.stock.toFixed(1)}m × ${o.qty} pcs`;
     return `<div class="opt ${isBest?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${isBest?'<span class="ob">BEST</span>':''}</div><div class="om">${head}</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">${o.qty} length(s) total</div></div>`;
   }).join('');
-  sums.stud=`[STUD WALL] ${sL}m x ${sH}m | ${sC}mm | Total: ${sTot.toFixed(1)}m\n`+allS.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
+  sums.stud=`[STUD WALL] ${sL}m x ${sH}m | ${sC}mm | Total (${fmtPct(sW)}): ${sTot.toFixed(1)}m\n`+allS.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
 
   // 2. CEILING JOIST
   const jS=Math.max(.5,num('jS')), jR=Math.max(.5,num('jR')), jC=num('jC'), jN=num('jN'), jW=num('jW');
   const joists=Math.ceil(jR/(jC/1000))+1, jTot=(joists*jS+jR*jN)*(1+jW/100);
-  $('st-joist').innerHTML=box('Joist Count',`${joists} pcs`,`${jS.toFixed(1)}m each`)+box('Joist Hangers',`${joists*2} pcs`,'2 per joist')+box('Strutting',`${(jR*jN).toFixed(1)} m`,`${jN} row(s)`)+box('Total Timber',`${jTot.toFixed(1)} m`,`≈ ${Math.ceil(jTot/3.6)}x (3.6m) or ${Math.ceil(jTot/4.8)}x (4.8m)`);
+  $('st-joist').innerHTML=box('Joist Count',`${joists} pcs`,`${jS.toFixed(1)}m each`)+box('Joist Hangers',`${joists*2} pcs`,'2 per joist')+box('Strutting',`${(jR*jN).toFixed(1)} m`,`${jN} row(s)`)+box(`Total Timber (${fmtPct(jW)})`,`${jTot.toFixed(1)} m`,`≈ ${Math.ceil(jTot/3.6)}x (3.6m) or ${Math.ceil(jTot/4.8)}x (4.8m)`);
 
   const jPieces = [];
   for(let i=0;i<joists;i++) jPieces.push({t:'joist',l:jS});
@@ -378,22 +399,39 @@ function calcAll(){
     const head = o.isMix ? o.combo : `${o.stock.toFixed(1)}m × ${o.qty} pcs`;
     return `<div class="opt ${isBest?'best':''}"><div class="oh"><span class="otag">${o.lbl}</span>${isBest?'<span class="ob">BEST</span>':''}</div><div class="om">${head}</div><div class="omt">Total ${o.tot}m · Waste ${o.waste.toFixed(1)}m (${o.wp}%)</div><div class="otip">${o.tip}</div><div class="od">${o.qty} length(s) total</div></div>`;
   }).join('');
-  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | ${jTot.toFixed(1)}m\n`+allJ.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
+  sums.joist=`[JOIST] Span ${jS}m x Run ${jR}m | ${joists} joists | ${joists*2} hangers | Total (${fmtPct(jW)}): ${jTot.toFixed(1)}m\n`+allJ.map(o=>o.ok?`${o.lbl}: ${o.isMix?o.combo:`${o.stock}m x ${o.qty} pcs`} (Waste ${o.waste}m)`:`${o.lbl}: N/A`).join('\n');
 
-  // 3. PLASTERBOARD (Incl. Joint Tape)
+  // 3. PLASTERBOARD
   const pA=Math.max(1,num('pA')), pS=num('pS'), pL=num('pL'), pW=num('pW');
   const pbTot=pA*pL*(1+pW/100), boards=Math.ceil(pbTot/pS);
-  const tapeM=Math.ceil(pA*pL*1.5); // approx 1.5m joint tape per m² of board
+  const tapeM=Math.ceil(pA*pL*1.5);
   const tapeRolls45=Math.ceil(tapeM/45), tapeRolls90=Math.ceil(tapeM/90);
   $('st-pb').innerHTML=
-    box('Boards Needed',`${boards} sheets`,`incl. ${pW}% waste`)+
+    box('Boards Needed',`${boards} sheets`,`adjust ${fmtPct(pW)}`)+
     box('Total Area',`${pbTot.toFixed(1)} m²`,`${pL} layer(s)`)+
     box('Drywall Screws',`~${boards*32} pcs`,`≈ ${Math.ceil(boards*32/1000)} box(es)`)+
     box('Skim Plaster',`~${Math.ceil(pA/10)} bags`,'25kg bags')+
     box('Joint Tape',`~${tapeM} m`,`${tapeRolls45}× 45m roll(s) / ${tapeRolls90}× 90m roll(s)`);
-  sums.pb=`[PLASTERBOARD] ${pA}m² x ${pL} | ${boards} sheets | ~${boards*32} screws | Joint Tape ~${tapeM}m (${tapeRolls45}x 45m or ${tapeRolls90}x 90m)`;
+  sums.pb=`[PLASTERBOARD] ${pA}m² x ${pL} (${fmtPct(pW)}) | ${boards} sheets | ~${boards*32} screws | Joint Tape ~${tapeM}m`;
 
-  // 4. INSULATION (PIR & MINERAL WOOL)
+  // 4. PLYWOOD / CHIPBOARD
+  const shType=$('shType').value, shA=Math.max(0.5,num('shA')), shLay=num('shLay'), shW=num('shW');
+  const shSize = shType === 'ply' ? 2.9768 : 1.44;
+  const shName = shType === 'ply' ? 'Plywood (2440×1220)' : 'Chipboard T&G (2400×600)';
+  const shTotArea = shA * shLay * (1 + shW / 100);
+  const shSheets = Math.max(1, Math.ceil(shTotArea / shSize));
+  const shScrews = shSheets * (shType === 'ply' ? 36 : 24);
+  const shGlue = shType === 'chip' ? Math.max(1, Math.ceil(shSheets / 4)) : 0;
+  $('st-sheet').innerHTML =
+    box(shType === 'ply' ? 'Plywood Sheets' : 'Chipboard Sheets', `${shSheets} sheets`, `adjust ${fmtPct(shW)}`)+
+    box('Adjusted Area', `${shTotArea.toFixed(2)} m²`, `${shA.toFixed(1)}m² × ${shLay} layer(s)`)+
+    box('Flooring / Wood Screws', `~${shScrews} pcs`, `≈ ${Math.ceil(shScrews/200)} box(es) of 200`)+
+    (shType === 'chip'
+      ? box('D4 T&G Adhesive', `~${shGlue} bottle(s)`, '~4 sheets per 1L bottle')
+      : box('Sheet Coverage', `2.98 m²`, '2440 × 1220 mm standard'));
+  sums.sheet = `[${shName.toUpperCase()}] ${shA}m² x ${shLay} (${fmtPct(shW)}) | ${shSheets} sheets | ~${shScrews} screws` + (shType === 'chip' ? ` | ~${shGlue} glue bottle(s)` : '');
+
+  // 5. INSULATION
   const iType=$('iType').value, iL=Math.max(.5,num('iL')), iW=Math.max(.5,num('iW'));
   const iDir=$('iDir').value, iC=num('iC')/1000, iTW=num('iTW')/1000, iN=num('iN');
   const iRollCov=num('iRollCov'), iLay=num('iLay'), iWaste=num('iWaste');
@@ -410,50 +448,50 @@ function calcAll(){
   if (iType === 'pir') {
     const sheets = Math.ceil(reqArea / 2.88);
     $('st-ins').innerHTML =
-      box('PIR Boards (2.4×1.2m)',`${sheets} sheets`,`incl. ${iWaste}% waste`)+
+      box('PIR Boards (2.4×1.2m)',`${sheets} sheets`,`adjust ${fmtPct(iWaste)}`)+
       box('Net Fill Area',`${netFillArea.toFixed(2)} m²`,`Gross ${grossArea.toFixed(1)} − Timber ${timberArea.toFixed(2)} m²`)+
-      box('Required (Incl. Waste)',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
+      box('Required Area',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
       box('Framing Deducted',`${joistCnt} joists + ${iN} nog row(s)`,`@${Math.round(iC*1000)}mm c/c · ${Math.round(iTW*1000)}mm wide`);
-    sums.ins = `[INSULATION · PIR] ${iL}m x ${iW}m | ${sheets} sheets (2400x1200) | Net Fill: ${netFillArea.toFixed(2)}m² | ${joistCnt} joists, ${iN} nog row(s)`;
+    sums.ins = `[INSULATION · PIR] ${iL}m x ${iW}m (${fmtPct(iWaste)}) | ${sheets} sheets (2400x1200) | Net Fill: ${netFillArea.toFixed(2)}m²`;
   } else {
     const rolls = Math.ceil(reqArea / iRollCov);
     $('st-ins').innerHTML =
-      box('Mineral Wool Rolls',`${rolls} rolls`,`~${iRollCov}m²/roll · incl. ${iWaste}% waste`)+
+      box('Mineral Wool Rolls',`${rolls} rolls`,`~${iRollCov}m²/roll · adjust ${fmtPct(iWaste)}`)+
       box('Net Fill Area',`${netFillArea.toFixed(2)} m²`,`Gross ${grossArea.toFixed(1)} − Timber ${timberArea.toFixed(2)} m²`)+
-      box('Required (Incl. Waste)',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
+      box('Required Area',`${reqArea.toFixed(2)} m²`,`${iLay} layer(s)`)+
       box('Framing Deducted',`${joistCnt} joists + ${iN} nog row(s)`,`@${Math.round(iC*1000)}mm c/c · ${Math.round(iTW*1000)}mm wide`);
-    sums.ins = `[INSULATION · MINERAL WOOL] ${iL}m x ${iW}m | ${rolls} rolls (~${iRollCov}m²/roll) | Net Fill: ${netFillArea.toFixed(2)}m² | ${joistCnt} joists, ${iN} nog row(s)`;
+    sums.ins = `[INSULATION · MINERAL WOOL] ${iL}m x ${iW}m (${fmtPct(iWaste)}) | ${rolls} rolls (~${iRollCov}m²/roll) | Net Fill: ${netFillArea.toFixed(2)}m²`;
   }
 
-  // 5. SCREED
+  // 6. SCREED
   const cA=Math.max(1,num('cA')), cD=Math.max(10,num('cD')), cW=num('cW');
   const vol=cA*(cD/1000)*(1+cW/100);
-  $('st-screed').innerHTML=box('Volume',`${vol.toFixed(2)} m³`,`incl. ${cW}% waste`)+box('Sharp Sand',`~${Math.ceil(vol/.5)} bags`,'~850kg bulk bags')+box('Cement (25kg)',`~${Math.ceil(vol*16)} bags`,'approx. 1:4 mix');
-  sums.screed=`[SCREED] ${cA}m² @ ${cD}mm | ${vol.toFixed(2)}m³ | Sand ~${Math.ceil(vol/.5)} bulk bags`;
+  $('st-screed').innerHTML=box('Volume',`${vol.toFixed(2)} m³`,`adjust ${fmtPct(cW)}`)+box('Sharp Sand',`~${Math.ceil(vol/.5)} bags`,'~850kg bulk bags')+box('Cement (25kg)',`~${Math.ceil(vol*16)} bags`,'approx. 1:4 mix');
+  sums.screed=`[SCREED] ${cA}m² @ ${cD}mm (${fmtPct(cW)}) | ${vol.toFixed(2)}m³ | Sand ~${Math.ceil(vol/.5)} bulk bags`;
 
-  // 6. MOT
+  // 7. MOT
   const mA=Math.max(1,num('mA')), mD=Math.max(50,num('mD')), mF=num('mF');
   const mVol=mA*(mD/1000), tonnes=mVol*mF;
   $('st-mot').innerHTML=box('Volume',`${mVol.toFixed(2)} m³`,`${mD}mm depth`)+box('Total Weight',`${tonnes.toFixed(2)} t`,`@ ${mF} t/m³`)+box('Bulk Bags (~850kg)',`${Math.ceil(tonnes/.85)} bags`,'jumbo bags');
   sums.mot=`[MOT] ${mA}m² @ ${mD}mm | ${tonnes.toFixed(2)}t | ${Math.ceil(tonnes/.85)} bulk bags`;
 
-  // 7. TILE
+  // 8. TILE
   const tA=Math.max(1,num('tA')), tW=Math.max(50,num('tW')), tH=Math.max(50,num('tH')), tL=num('tL');
   const tTot=tA*(1+tL/100), tiles=Math.ceil(tTot/((tW/1000)*(tH/1000)));
-  $('st-tile').innerHTML=box('Tiles Needed',`${tiles} pcs`,`${tW}×${tH}mm`)+box('Area (Incl. Waste)',`${tTot.toFixed(1)} m²`,`incl. ${tL}%`)+box('Adhesive (20kg)',`~${Math.ceil(tTot/4)} bags`,'~4 m²/bag');
-  sums.tile=`[TILE] ${tA}m² | ${tiles} pcs (${tW}x${tH}mm)`;
+  $('st-tile').innerHTML=box('Tiles Needed',`${tiles} pcs`,`${tW}×${tH}mm`)+box('Adjusted Area',`${tTot.toFixed(1)} m²`,`adjust ${fmtPct(tL)}`)+box('Adhesive (20kg)',`~${Math.ceil(tTot/4)} bags`,'~4 m²/bag');
+  sums.tile=`[TILE] ${tA}m² (${fmtPct(tL)}) | ${tiles} pcs (${tW}x${tH}mm)`;
 
-  // 8. BEAM & BLOCK
+  // 9. BEAM & BLOCK
   const bS=Math.max(1,num('bS')), bW=Math.max(1,num('bW')), bC=num('bC'), bL=num('bL');
   const bArea=bS*bW, beams=Math.ceil(bW/(bC/1000))+1, blocks=Math.ceil(bArea*10*(1+bL/100));
-  $('st-bb').innerHTML=box('Floor Area',`${bArea.toFixed(1)} m²`,`${bS}×${bW}m`)+box('Beams',`${beams} pcs`,`${bS.toFixed(1)}m each`)+box('Infill Blocks',`${blocks} pcs`,`incl. ${bL}% waste`);
-  sums.bb=`[BEAM & BLOCK] ${bArea.toFixed(1)}m² | ${beams} beams | ${blocks} blocks`;
+  $('st-bb').innerHTML=box('Floor Area',`${bArea.toFixed(1)} m²`,`${bS}×${bW}m`)+box('Beams',`${beams} pcs`,`${bS.toFixed(1)}m each`)+box('Infill Blocks',`${blocks} pcs`,`adjust ${fmtPct(bL)}`);
+  sums.bb=`[BEAM & BLOCK] ${bArea.toFixed(1)}m² (${fmtPct(bL)}) | ${beams} beams | ${blocks} blocks`;
 
-  // 9. MASONRY
+  // 10. MASONRY
   const aA=Math.max(1,num('aA')), aT=num('aT'), aW=num('aW');
   const units=Math.ceil(aA*aT*(1+aW/100)), sand=Math.ceil(aA*(aT===10?15:42)*(1+aW/100));
-  $('st-mas').innerHTML=box(aT===10?'Blocks':'Bricks',`${units} pcs`,`incl. ${aW}% waste`)+box('Building Sand',`~${sand} kg`,`≈ ${Math.ceil(sand/850)} bulk bag(s)`)+box('Cement (25kg)',`~${Math.ceil(sand/120)} bags`,'mortar mix');
-  sums.mas=`[MASONRY] ${aA}m² | ${units} pcs | Sand ~${sand}kg`;
+  $('st-mas').innerHTML=box(aT===10?'Blocks':'Bricks',`${units} pcs`,`adjust ${fmtPct(aW)}`)+box('Building Sand',`~${sand} kg`,`≈ ${Math.ceil(sand/850)} bulk bag(s)`)+box('Cement (25kg)',`~${Math.ceil(sand/120)} bags`,'mortar mix');
+  sums.mas=`[MASONRY] ${aA}m² (${fmtPct(aW)}) | ${units} pcs | Sand ~${sand}kg`;
 }
 
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calcAll);el.addEventListener('change',calcAll)});
