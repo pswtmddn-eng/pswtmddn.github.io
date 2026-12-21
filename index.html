@@ -413,7 +413,7 @@
   <div class="modal-bg" id="logModalBg">
     <div class="modal">
       <h3>Login History</h3>
-      <div class="modal-sub">Recent staff sign-ins on this browser</div>
+      <div class="modal-sub">Recent staff sign-ins across devices</div>
       <div class="log-list" id="logList"></div>
       <div class="modal-actions">
         <button type="button" class="m-btn danger" id="logoutBtn">Switch User / Log Out</button>
@@ -660,11 +660,14 @@
     }
 
     function pushLogsToSheet(logs) {
-      fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ loginLogs: logs.slice(0, 50) })
-      }).catch(e => console.warn('Login logs sync failed:', e));
+      setTimeout(() => {
+        fetch(API_URL, {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ loginLogs: logs.slice(0, 50) })
+        }).catch(e => console.warn('Login logs sync failed:', e));
+      }, 300);
     }
 
     const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
@@ -710,7 +713,8 @@
       const logs = getLogs();
       const timeStr = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
       logs.unshift({ name, time: timeStr });
-      localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+      const trimmed = logs.slice(0, 50);
+      localStorage.setItem(LOG_KEY, JSON.stringify(trimmed));
       pushLogsToSheet(trimmed);
     }
     function renderLogs() {
@@ -749,7 +753,7 @@
       applyAuth();
     });
 
-document.getElementById('userPill').addEventListener('click', () => {
+    document.getElementById('userPill').addEventListener('click', () => {
       renderLogs();
       logModalBg.classList.add('open');
       pullLogsFromSheet();
@@ -764,7 +768,6 @@ document.getElementById('userPill').addEventListener('click', () => {
     });
 
     applyAuth();
-    pullLogsFromSheet();
   </script>
 
 </body>
