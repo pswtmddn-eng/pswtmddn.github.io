@@ -644,6 +644,28 @@
     const ALLOWED_USERS = ['Park', 'Mal', 'Young', 'Bomi', 'Jungbo'];
     const USER_KEY = 'joi_mate_user_name';
     const LOG_KEY = 'joi_mate_login_logs';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
+
+    async function pullLogsFromSheet() {
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json && json.ok && json.data && Array.isArray(json.data.loginLogs)) {
+          localStorage.setItem(LOG_KEY, JSON.stringify(json.data.loginLogs.slice(0, 50)));
+          if (logModalBg.classList.contains('open')) renderLogs();
+        }
+      } catch (e) {
+        console.warn('Login logs load failed:', e);
+      }
+    }
+
+    function pushLogsToSheet(logs) {
+      fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ loginLogs: logs.slice(0, 50) })
+      }).catch(e => console.warn('Login logs sync failed:', e));
+    }
 
     const options = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
     document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-GB', options).toUpperCase();
@@ -689,6 +711,7 @@
       const timeStr = new Date().toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
       logs.unshift({ name, time: timeStr });
       localStorage.setItem(LOG_KEY, JSON.stringify(logs.slice(0, 50)));
+      pushLogsToSheet(trimmed);
     }
     function renderLogs() {
       const logs = getLogs();
@@ -726,7 +749,11 @@
       applyAuth();
     });
 
-    document.getElementById('userPill').addEventListener('click', () => { renderLogs(); logModalBg.classList.add('open'); });
+document.getElementById('userPill').addEventListener('click', () => {
+      renderLogs();
+      logModalBg.classList.add('open');
+      pullLogsFromSheet();
+    });
     document.getElementById('closeLogBtn').addEventListener('click', () => logModalBg.classList.remove('open'));
     logModalBg.addEventListener('click', (e) => { if (e.target === logModalBg) logModalBg.classList.remove('open'); });
     document.getElementById('logoutBtn').addEventListener('click', () => {
@@ -737,6 +764,7 @@
     });
 
     applyAuth();
+    pullLogsFromSheet();
   </script>
 
 </body>
