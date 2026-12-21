@@ -89,6 +89,8 @@ input:focus,select:focus{border-color:#f59e0b}
     <button class="tab" data-t="tile">TILE</button>
     <button class="tab" data-t="bb">BEAM &amp; BLOCK</button>
     <button class="tab" data-t="mas">MASONRY</button>
+    <button class="tab" data-t="paint">PAINTING</button>
+    <button class="tab" data-t="grp">GRP RESIN / TOPCOAT</button>
   </div>
   <div id="mount"></div>
 </div>
@@ -237,6 +239,34 @@ const panels = {
       ['aWid','Wall Height (m)','number',3.0,0.1,'mode-lw-mas hidden'],
       ['aT','Unit Type','select',[['60','UK Bricks (60/m²)'],['120','Double Skin Bricks (120/m²)'],['10','Blocks 440×215 (10/m²)']],'60'],
       ['aW','Allowance / Adjust','select',ADJ_OPTS,'10']
+    ]
+  },
+  paint: {
+    t: 'Painting Calculator', rt: 'Paint Estimate',
+    note: 'Coverage is typically 10–12 m²/L for matt emulsion on sealed walls (lower on bare plaster/mist coat). Always check tin label.',
+    fields: [
+      ['ptMode','Input Mode','select',MODE_OPTS,'area'],
+      ['ptA','Surface Area (m²)','number',40,1,'mode-area-paint'],
+      ['ptLen','Wall / Ceiling Length (m)','number',8.0,0.1,'mode-lw-paint hidden'],
+      ['ptWid','Height / Width (m)','number',5.0,0.1,'mode-lw-paint hidden'],
+      ['ptCov','Coverage (m² / Litre)','select',[['8','8 m²/L (Bare plaster / rough)'],['10','10 m²/L (Standard matt)'],['12','12 m²/L (Smooth emulsion)'],['14','14 m²/L (Silk / satinwood)']],'10'],
+      ['ptCoats','Number of Coats','select',[['1','1 Coat'],['2','2 Coats'],['3','3 Coats']],'2'],
+      ['ptW','Allowance / Adjust','select',ADJ_OPTS,'10']
+    ]
+  },
+  grp: {
+    t: 'GRP Roofing — Resin & Topcoat Calculator', rt: 'GRP Materials Estimate',
+    note: 'Typical ratios: 450g CSM uses ~1.3–1.5 kg/m² resin, 600g CSM ~1.8–2.0 kg/m²; topcoat ~0.5–0.6 kg/m²; MEKP catalyst ~2% (adjust for temperature).',
+    fields: [
+      ['gMode','Input Mode','select',MODE_OPTS,'area'],
+      ['gA','Roof Area (m²)','number',20,0.5,'mode-area-grp'],
+      ['gLen','Roof Length (m)','number',5.0,0.1,'mode-lw-grp hidden'],
+      ['gWid','Roof Width (m)','number',4.0,0.1,'mode-lw-grp hidden'],
+      ['gMat','Matting Weight','select',[['450','450g CSM (~1.4 kg/m² resin)'],['600','600g CSM (~1.9 kg/m² resin)']],'450'],
+      ['gLay','Matting Layers','select',[['1','1 Layer'],['2','2 Layers (Heavy duty)']],'1'],
+      ['gTop','Topcoat Rate (kg/m²)','select',[['0.5','0.5 kg/m² (Standard)'],['0.6','0.6 kg/m² (Thick coat)']],'0.5'],
+      ['gCat','Catalyst Ratio','select',[['0.015','1.5% (Warm weather)'],['0.02','2.0% (Standard)'],['0.03','3.0% (Cold weather)']],'0.02'],
+      ['gW','Allowance / Adjust','select',ADJ_OPTS,'10']
     ]
   }
 };
@@ -541,6 +571,37 @@ function calcAll(){
   const units=Math.ceil(aA*aT*(1+aW/100)), sand=Math.ceil(aA*(aT===10?15:42)*(1+aW/100));
   $('st-mas').innerHTML=box(aT===10?'Blocks':'Bricks',`${units} pcs`,`${aIn.label} · adjust ${fmtPct(aW)}`)+box('Building Sand',`~${sand} kg`,`≈ ${Math.ceil(sand/850)} bulk bag(s)`)+box('Cement (25kg)',`~${Math.ceil(sand/120)} bags`,'mortar mix');
   sums.mas=`[MASONRY] ${aIn.label} (${fmtPct(aW)}) | ${units} pcs | Sand ~${sand}kg`;
+
+  // 11. PAINTING
+  const ptIn = getArea('paint','ptMode','ptA','ptLen','ptWid');
+  const ptA=ptIn.area, ptCov=num('ptCov'), ptCoats=num('ptCoats'), ptW=num('ptW');
+  const ptAdjArea = ptA * (1 + ptW / 100);
+  const ptLitres = (ptAdjArea * ptCoats) / ptCov;
+  const tins25 = Math.ceil(ptLitres / 2.5);
+  const tins5  = Math.ceil(ptLitres / 5);
+  const tins10 = Math.ceil(ptLitres / 10);
+  $('st-paint').innerHTML =
+    box('Paint Needed', `${ptLitres.toFixed(1)} L`, `${ptCoats} coat(s) @ ${ptCov} m²/L`)+
+    box('Adjusted Area', `${ptAdjArea.toFixed(2)} m²`, `${ptIn.label} · adjust ${fmtPct(ptW)}`)+
+    box('5L / 10L Tins', `${tins5}× 5L  or  ${tins10}× 10L`, 'Standard trade sizes')+
+    box('2.5L Tins', `${tins25}× 2.5L`, 'If ordering smaller tins');
+  sums.paint = `[PAINTING] ${ptIn.label} | ${ptCoats} coat(s) @ ${ptCov}m²/L (${fmtPct(ptW)}) | ~${ptLitres.toFixed(1)}L (${tins5}×5L or ${tins10}×10L)`;
+
+  // 12. GRP ROOFING (RESIN / TOPCOAT / MATTING)
+  const gIn = getArea('grp','gMode','gA','gLen','gWid');
+  const gA=gIn.area, gMat=$('gMat').value, gLay=num('gLay'), gTopRate=num('gTop'), gCatRate=num('gCat'), gW=num('gW');
+  const gAdjArea = gA * (1 + gW / 100);
+  const resinPerM2 = gMat === '450' ? 1.4 : 1.9;
+  const gResinKg = gAdjArea * gLay * resinPerM2;
+  const gTopKg = gAdjArea * gTopRate;
+  const gMatM2 = gAdjArea * gLay;
+  const gCatMl = Math.round((gResinKg + gTopKg) * gCatRate * 1000);
+  $('st-grp').innerHTML =
+    box('Resin Needed', `${gResinKg.toFixed(1)} kg`, `≈ ${Math.ceil(gResinKg/20)}× 20kg drum(s)`)+
+    box('Topcoat Needed', `${gTopKg.toFixed(1)} kg`, `≈ ${Math.ceil(gTopKg/10)}× 10kg tin(s) @ ${gTopRate} kg/m²`)+
+    box(`${gMat}g Matting (CSM)`, `${gMatM2.toFixed(1)} m²`, `${gLay} layer(s) · adjust ${fmtPct(gW)}`)+
+    box('MEKP Catalyst', `~${gCatMl} ml`, `${(gCatRate*100).toFixed(1)}% of resin + topcoat`);
+  sums.grp = `[GRP] ${gIn.label} (${fmtPct(gW)}) | ${gMat}g CSM × ${gLay} (${gMatM2.toFixed(1)}m²) | Resin: ~${gResinKg.toFixed(1)}kg | Topcoat: ~${gTopKg.toFixed(1)}kg | Catalyst: ~${gCatMl}ml`;
 }
 
 document.querySelectorAll('input,select').forEach(el=>{el.addEventListener('input',calcAll);el.addEventListener('change',calcAll)});
