@@ -947,7 +947,8 @@
 
       const filtered = items
         .map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => item.cat === activeCat && (!q || item.name.toLowerCase().includes(q)));
+        .filter(({ item }) => item.cat === activeCat && (!q || item.name.toLowerCase().includes(q)))
+        .sort((a, b) => a.item.name.localeCompare(b.item.name, 'en', { sensitivity: 'base' }));
 
       document.getElementById('toolList').innerHTML = filtered.map(({ item, idx }) => {
         const val = item.q[activeSiteIdx] || 0;
