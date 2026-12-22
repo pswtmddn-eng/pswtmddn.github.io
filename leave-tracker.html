@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leave / Holiday Tracker | JOI MATE</title>
+<style>
+:root {
+  --bg-base: #e7eaee;
+  --bg-surface: #f4f6f8;
+  --bg-card: #ffffff;
+  --border: #d5dbe2;
+  --border-strong: #b8c2ce;
+  --nav-bg: #18202b;
+  --text-primary: #1a2330;
+  --text-secondary: #4e5d6f;
+  --text-muted: #768597;
+  --accent: #7c3f58;
+  --green: #166534;
+  --green-bg: #dcfce7;
+  --amber: #92400e;
+  --amber-bg: #fef3c7;
+  --red: #991b1b;
+  --red-bg: #fee2e2;
+  --hol-bg: #ede9fe;
+  --hol-text: #5b21b6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.topbar {
+  background: var(--nav-bg);
+  color: #f1f5f9;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.hub-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #edf1f5;
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.brand-sub { font-size: 10px; font-weight: 600; color: #8c9aab; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.user-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+  color: #f8fafc;
+}
+.cloud-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #166534;
+}
+.cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
+.cloud-badge.err { background: #fee2e2; color: #991b1b; }
+
+.wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px; }
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.card h2 {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.cycle-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+/* Balance Cards */
+.bal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.bal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.bal-top { display: flex; justify-content: space-between; align-items: center; }
+.bal-name { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+.bal-edit {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.bal-main { font-size: 26px; font-weight: 900; color: var(--accent); margin: 6px 0 4px; }
+.bal-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+
+/* Form */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 5px;
+}
+input, select {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text-primary);
+  outline: none;
+}
+input:focus, select:focus { border-color: var(--accent); }
+
+.btn {
+  background: var(--nav-bg);
+  color: #f8fafc;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.92; }
+
+.btn-sm {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-approve { background: var(--green-bg); border-color: #86efac; color: var(--green); }
+.btn-reject { background: var(--red-bg); border-color: #fca5a5; color: var(--red); }
+.btn-del { background: #f1f5f9; border-color: var(--border); color: var(--text-secondary); }
+
+/* Calendar */
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-nav button {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cal-month-title { font-size: 15px; font-weight: 900; min-width: 150px; text-align: center; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.cal-dow {
+  background: #e9edf2;
+  padding: 7px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.cal-cell {
+  min-height: 82px;
+  padding: 5px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cal-cell.other { background: #f8fafc; opacity: 0.55; }
+.cal-cell.weekend { background: #f8fafc; }
+.cal-cell.today { outline: 2px solid #2b384a; outline-offset: -2px; }
+.cal-daynum { font-size: 11px; font-weight: 800; color: var(--text-secondary); }
+
+.ev-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ev-hol { background: var(--hol-bg); color: var(--hol-text); }
+.ev-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+.ev-approved { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
+.ev-rejected { background: var(--red-bg); color: var(--red); text-decoration: line-through; opacity: 0.7; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 8px; overflow: hidden; }
+th {
+  background: #e9edf2;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 10px 12px;
+}
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pill.pending { background: var(--amber-bg); color: var(--amber); }
+.pill.approved { background: var(--green-bg); color: var(--green); }
+.pill.rejected { background: var(--red-bg); color: var(--red); }
+
+@media (max-width: 720px) {
+  .cal-cell { min-height: 62px; padding: 3px; }
+  .ev-chip { font-size: 9px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="./index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Leave / Holiday Tracker</div>
+      <div class="brand-sub">JOI MATE · HR · MOD-11</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="user-badge" id="userBadge">User: —</span>
+    <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 1. Remaining Balance (UK Leave Year: April – March) -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Remaining Holiday Balance</h2>
+      <span class="cycle-tag">UK Leave Year: 1 Apr 2026 – 31 Mar 2027 (Resets in April)</span>
+    </div>
+    <div class="bal-grid" id="balGrid"></div>
+  </div>
+
+  <!-- 2. Request Leave Form -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Request Leave / Holiday</h2>
+      <span style="font-size:11px;color:var(--text-secondary);font-weight:600;">
+        Approvers: <strong>Mal</strong> &amp; <strong>Young</strong> · Weekends &amp; England Bank Holidays auto-excluded
+      </span>
+    </div>
+    <form id="leaveForm" class="form-grid">
+      <div>
+        <label for="lStaff">Staff</label>
+        <select id="lStaff">
+          <option value="Jungbo">Jungbo</option>
+          <option value="Park">Park</option>
+          <option value="Bomi">Bomi</option>
+        </select>
+      </div>
+      <div>
+        <label for="lType">Type</label>
+        <select id="lType">
+          <option value="Annual">Annual Leave</option>
+          <option value="Half Day (AM)">Half Day (0.5d AM)</option>
+          <option value="Half Day (PM)">Half Day (0.5d PM)</option>
+          <option value="Sick">Sick Leave</option>
+          <option value="Unpaid">Unpaid Leave</option>
+        </select>
+      </div>
+      <div>
+        <label for="lStart">Start Date</label>
+        <input type="date" id="lStart" required>
+      </div>
+      <div>
+        <label for="lEnd">End Date</label>
+        <input type="date" id="lEnd" required>
+      </div>
+      <div>
+        <label for="lNote">Note</label>
+        <input type="text" id="lNote" placeholder="Optional reason / note">
+      </div>
+      <div>
+        <button type="submit" class="btn" style="width:100%;">Submit Request</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 3. Calendar View with England Bank Holidays -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Team Leave Calendar</h2>
+      <div class="cal-nav">
+        <button type="button" id="prevMonthBtn">◀</button>
+        <span class="cal-month-title" id="calTitle">December 2026</span>
+        <button type="button" id="nextMonthBtn">▶</button>
+        <button type="button" id="todayMonthBtn">Today</button>
+      </div>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--amber-bg);border:1px solid #fcd34d;"></i> Pending (Waiting)</span>
+      <span><i class="dot" style="background:var(--green-bg);border:1px solid #86efac;"></i> Approved</span>
+      <span><i class="dot" style="background:var(--red-bg);border:1px solid #fca5a5;"></i> Rejected</span>
+      <span><i class="dot" style="background:var(--hol-bg);"></i> England Bank Holiday</span>
+    </div>
+  </div>
+
+  <!-- 4. Request History & Approval Queue -->
+  <div class="card">
+    <div class="card-head">
+      <h2>Leave Requests &amp; Approval History</h2>
+      <span id="approverHint" style="font-size:11px;font-weight:700;color:var(--text-secondary);"></span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Staff</th>
+            <th>Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Days</th>
+            <th>Status</th>
+            <th>Note / By</th>
+            <th style="text-align:right;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="leaveBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_URL     = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
+const STORAGE_KEY = 'joi_mate_leave_records_v2';
+const BAL_KEY     = 'joi_mate_leave_balances_v2';
+const USER_KEY    = 'joi_mate_user_name';
+
+const APPROVERS = ['mal', 'young'];
+const STAFF_LIST = ['Jungbo', 'Park', 'Bomi'];
+
+// Current remaining balances as of Dec 2026 (before new approved deductions)
+const DEFAULT_BALANCES = {
+  Jungbo: 2.0,
+  Park: 8.5,
+  Bomi: 6.5
+};
+
+// England & Wales Bank Holidays (2026 & 2027)
+const ENGLAND_HOLIDAYS = {
+  '2026-01-01': "New Year's Day",
+  '2026-04-03': 'Good Friday',
+  '2026-04-06': 'Easter Monday',
+  '2026-05-04': 'Early May BH',
+  '2026-05-25': 'Spring BH',
+  '2026-08-31': 'Summer BH',
+  '2026-12-25': 'Christmas Day',
+  '2026-12-28': 'Boxing Day (sub)',
+  '2027-01-01': "New Year's Day",
+  '2027-03-26': 'Good Friday',
+  '2027-03-29': 'Easter Monday',
+  '2027-05-03': 'Early May BH',
+  '2027-05-31': 'Spring BH',
+  '2027-08-30': 'Summer BH',
+  '2027-12-27': 'Christmas Day (sub)',
+  '2027-12-28': 'Boxing Day (sub)'
+};
+
+const $ = id => document.getElementById(id);
+const curUser = localStorage.getItem(USER_KEY) || 'Guest';
+const isApprover = APPROVERS.includes(curUser.toLowerCase());
+
+$('userBadge').textContent = `User: ${curUser}${isApprover ? ' (Approver)' : ''}`;
+$('approverHint').textContent = isApprover
+  ? 'You can Approve or Reject pending requests.'
+  : 'Only Mal or Young can Approve / Reject requests.';
+
+if (STAFF_LIST.some(s => s.toLowerCase() === curUser.toLowerCase())) {
+  $('lStaff').value = STAFF_LIST.find(s => s.toLowerCase() === curUser.toLowerCase());
+}
+
+let records = loadLocal(STORAGE_KEY, []);
+let baseBalances = loadLocal(BAL_KEY, { ...DEFAULT_BALANCES });
+let viewYear = new Date().getFullYear();
+let viewMonth = new Date().getMonth(); // 0-11
+let syncTimer = null;
+
+function loadLocal(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+
+function setCloudStatus(text, cls) {
+  const el = $('cloudBadge');
+  el.textContent = text;
+  el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+}
+
+function saveAndSync() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  localStorage.setItem(BAL_KEY, JSON.stringify(baseBalances));
+  setCloudStatus('☁ Syncing...', 'syncing');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ leaveRecords: records, leaveBalances: baseBalances })
+    })
+    .then(r => r.json())
+    .then(json => {
+      if (json && json.ok) setCloudStatus('☁ Synced', '');
+      else setCloudStatus('☁ Sync Error', 'err');
+    })
+    .catch(() => setCloudStatus('☁ Offline', 'err'));
+  }, 500);
+}
+
+async function pullFromSheet() {
+  setCloudStatus('☁ Loading...', 'syncing');
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+    if (json && json.ok && json.data) {
+      if (Array.isArray(json.data.leaveRecords)) {
+        records = json.data.leaveRecords;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      }
+      if (json.data.leaveBalances && typeof json.data.leaveBalances === 'object') {
+        baseBalances = json.data.leaveBalances;
+        localStorage.setItem(BAL_KEY, JSON.stringify(baseBalances));
+      }
+      render();
+    }
+    setCloudStatus('☁ Synced', '');
+  } catch {
+    setCloudStatus('☁ Offline', 'err');
+  }
+}
+
+function fmtDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function calcWorkingDays(startStr, endStr, type) {
+  if (type.startsWith('Half Day')) return 0.5;
+  const s = new Date(startStr + 'T12:00:00');
+  const e = new Date(endStr + 'T12:00:00');
+  if (e < s) return 0;
+  let count = 0;
+  const cur = new Date(s);
+  while (cur <= e) {
+    const dow = cur.getDay();
+    const ds = fmtDate(cur);
+    if (dow !== 0 && dow !== 6 && !ENGLAND_HOLIDAYS[ds]) count++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return count;
+}
+
+function getApprovedUsed(staff) {
+  return records
+    .filter(r => r.staff === staff && r.status === 'Approved' && (r.type === 'Annual' || r.type.startsWith('Half Day')))
+    .reduce((sum, r) => sum + Number(r.days || 0), 0);
+}
+
+function getPendingUsed(staff) {
+  return records
+    .filter(r => r.staff === staff && r.status === 'Pending' && (r.type === 'Annual' || r.type.startsWith('Half Day')))
+    .reduce((sum, r) => sum + Number(r.days || 0), 0);
+}
+
+window.editBalance = (staff) => {
+  const cur = Number(baseBalances[staff] ?? 0);
+  const input = prompt(`Set starting / remaining balance for ${staff} (e.g. after April reset):`, cur);
+  if (input === null) return;
+  const val = parseFloat(input);
+  if (isNaN(val)) return;
+  baseBalances[staff] = val;
+  saveAndSync();
+  render();
+};
+
+window.setStatus = (idx, status) => {
+  if (!isApprover) {
+    alert('Only Mal or Young can approve or reject requests.');
+    return;
+  }
+  records[idx].status = status;
+  records[idx].decidedBy = curUser;
+  saveAndSync();
+  render();
+};
+
+window.delRecord = (idx) => {
+  if (!confirm('Delete this leave record?')) return;
+  records.splice(idx, 1);
+  saveAndSync();
+  render();
+};
+
+function renderBalances() {
+  $('balGrid').innerHTML = STAFF_LIST.map(staff => {
+    const base = Number(baseBalances[staff] ?? 0);
+    const used = getApprovedUsed(staff);
+    const pending = getPendingUsed(staff);
+    const rem = +(base - used).toFixed(1);
+    return `
+      <div class="bal-card">
+        <div class="bal-top">
+          <span class="bal-name">${staff}</span>
+          <button type="button" class="bal-edit" onclick="editBalance('${staff}')">Edit Base</button>
+        </div>
+        <div class="bal-main" style="color:${rem < 0 ? '#dc2626' : 'var(--accent)'};">${rem}d</div>
+        <div class="bal-sub">
+          Base: ${base}d &middot; Approved: -${used}d<br>
+          Pending request: ${pending}d
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCalendar() {
+  const monthName = new Date(viewYear, viewMonth, 1).toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+  $('calTitle').textContent = monthName;
+
+  const dows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+
+  const first = new Date(viewYear, viewMonth, 1);
+  const startOffset = (first.getDay() + 6) % 7; // Mon=0
+  const gridStart = new Date(viewYear, viewMonth, 1 - startOffset);
+  const todayStr = fmtDate(new Date());
+
+  for (let i = 0; i < 42; i++) {
+    const cur = new Date(gridStart);
+    cur.setDate(gridStart.getDate() + i);
+    const ds = fmtDate(cur);
+    const inMonth = cur.getMonth() === viewMonth;
+    const isWknd = cur.getDay() === 0 || cur.getDay() === 6;
+
+    const chips = [];
+    if (ENGLAND_HOLIDAYS[ds]) {
+      chips.push(`<div class="ev-chip ev-hol" title="${ENGLAND_HOLIDAYS[ds]}">🎉 ${ENGLAND_HOLIDAYS[ds]}</div>`);
+    }
+    records.forEach(r => {
+      if (ds >= r.start && ds <= r.end) {
+        const cls = r.status === 'Approved' ? 'ev-approved' : (r.status === 'Rejected' ? 'ev-rejected' : 'ev-pending');
+        const label = r.type.startsWith('Half Day') ? `${r.staff} (0.5d)` : r.staff;
+        chips.push(`<div class="ev-chip ${cls}" title="${r.staff} - ${r.type} (${r.status})">${label}</div>`);
+      }
+    });
+
+    html += `
+      <div class="cal-cell ${inMonth ? '' : 'other'} ${isWknd ? 'weekend' : ''} ${ds === todayStr ? 'today' : ''}">
+        <div class="cal-daynum">${cur.getDate()}</div>
+        ${chips.join('')}
+      </div>
+    `;
+  }
+  $('calGrid').innerHTML = html;
+}
+
+function renderTable() {
+  $('leaveBody').innerHTML = records.length
+    ? records.map((r, idx) => {
+        const stCls = r.status.toLowerCase();
+        const actions = [];
+        if (isApprover && r.status === 'Pending') {
+          actions.push(`<button class="btn-sm btn-approve" onclick="setStatus(${idx},'Approved')">Approve</button>`);
+          actions.push(`<button class="btn-sm btn-reject" onclick="setStatus(${idx},'Rejected')">Reject</button>`);
+        }
+        if (isApprover || r.staff.toLowerCase() === curUser.toLowerCase()) {
+          actions.push(`<button class="btn-sm btn-del" onclick="delRecord(${idx})">Delete</button>`);
+        }
+        return `
+          <tr>
+            <td style="font-weight:800;">${r.staff}</td>
+            <td>${r.type}</td>
+            <td>${r.start}</td>
+            <td>${r.end}</td>
+            <td style="font-weight:800;">${r.days}d</td>
+            <td><span class="pill ${stCls}">${r.status}</span></td>
+            <td style="font-size:12px;color:var(--text-secondary);">
+              ${r.note || '—'}
+              ${r.decidedBy ? `<div style="font-size:10px;color:var(--text-muted);">by ${r.decidedBy}</div>` : ''}
+            </td>
+            <td style="text-align:right;white-space:nowrap;display:flex;justify-content:flex-end;gap:4px;">
+              ${actions.join('')}
+            </td>
+          </tr>
+        `;
+      }).join('')
+    : '<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No leave requests yet.</td></tr>';
+}
+
+function render() {
+  renderBalances();
+  renderCalendar();
+  renderTable();
+}
+
+const today = fmtDate(new Date());
+$('lStart').value = today;
+$('lEnd').value = today;
+
+$('lType').addEventListener('change', () => {
+  if ($('lType').value.startsWith('Half Day')) {
+    $('lEnd').value = $('lStart').value;
+  }
+});
+$('lStart').addEventListener('change', () => {
+  if ($('lType').value.startsWith('Half Day') || $('lEnd').value < $('lStart').value) {
+    $('lEnd').value = $('lStart').value;
+  }
+});
+
+$('leaveForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const staff = $('lStaff').value;
+  const type = $('lType').value;
+  const start = $('lStart').value;
+  const end = type.startsWith('Half Day') ? start : $('lEnd').value;
+  const note = $('lNote').value.trim();
+  const days = calcWorkingDays(start, end, type);
+
+  if (days <= 0) {
+    alert('Selected dates contain only weekends or Bank Holidays.');
+    return;
+  }
+
+  records.unshift({
+    staff, type, start, end, days, note,
+    status: 'Pending',
+    decidedBy: ''
+  });
+  saveAndSync();
+  render();
+  e.target.reset();
+  $('lStart').value = today;
+  $('lEnd').value = today;
+});
+
+$('prevMonthBtn').onclick = () => {
+  viewMonth--;
+  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+  renderCalendar();
+};
+$('nextMonthBtn').onclick = () => {
+  viewMonth++;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  renderCalendar();
+};
+$('todayMonthBtn').onclick = () => {
+  const n = new Date();
+  viewYear = n.getFullYear();
+  viewMonth = n.getMonth();
+  renderCalendar();
+};
+
+render();
+pullFromSheet();
+</script>
+</body>
+</html>
