@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Manager Daily Note | JOI MATE</title>
+<style>
+:root {
+  --bg-base: #e7eaee;
+  --bg-surface: #f4f6f8;
+  --bg-card: #ffffff;
+  --border: #d5dbe2;
+  --border-strong: #b8c2ce;
+  --nav-bg: #18202b;
+  --text-primary: #1a2330;
+  --text-secondary: #4e5d6f;
+  --text-muted: #768597;
+  --accent: #2b384a;
+  --amber: #b45309;
+  --green: #059669;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.topbar {
+  background: var(--nav-bg);
+  color: #f1f5f9;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid #263140;
+}
+
+.topbar-left { display: flex; align-items: center; gap: 12px; }
+.hub-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #edf1f5;
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.hub-btn:hover { background: rgba(255,255,255,0.15); }
+.brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+.brand-sub { font-size: 10px; font-weight: 600; color: #8c9aab; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  color: #edf1f5;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.top-btn:hover { background: rgba(255,255,255,0.16); }
+.top-btn.primary {
+  background: #10b981;
+  border-color: #10b981;
+  color: #052e16;
+}
+.top-btn.primary:hover { background: #34d399; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px; }
+
+.toolbar {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.toolbar label { font-size: 11px; font-weight: 800; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+.toolbar input[type="date"] {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cloud-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #166534;
+}
+.cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
+.cloud-badge.err { background: #fee2e2; color: #991b1b; }
+
+.site-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.site-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-head {
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.site-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-group label {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.lbl-work { color: #2b4c7e; }
+.lbl-check { color: #9a5b13; }
+.lbl-deliver { color: #1f6f54; }
+
+.note-ta {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  resize: none;
+  overflow: hidden;
+  min-height: 54px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.note-ta:focus { border-color: var(--accent); }
+
+.copy-mini {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.copy-mini:hover { background: var(--bg-card); color: var(--text-primary); border-color: var(--border-strong); }
+
+.del-mini {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 2px 5px;
+}
+.del-mini:hover { color: #dc2626; }
+
+@media (max-width: 600px) {
+  .site-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="hub-btn" href="./index.html">← Hub</a>
+    <div>
+      <div class="brand-title">Site Manager Daily Note</div>
+      <div class="brand-sub">JOI MATE · MOD-10</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="top-btn" id="addSiteBtn" type="button">+ Add Site</button>
+    <button class="top-btn primary" id="copyAllBtn" type="button">Copy Daily Report</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <label for="noteDate">Date</label>
+      <input type="date" id="noteDate">
+      <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
+    </div>
+    <div class="toolbar-left">
+      <span id="authorHint" style="font-size:12px;color:var(--text-secondary);font-weight:600;"></span>
+      <button class="copy-mini" id="clearDayBtn" type="button">Clear Today</button>
+    </div>
+  </div>
+
+  <div class="site-grid" id="siteGrid"></div>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
+const STORAGE_KEY = 'joi_mate_manager_notes_v1';
+const USER_KEY = 'joi_mate_user_name';
+
+const DEFAULT_SITES = [
+  '37 ALBEMARLE GARDENS, KT3 5BB',
+  '37 THE DOWNS, SW20 8HG',
+  '38 CLEVELAND RD, W13 8AR',
+  '51 LOFTUS ROAD, W12 7EH',
+  '58 THE MALL, N14 6LL',
+  '16 ENMORE ROAD, SW15 6LL',
+  '11 BEMISH RD, SW15 1DG',
+  '49 ELMFIELD ROAD, SW17',
+  '70 MEADOWCOURT ROAD, SE3 9DP'
+];
+
+const $ = id => document.getElementById(id);
+const todayStr = new Date().toISOString().slice(0, 10);
+$('noteDate').value = todayStr;
+
+const curUser = localStorage.getItem(USER_KEY) || 'Manager';
+$('authorHint').textContent = `Logged in as ${curUser}`;
+
+let allNotes = loadLocal();
+let syncTimer = null;
+
+function loadLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {};
+}
+
+function getDateSites(dateStr) {
+  if (!allNotes[dateStr]) {
+    allNotes[dateStr] = DEFAULT_SITES.map(site => ({
+      site, work: '', check: '', deliver: ''
+    }));
+  }
+  return allNotes[dateStr];
+}
+
+function setCloudStatus(text, cls) {
+  const el = $('cloudBadge');
+  el.textContent = text;
+  el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+}
+
+function saveAndSync() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(allNotes));
+  setCloudStatus('☁ Syncing...', 'syncing');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ managerNotes: allNotes })
+    })
+    .then(r => r.json())
+    .then(json => {
+      if (json && json.ok) setCloudStatus('☁ Synced', '');
+      else setCloudStatus('☁ Sync Error', 'err');
+    })
+    .catch(() => setCloudStatus('☁ Offline', 'err'));
+  }, 600);
+}
+
+async function pullFromSheet() {
+  setCloudStatus('☁ Loading...', 'syncing');
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+    if (json && json.ok && json.data && json.data.managerNotes) {
+      allNotes = json.data.managerNotes;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(allNotes));
+      render();
+    }
+    setCloudStatus('☁ Synced', '');
+  } catch {
+    setCloudStatus('☁ Offline', 'err');
+  }
+}
+
+function autoResizeAll() {
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.note-ta').forEach(ta => {
+      ta.style.height = 'auto';
+      ta.style.height = (ta.scrollHeight + 2) + 'px';
+    });
+  });
+}
+
+window.updateField = (idx, field, val) => {
+  const list = getDateSites($('noteDate').value);
+  if (!list[idx]) return;
+  list[idx][field] = val;
+  saveAndSync();
+};
+
+window.deleteSite = (idx) => {
+  const list = getDateSites($('noteDate').value);
+  if (!confirm(`Remove "${list[idx].site}" from today's list?`)) return;
+  list.splice(idx, 1);
+  saveAndSync();
+  render();
+};
+
+window.copySite = (idx, btn) => {
+  const d = $('noteDate').value;
+  const item = getDateSites(d)[idx];
+  let out = `📅 *${d}* (${curUser})\n📍 *${item.site}*\n`;
+  if (item.work.trim()) out += `\n• WORK TODAY:\n${item.work.trim()}\n`;
+  if (item.check.trim()) out += `\n• NEED TO CHECK:\n${item.check.trim()}\n`;
+  if (item.deliver.trim()) out += `\n• NEED TO DELIVER:\n${item.deliver.trim()}\n`;
+  navigator.clipboard.writeText(out).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 1200);
+  });
+};
+
+function render() {
+  const list = getDateSites($('noteDate').value);
+  $('siteGrid').innerHTML = list.map((item, idx) => `
+    <div class="site-card">
+      <div class="site-head">
+        <span class="site-name">📍 ${item.site}</span>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button class="copy-mini" type="button" onclick="copySite(${idx}, this)">Copy</button>
+          <button class="del-mini" type="button" title="Remove site" onclick="deleteSite(${idx})">✕</button>
+        </div>
+      </div>
+      <div class="site-body">
+        <div class="note-group">
+          <label class="lbl-work">Work Today</label>
+          <textarea class="note-ta" placeholder="Today's work..."
+            oninput="this.style.height='auto';this.style.height=(this.scrollHeight+2)+'px';updateField(${idx},'work',this.value)">${item.work || ''}</textarea>
+        </div>
+        <div class="note-group">
+          <label class="lbl-check">Need to Check</label>
+          <textarea class="note-ta" placeholder="Items to inspect or confirm..."
+            oninput="this.style.height='auto';this.style.height=(this.scrollHeight+2)+'px';updateField(${idx},'check',this.value)">${item.check || ''}</textarea>
+        </div>
+        <div class="note-group">
+          <label class="lbl-deliver">Need to Deliver</label>
+          <textarea class="note-ta" placeholder="Materials / tools to deliver..."
+            oninput="this.style.height='auto';this.style.height=(this.scrollHeight+2)+'px';updateField(${idx},'deliver',this.value)">${item.deliver || ''}</textarea>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  autoResizeAll();
+}
+
+$('noteDate').addEventListener('change', render);
+
+$('addSiteBtn').addEventListener('click', () => {
+  const name = prompt('Enter site address / name:');
+  if (!name || !name.trim()) return;
+  const list = getDateSites($('noteDate').value);
+  list.push({ site: name.trim().toUpperCase(), work: '', check: '', deliver: '' });
+  saveAndSync();
+  render();
+});
+
+$('clearDayBtn').addEventListener('click', () => {
+  const d = $('noteDate').value;
+  if (!confirm(`Clear all notes for ${d}?`)) return;
+  allNotes[d] = getDateSites(d).map(x => ({ site: x.site, work: '', check: '', deliver: '' }));
+  saveAndSync();
+  render();
+});
+
+$('copyAllBtn').addEventListener('click', () => {
+  const d = $('noteDate').value;
+  const list = getDateSites(d);
+  const filled = list.filter(i => i.work.trim() || i.check.trim() || i.deliver.trim());
+  if (!filled.length) {
+    alert('No notes entered yet for today.');
+    return;
+  }
+  let out = `📅 *SITE MANAGER DAILY REPORT — ${d}*\n👤 Reporter: ${curUser}\n`;
+  filled.forEach(item => {
+    out += `\n━━━━━━━━━━━━━━━━\n📍 *${item.site}*\n`;
+    if (item.work.trim()) out += `\n*WORK TODAY:*\n${item.work.trim()}\n`;
+    if (item.check.trim()) out += `\n*NEED TO CHECK:*\n${item.check.trim()}\n`;
+    if (item.deliver.trim()) out += `\n*NEED TO DELIVER:*\n${item.deliver.trim()}\n`;
+  });
+  navigator.clipboard.writeText(out).then(() => {
+    const btn = $('copyAllBtn');
+    btn.textContent = 'Copied Report!';
+    setTimeout(() => btn.textContent = 'Copy Daily Report', 1500);
+  });
+});
+
+render();
+pullFromSheet();
+</script>
+</body>
+</html>
