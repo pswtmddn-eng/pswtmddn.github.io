@@ -129,7 +129,7 @@ body {
 /* Balance Cards */
 .bal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
 }
 .bal-card {
@@ -138,20 +138,8 @@ body {
   border-radius: 10px;
   padding: 14px;
 }
-.bal-card.director {
-  background: #f0f9ff;
-  border-color: #bae6fd;
-}
 .bal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .bal-name { font-size: 14px; font-weight: 800; color: var(--text-primary); }
-.bal-tag {
-  font-size: 10px;
-  font-weight: 800;
-  background: var(--dir-bg);
-  color: var(--dir-text);
-  padding: 2px 7px;
-  border-radius: 99px;
-}
 .bal-edit {
   font-size: 11px;
   font-weight: 700;
@@ -163,7 +151,6 @@ body {
   cursor: pointer;
 }
 .bal-main { font-size: 26px; font-weight: 900; color: var(--accent); margin: 6px 0 4px; }
-.bal-card.director .bal-main { color: var(--dir-text); font-size: 20px; }
 .bal-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
 /* Form */
@@ -359,18 +346,18 @@ tr:last-child td { border-bottom: none; }
     <div class="card-head">
       <h2>Request Leave / Holiday</h2>
       <span style="font-size:11px;color:var(--text-secondary);font-weight:600;">
-        Approvers: <strong>Mal</strong> &amp; <strong>Young</strong> · Weekends &amp; England Bank Holidays auto-excluded
+        Approvers: <strong>Mal</strong> &amp; <strong>Young</strong> (cannot approve own request) · Weekends &amp; England Bank Holidays auto-excluded
       </span>
     </div>
     <form id="leaveForm" class="form-grid">
       <div>
-        <label for="lStaff">Staff / Director</label>
+        <label for="lStaff">Name</label>
         <select id="lStaff">
           <option value="Jungbo">Jungbo</option>
           <option value="Park">Park</option>
           <option value="Bomi">Bomi</option>
-          <option value="Mal">Mal (Director - No Deduction)</option>
-          <option value="Young">Young (Director - No Deduction)</option>
+          <option value="Mal">Mal</option>
+          <option value="Young">Young</option>
         </select>
       </div>
       <div>
@@ -416,8 +403,8 @@ tr:last-child td { border-bottom: none; }
     <div class="cal-grid" id="calGrid"></div>
     <div class="legend">
       <span><i class="dot" style="background:var(--amber-bg);border:1px solid #fcd34d;"></i> Pending (Waiting)</span>
-      <span><i class="dot" style="background:var(--green-bg);border:1px solid #86efac;"></i> Approved (Staff)</span>
-      <span><i class="dot" style="background:var(--dir-bg);border:1px solid #7dd3fc;"></i> Director (No Deduction)</span>
+      <span><i class="dot" style="background:var(--green-bg);border:1px solid #86efac;"></i> Approved</span>
+      <span><i class="dot" style="background:var(--dir-bg);border:1px solid #7dd3fc;"></i> Approved (Mal / Young)</span>
       <span><i class="dot" style="background:var(--red-bg);border:1px solid #fca5a5;"></i> Rejected</span>
       <span><i class="dot" style="background:var(--hol-bg);"></i> England Bank Holiday</span>
     </div>
@@ -437,7 +424,7 @@ tr:last-child td { border-bottom: none; }
             <th>Type</th>
             <th>From</th>
             <th>To</th>
-            <th>Days Deducted</th>
+            <th>Days</th>
             <th>Status</th>
             <th>Note / By</th>
             <th style="text-align:right;">Actions</th>
@@ -493,7 +480,7 @@ const isDirector = name => DIRECTORS.some(d => d.toLowerCase() === String(name).
 
 $('userBadge').textContent = `User: ${curUser}${isApprover ? ' (Approver)' : ''}`;
 $('approverHint').textContent = isApprover
-  ? 'You can Approve or Reject pending requests.'
+  ? 'You can Approve or Reject others’ pending requests (not your own).'
   : 'Only Mal or Young can Approve / Reject requests.';
 
 if (ALL_MEMBERS.some(s => s.toLowerCase() === curUser.toLowerCase())) {
@@ -594,7 +581,7 @@ function updatePreview() {
   const res = calcWorkingDays(start, end, type);
 
   if (isDirector(staff)) {
-    $('dayPreview').innerHTML = `Selected: <strong>${res.total} day(s)</strong> · <strong>${staff} (Director)</strong> — No leave deduction (shown on calendar only).`;
+    $('dayPreview').innerHTML = `Selected: <strong>${res.total} day(s)</strong> · <strong>${staff}</strong> — No balance deduction (pending approval from the other approver).`;
   } else {
     $('dayPreview').innerHTML =
       `Selected span: ${res.total} day(s) · Weekends / Bank Holidays excluded: <strong>-${res.excluded}d</strong> → Will deduct: <strong>${res.work} working day(s)</strong>`;
@@ -627,12 +614,17 @@ window.editBalance = (staff) => {
 };
 
 window.setStatus = (idx, status) => {
+  const rec = records[idx];
   if (!isApprover) {
     alert('Only Mal or Young can approve or reject requests.');
     return;
   }
-  records[idx].status = status;
-  records[idx].decidedBy = curUser;
+  if (rec.staff.toLowerCase() === curUser.toLowerCase()) {
+    alert('You cannot approve or reject your own request.');
+    return;
+  }
+  rec.status = status;
+  rec.decidedBy = curUser;
   saveAndSync();
   render();
 };
@@ -645,7 +637,7 @@ window.delRecord = (idx) => {
 };
 
 function renderBalances() {
-  const staffCards = STAFF_LIST.map(staff => {
+  $('balGrid').innerHTML = STAFF_LIST.map(staff => {
     const base = Number(baseBalances[staff] ?? 0);
     const used = getApprovedUsed(staff);
     const pending = getPendingUsed(staff);
@@ -663,26 +655,7 @@ function renderBalances() {
         </div>
       </div>
     `;
-  });
-
-  const dirCards = DIRECTORS.map(name => {
-    const count = records.filter(r => r.staff === name && r.status !== 'Rejected').length;
-    return `
-      <div class="bal-card director">
-        <div class="bal-top">
-          <span class="bal-name">${name}</span>
-          <span class="bal-tag">Director</span>
-        </div>
-        <div class="bal-main">No Limit</div>
-        <div class="bal-sub">
-          No leave deduction<br>
-          Logged entries: ${count}
-        </div>
-      </div>
-    `;
-  });
-
-  $('balGrid').innerHTML = [...staffCards, ...dirCards].join('');
+  }).join('');
 }
 
 function renderCalendar() {
@@ -711,7 +684,7 @@ function renderCalendar() {
     records.forEach(r => {
       if (ds >= r.start && ds <= r.end) {
         let cls = r.status === 'Approved' ? 'ev-approved' : (r.status === 'Rejected' ? 'ev-rejected' : 'ev-pending');
-        if (isDirector(r.staff) && r.status !== 'Rejected') cls = 'ev-director';
+        if (isDirector(r.staff) && r.status === 'Approved') cls = 'ev-director';
         const label = r.type.startsWith('Half Day') ? `${r.staff} (0.5d)` : r.staff;
         chips.push(`<div class="ev-chip ${cls}" title="${r.staff} - ${r.type} (${r.status})">${label}</div>`);
       }
@@ -732,21 +705,23 @@ function renderTable() {
     ? records.map((r, idx) => {
         const stCls = r.status.toLowerCase();
         const dir = isDirector(r.staff);
+        const isOwn = r.staff.toLowerCase() === curUser.toLowerCase();
         const actions = [];
-        if (isApprover && r.status === 'Pending') {
+
+        if (isApprover && r.status === 'Pending' && !isOwn) {
           actions.push(`<button class="btn-sm btn-approve" onclick="setStatus(${idx},'Approved')">Approve</button>`);
           actions.push(`<button class="btn-sm btn-reject" onclick="setStatus(${idx},'Rejected')">Reject</button>`);
         }
-        if (isApprover || r.staff.toLowerCase() === curUser.toLowerCase()) {
+        if (isApprover || isOwn) {
           actions.push(`<button class="btn-sm btn-del" onclick="delRecord(${idx})">Delete</button>`);
         }
         return `
           <tr>
-            <td style="font-weight:800;">${r.staff}${dir ? ' <span class="bal-tag">Director</span>' : ''}</td>
+            <td style="font-weight:800;">${r.staff}</td>
             <td>${r.type}</td>
             <td>${r.start}</td>
             <td>${r.end}</td>
-            <td style="font-weight:800;">${dir ? '0d (N/A)' : `${r.days}d`}</td>
+            <td style="font-weight:800;">${dir ? '—' : `${r.days}d`}</td>
             <td><span class="pill ${stCls}">${r.status}</span></td>
             <td style="font-size:12px;color:var(--text-secondary);">
               ${r.note || '—'}
@@ -805,8 +780,8 @@ $('leaveForm').addEventListener('submit', (e) => {
     end,
     days: dir ? 0 : calc.work,
     note,
-    status: dir ? 'Approved' : 'Pending',
-    decidedBy: dir ? 'Auto (Director)' : ''
+    status: 'Pending',
+    decidedBy: ''
   });
   saveAndSync();
   render();
