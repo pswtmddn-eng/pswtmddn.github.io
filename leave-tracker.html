@@ -24,6 +24,8 @@
   --red-bg: #fee2e2;
   --hol-bg: #ede9fe;
   --hol-text: #5b21b6;
+  --dir-bg: #e0f2fe;
+  --dir-text: #075985;
 }
 
 * {
@@ -127,7 +129,7 @@ body {
 /* Balance Cards */
 .bal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px;
 }
 .bal-card {
@@ -136,8 +138,20 @@ body {
   border-radius: 10px;
   padding: 14px;
 }
-.bal-top { display: flex; justify-content: space-between; align-items: center; }
+.bal-card.director {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+.bal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .bal-name { font-size: 14px; font-weight: 800; color: var(--text-primary); }
+.bal-tag {
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--dir-bg);
+  color: var(--dir-text);
+  padding: 2px 7px;
+  border-radius: 99px;
+}
 .bal-edit {
   font-size: 11px;
   font-weight: 700;
@@ -149,6 +163,7 @@ body {
   cursor: pointer;
 }
 .bal-main { font-size: 26px; font-weight: 900; color: var(--accent); margin: 6px 0 4px; }
+.bal-card.director .bal-main { color: var(--dir-text); font-size: 20px; }
 .bal-sub { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
 
 /* Form */
@@ -178,6 +193,18 @@ input, select {
   outline: none;
 }
 input:focus, select:focus { border-color: var(--accent); }
+
+.preview-bar {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px dashed var(--border-strong);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+.preview-bar strong { color: var(--accent); }
 
 .btn {
   background: var(--nav-bg);
@@ -264,6 +291,7 @@ input:focus, select:focus { border-color: var(--accent); }
 .ev-pending { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
 .ev-approved { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
 .ev-rejected { background: var(--red-bg); color: var(--red); text-decoration: line-through; opacity: 0.7; }
+.ev-director { background: var(--dir-bg); color: var(--dir-text); border: 1px solid #7dd3fc; }
 
 .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-secondary); }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
@@ -336,11 +364,13 @@ tr:last-child td { border-bottom: none; }
     </div>
     <form id="leaveForm" class="form-grid">
       <div>
-        <label for="lStaff">Staff</label>
+        <label for="lStaff">Staff / Director</label>
         <select id="lStaff">
           <option value="Jungbo">Jungbo</option>
           <option value="Park">Park</option>
           <option value="Bomi">Bomi</option>
+          <option value="Mal">Mal (Director - No Deduction)</option>
+          <option value="Young">Young (Director - No Deduction)</option>
         </select>
       </div>
       <div>
@@ -369,6 +399,7 @@ tr:last-child td { border-bottom: none; }
         <button type="submit" class="btn" style="width:100%;">Submit Request</button>
       </div>
     </form>
+    <div class="preview-bar" id="dayPreview">Calculating working days...</div>
   </div>
 
   <!-- 3. Calendar View with England Bank Holidays -->
@@ -385,7 +416,8 @@ tr:last-child td { border-bottom: none; }
     <div class="cal-grid" id="calGrid"></div>
     <div class="legend">
       <span><i class="dot" style="background:var(--amber-bg);border:1px solid #fcd34d;"></i> Pending (Waiting)</span>
-      <span><i class="dot" style="background:var(--green-bg);border:1px solid #86efac;"></i> Approved</span>
+      <span><i class="dot" style="background:var(--green-bg);border:1px solid #86efac;"></i> Approved (Staff)</span>
+      <span><i class="dot" style="background:var(--dir-bg);border:1px solid #7dd3fc;"></i> Director (No Deduction)</span>
       <span><i class="dot" style="background:var(--red-bg);border:1px solid #fca5a5;"></i> Rejected</span>
       <span><i class="dot" style="background:var(--hol-bg);"></i> England Bank Holiday</span>
     </div>
@@ -401,11 +433,11 @@ tr:last-child td { border-bottom: none; }
       <table>
         <thead>
           <tr>
-            <th>Staff</th>
+            <th>Name</th>
             <th>Type</th>
             <th>From</th>
             <th>To</th>
-            <th>Days</th>
+            <th>Days Deducted</th>
             <th>Status</th>
             <th>Note / By</th>
             <th style="text-align:right;">Actions</th>
@@ -424,9 +456,10 @@ const BAL_KEY     = 'joi_mate_leave_balances_v2';
 const USER_KEY    = 'joi_mate_user_name';
 
 const APPROVERS = ['mal', 'young'];
+const DIRECTORS = ['Mal', 'Young'];
 const STAFF_LIST = ['Jungbo', 'Park', 'Bomi'];
+const ALL_MEMBERS = [...STAFF_LIST, ...DIRECTORS];
 
-// Current remaining balances as of Dec 2026 (before new approved deductions)
 const DEFAULT_BALANCES = {
   Jungbo: 2.0,
   Park: 8.5,
@@ -456,20 +489,21 @@ const ENGLAND_HOLIDAYS = {
 const $ = id => document.getElementById(id);
 const curUser = localStorage.getItem(USER_KEY) || 'Guest';
 const isApprover = APPROVERS.includes(curUser.toLowerCase());
+const isDirector = name => DIRECTORS.some(d => d.toLowerCase() === String(name).toLowerCase());
 
 $('userBadge').textContent = `User: ${curUser}${isApprover ? ' (Approver)' : ''}`;
 $('approverHint').textContent = isApprover
   ? 'You can Approve or Reject pending requests.'
   : 'Only Mal or Young can Approve / Reject requests.';
 
-if (STAFF_LIST.some(s => s.toLowerCase() === curUser.toLowerCase())) {
-  $('lStaff').value = STAFF_LIST.find(s => s.toLowerCase() === curUser.toLowerCase());
+if (ALL_MEMBERS.some(s => s.toLowerCase() === curUser.toLowerCase())) {
+  $('lStaff').value = ALL_MEMBERS.find(s => s.toLowerCase() === curUser.toLowerCase());
 }
 
 let records = loadLocal(STORAGE_KEY, []);
 let baseBalances = loadLocal(BAL_KEY, { ...DEFAULT_BALANCES });
 let viewYear = new Date().getFullYear();
-let viewMonth = new Date().getMonth(); // 0-11
+let viewMonth = new Date().getMonth();
 let syncTimer = null;
 
 function loadLocal(key, fallback) {
@@ -535,28 +569,47 @@ function fmtDate(d) {
 }
 
 function calcWorkingDays(startStr, endStr, type) {
-  if (type.startsWith('Half Day')) return 0.5;
+  if (type.startsWith('Half Day')) return { work: 0.5, total: 0.5, excluded: 0 };
   const s = new Date(startStr + 'T12:00:00');
   const e = new Date(endStr + 'T12:00:00');
-  if (e < s) return 0;
-  let count = 0;
+  if (e < s) return { work: 0, total: 0, excluded: 0 };
+  let work = 0, total = 0, excluded = 0;
   const cur = new Date(s);
   while (cur <= e) {
+    total++;
     const dow = cur.getDay();
     const ds = fmtDate(cur);
-    if (dow !== 0 && dow !== 6 && !ENGLAND_HOLIDAYS[ds]) count++;
+    if (dow === 0 || dow === 6 || ENGLAND_HOLIDAYS[ds]) excluded++;
+    else work++;
     cur.setDate(cur.getDate() + 1);
   }
-  return count;
+  return { work, total, excluded };
+}
+
+function updatePreview() {
+  const staff = $('lStaff').value;
+  const type = $('lType').value;
+  const start = $('lStart').value;
+  const end = type.startsWith('Half Day') ? start : $('lEnd').value;
+  const res = calcWorkingDays(start, end, type);
+
+  if (isDirector(staff)) {
+    $('dayPreview').innerHTML = `Selected: <strong>${res.total} day(s)</strong> · <strong>${staff} (Director)</strong> — No leave deduction (shown on calendar only).`;
+  } else {
+    $('dayPreview').innerHTML =
+      `Selected span: ${res.total} day(s) · Weekends / Bank Holidays excluded: <strong>-${res.excluded}d</strong> → Will deduct: <strong>${res.work} working day(s)</strong>`;
+  }
 }
 
 function getApprovedUsed(staff) {
+  if (isDirector(staff)) return 0;
   return records
     .filter(r => r.staff === staff && r.status === 'Approved' && (r.type === 'Annual' || r.type.startsWith('Half Day')))
     .reduce((sum, r) => sum + Number(r.days || 0), 0);
 }
 
 function getPendingUsed(staff) {
+  if (isDirector(staff)) return 0;
   return records
     .filter(r => r.staff === staff && r.status === 'Pending' && (r.type === 'Annual' || r.type.startsWith('Half Day')))
     .reduce((sum, r) => sum + Number(r.days || 0), 0);
@@ -592,7 +645,7 @@ window.delRecord = (idx) => {
 };
 
 function renderBalances() {
-  $('balGrid').innerHTML = STAFF_LIST.map(staff => {
+  const staffCards = STAFF_LIST.map(staff => {
     const base = Number(baseBalances[staff] ?? 0);
     const used = getApprovedUsed(staff);
     const pending = getPendingUsed(staff);
@@ -610,7 +663,26 @@ function renderBalances() {
         </div>
       </div>
     `;
-  }).join('');
+  });
+
+  const dirCards = DIRECTORS.map(name => {
+    const count = records.filter(r => r.staff === name && r.status !== 'Rejected').length;
+    return `
+      <div class="bal-card director">
+        <div class="bal-top">
+          <span class="bal-name">${name}</span>
+          <span class="bal-tag">Director</span>
+        </div>
+        <div class="bal-main">No Limit</div>
+        <div class="bal-sub">
+          No leave deduction<br>
+          Logged entries: ${count}
+        </div>
+      </div>
+    `;
+  });
+
+  $('balGrid').innerHTML = [...staffCards, ...dirCards].join('');
 }
 
 function renderCalendar() {
@@ -621,7 +693,7 @@ function renderCalendar() {
   let html = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
 
   const first = new Date(viewYear, viewMonth, 1);
-  const startOffset = (first.getDay() + 6) % 7; // Mon=0
+  const startOffset = (first.getDay() + 6) % 7;
   const gridStart = new Date(viewYear, viewMonth, 1 - startOffset);
   const todayStr = fmtDate(new Date());
 
@@ -638,7 +710,8 @@ function renderCalendar() {
     }
     records.forEach(r => {
       if (ds >= r.start && ds <= r.end) {
-        const cls = r.status === 'Approved' ? 'ev-approved' : (r.status === 'Rejected' ? 'ev-rejected' : 'ev-pending');
+        let cls = r.status === 'Approved' ? 'ev-approved' : (r.status === 'Rejected' ? 'ev-rejected' : 'ev-pending');
+        if (isDirector(r.staff) && r.status !== 'Rejected') cls = 'ev-director';
         const label = r.type.startsWith('Half Day') ? `${r.staff} (0.5d)` : r.staff;
         chips.push(`<div class="ev-chip ${cls}" title="${r.staff} - ${r.type} (${r.status})">${label}</div>`);
       }
@@ -658,6 +731,7 @@ function renderTable() {
   $('leaveBody').innerHTML = records.length
     ? records.map((r, idx) => {
         const stCls = r.status.toLowerCase();
+        const dir = isDirector(r.staff);
         const actions = [];
         if (isApprover && r.status === 'Pending') {
           actions.push(`<button class="btn-sm btn-approve" onclick="setStatus(${idx},'Approved')">Approve</button>`);
@@ -668,18 +742,18 @@ function renderTable() {
         }
         return `
           <tr>
-            <td style="font-weight:800;">${r.staff}</td>
+            <td style="font-weight:800;">${r.staff}${dir ? ' <span class="bal-tag">Director</span>' : ''}</td>
             <td>${r.type}</td>
             <td>${r.start}</td>
             <td>${r.end}</td>
-            <td style="font-weight:800;">${r.days}d</td>
+            <td style="font-weight:800;">${dir ? '0d (N/A)' : `${r.days}d`}</td>
             <td><span class="pill ${stCls}">${r.status}</span></td>
             <td style="font-size:12px;color:var(--text-secondary);">
               ${r.note || '—'}
               ${r.decidedBy ? `<div style="font-size:10px;color:var(--text-muted);">by ${r.decidedBy}</div>` : ''}
             </td>
-            <td style="text-align:right;white-space:nowrap;display:flex;justify-content:flex-end;gap:4px;">
-              ${actions.join('')}
+            <td style="text-align:right;white-space:nowrap;">
+              <div style="display:flex;justify-content:flex-end;gap:4px;">${actions.join('')}</div>
             </td>
           </tr>
         `;
@@ -691,22 +765,23 @@ function render() {
   renderBalances();
   renderCalendar();
   renderTable();
+  updatePreview();
 }
 
 const today = fmtDate(new Date());
 $('lStart').value = today;
 $('lEnd').value = today;
 
+$('lStaff').addEventListener('change', updatePreview);
 $('lType').addEventListener('change', () => {
-  if ($('lType').value.startsWith('Half Day')) {
-    $('lEnd').value = $('lStart').value;
-  }
+  if ($('lType').value.startsWith('Half Day')) $('lEnd').value = $('lStart').value;
+  updatePreview();
 });
 $('lStart').addEventListener('change', () => {
-  if ($('lType').value.startsWith('Half Day') || $('lEnd').value < $('lStart').value) {
-    $('lEnd').value = $('lStart').value;
-  }
+  if ($('lType').value.startsWith('Half Day') || $('lEnd').value < $('lStart').value) $('lEnd').value = $('lStart').value;
+  updatePreview();
 });
+$('lEnd').addEventListener('change', updatePreview);
 
 $('leaveForm').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -715,23 +790,30 @@ $('leaveForm').addEventListener('submit', (e) => {
   const start = $('lStart').value;
   const end = type.startsWith('Half Day') ? start : $('lEnd').value;
   const note = $('lNote').value.trim();
-  const days = calcWorkingDays(start, end, type);
+  const dir = isDirector(staff);
+  const calc = calcWorkingDays(start, end, type);
 
-  if (days <= 0) {
+  if (!dir && calc.work <= 0) {
     alert('Selected dates contain only weekends or Bank Holidays.');
     return;
   }
 
   records.unshift({
-    staff, type, start, end, days, note,
-    status: 'Pending',
-    decidedBy: ''
+    staff,
+    type,
+    start,
+    end,
+    days: dir ? 0 : calc.work,
+    note,
+    status: dir ? 'Approved' : 'Pending',
+    decidedBy: dir ? 'Auto (Director)' : ''
   });
   saveAndSync();
   render();
   e.target.reset();
   $('lStart').value = today;
   $('lEnd').value = today;
+  updatePreview();
 });
 
 $('prevMonthBtn').onclick = () => {
