@@ -19,13 +19,17 @@
     }
     .topbar {
       background: rgba(18,24,32,0.94); border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20;
+      padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20; flex-wrap: wrap;
     }
     .topbar-left { display: flex; align-items: center; gap: 1rem; }
+    .topbar-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
     .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
     .back-btn:hover { border-color: var(--accent); color: var(--accent); }
     .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
     .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .cloud-badge { font-size: 0.72rem; font-weight: 800; padding: 0.35rem 0.7rem; border-radius: 99px; background: #dcfce7; color: #166534; }
+    .cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
+    .cloud-badge.err { background: #fee2e2; color: #991b1b; }
     main { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
     .btn { padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -59,7 +63,10 @@
         <div class="page-sub">MOD-06 &middot; JOI MATE</div>
       </div>
     </div>
-    <button class="btn btn-primary" id="toggleFormBtn">+ Add Site</button>
+    <div class="topbar-right">
+      <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
+      <button class="btn btn-primary" id="toggleFormBtn">+ Add Site</button>
+    </div>
   </header>
 
   <main>
@@ -68,8 +75,8 @@
       <div class="form-grid">
         <div class="field"><label for="fAddr">Site Address</label><input id="fAddr" placeholder="e.g. 12 High Street"></div>
         <div class="field"><label for="fPost">Postcode</label><input id="fPost" placeholder="e.g. KT3 5BB"></div>
-        <div class="field"><label for="fKeyLoc">Key Location (열쇠 장소)</label><input id="fKeyLoc" placeholder="e.g. Front porch wall, left side"></div>
-        <div class="field"><label for="fLockCode">Lock Code (자물쇠 비밀번호)</label><input id="fLockCode" placeholder="e.g. 1234"></div>
+        <div class="field"><label for="fKeyLoc">Key Location</label><input id="fKeyLoc" placeholder="e.g. Front porch wall, left side"></div>
+        <div class="field"><label for="fLockCode">Lock Code</label><input id="fLockCode" placeholder="e.g. 1234"></div>
         <div class="field" style="grid-column: 1 / -1;"><label for="fNote">Parking / Delivery Notes</label><input id="fNote" placeholder="e.g. Permit needed 10am-12pm"></div>
       </div>
       <div style="margin-top:0.85rem; display:flex; gap:0.5rem;">
@@ -80,8 +87,9 @@
 
     <div class="grid" id="siteGrid"></div>
   </main>
-<script src="./cloud-sync.js"></script>
+
   <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
     const KEY = 'joi_site_book_v2';
     const DEFAULTS = [
       { addr: '37 ALBERMARLE GARDEN', post: 'KT3 5BB', keyLoc: '-', lockCode: '-', note: 'Check front driveway access for pallet delivery' },
@@ -94,6 +102,44 @@
 
     let sites = loadSites();
     let editIdx = null;
+    let syncTimer = null;
+
+    function setCloudStatus(text, cls) {
+      const el = document.getElementById('cloudBadge');
+      el.textContent = text;
+      el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+    }
+
+    function pushSitesToSheet() {
+      setCloudStatus('☁ Syncing...', 'syncing');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => {
+        fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ siteBook: sites })
+        })
+        .then(r => r.json())
+        .then(json => setCloudStatus(json && json.ok ? '☁ Synced' : '☁ Sync Error', json && json.ok ? '' : 'err'))
+        .catch(() => setCloudStatus('☁ Offline', 'err'));
+      }, 500);
+    }
+
+    async function pullSitesFromSheet() {
+      setCloudStatus('☁ Loading...', 'syncing');
+      try {
+        const res = await fetch(API_URL);
+        const json = await res.json();
+        if (json && json.ok && json.data && Array.isArray(json.data.siteBook) && json.data.siteBook.length) {
+          sites = json.data.siteBook;
+          localStorage.setItem(KEY, JSON.stringify(sites));
+          render();
+        }
+        setCloudStatus('☁ Synced', '');
+      } catch {
+        setCloudStatus('☁ Offline', 'err');
+      }
+    }
 
     function loadSites() {
       try {
@@ -113,6 +159,7 @@
 
     function save() {
       localStorage.setItem(KEY, JSON.stringify(sites));
+      pushSitesToSheet();
     }
 
     function render() {
@@ -128,7 +175,7 @@
           <div class="info-line"><strong>Lock Code:</strong> <span class="code-badge">${s.lockCode || '-'}</span></div>
           <div class="info-line"><strong>Notes:</strong> ${s.note || '-'}</div>
           <div class="card-actions">
-            <button class="btn" onclick="copyAddr('${s.addr}, ${s.post}')">Copy</button>
+            <button class="btn" onclick="copyAddr('${s.addr.replace(/'/g, "\\'")}, ${s.post.replace(/'/g, "\\'")}')">Copy</button>
             <button class="btn" onclick="openEdit(${i})">Edit</button>
             <button class="btn" onclick="delSite(${i})" style="margin-left:auto;color:#ef4444;">Delete</button>
           </div>
@@ -211,6 +258,7 @@
     });
 
     render();
+    pullSitesFromSheet();
   </script>
 </body>
 </html>
