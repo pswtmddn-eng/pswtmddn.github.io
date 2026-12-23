@@ -159,7 +159,7 @@ textarea:focus{border-color:#f59e0b}
       </table>
     </div>
   </div>
-  <div class="hint">Tip: Toggle <strong>✨ Auto-Match</strong> to automatically pair products with different supplier names (e.g. <code>3600mm</code> vs <code>3.6m</code>, <code>PB</code> vs <code>Plasterboard</code>).</div>
+  <div class="hint">Tip: Toggle <strong>✨ Auto-Match</strong> to automatically pair products with different supplier names (e.g. <code>T/E</code> vs <code>Tapered Edge</code>, <code>3600mm</code> vs <code>3.6m</code>, <code>PB</code> vs <code>Plasterboard</code>).</div>
 </main>
 
 <!-- Bulk Paste Modal -->
@@ -196,74 +196,87 @@ function fmtDate(val) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-/* ---- Smart Name Normalization & Similarity Matcher ---- */
+/* ---- Smart Name Normalization & Similarity Matcher (v2) ---- */
 const STOP_WORDS = new Set([
-  'the','and','for','with','x','per','ea','each','of','in','to','a','std','standard','pack','pk','single'
+  'the','and','for','with','x','per','ea','each','of','in','to','a',
+  'std','standard','pack','pk','single','board','sheets','sheet','length'
 ]);
 
 const SYNONYMS = [
-  [/\bplaster\s*board\b|\bpb\b/g, 'plasterboard'],
-  [/\bmoisture\s*resistant\b|\bmr\b/g, 'moisture'],
-  [/\bfire\s*line\b|\bfire\s*rated\b|\bfr\b/g, 'fire'],
-  [/\bplywood\b|\bply\b/g, 'plywood'],
-  [/\bt\s*&\s*g\b|\btng\b|\btongue\s+and\s+groove\b/g, 'tg'],
-  [/\bchip\s*board\b/g, 'chipboard'],
-  [/\bregularised\b|\breg\b/g, 'reg'],
-  [/\btreated\b|\btan\b|\btanalised\b|\bgreen\b/g, 'treated'],
-  [/\bcarcassing\b|\btimber\b/g, 'timber'],
-  [/\bsquare\s*edge\b|\bse\b/g, 'se'],
-  [/\btapered\s*edge\b|\bte\b/g, 'te'],
-  [/\badhesive\b|\bglue\b/g, 'adhesive'],
-  [/\bmulti\s*finish\b|\bmultifinish\b/g, 'multifinish'],
-  [/\b2440\s*x\s*1220\b|\b2\.44\s*x\s*1\.22\b/g, '2440x1220'],
-  [/\b2400\s*x\s*1200\b|\b2\.4\s*x\s*1\.2\b|\b8\s*x\s*4\b/g, '2400x1200'],
-  [/\b2400\s*x\s*600\b|\b2\.4\s*x\s*0\.6\b/g, '2400x600'],
-  [/\b1800\s*x\s*900\b/g, '1800x900'],
-  [/\b4\s*x\s*2\b/g, '47x100'],
-  [/\b6\s*x\s*2\b/g, '47x150'],
-  [/\b8\s*x\s*2\b/g, '47x200'],
-  [/\b3\s*x\s*2\b/g, '47x75'],
-  [/\b2\s*x\s*1\b/g, '25x50']
+  [/t\s*\/\s*e|\btapered\s*edge\b/g, ' te '],
+  [/s\s*\/\s*e|\bsquare\s*edge\b/g, ' se '],
+  [/\bplaster\s*board\b|\bpb\b/g, ' plasterboard '],
+  [/\bmoisture\s*resistant\b|\bmoisture\s*board\b|\bmr\b/g, ' moisture '],
+  [/\bfire\s*rated\b|\bfire\s*line\b|\bfire\s*board\b|\bfr\b/g, ' fire '],
+  [/\bvapour\s*board\b|\bvapour\b/g, ' vapour '],
+  [/\bplywood\b|\bply\b/g, ' plywood '],
+  [/\bt\s*&\s*g\b|\btng\b|\btongue\s+and\s+groove\b/g, ' tg '],
+  [/\bchip\s*board\b/g, ' chipboard '],
+  [/\bregularised\b|\breg\b/g, ' reg '],
+  [/\btreated\b|\btan\b|\btanalised\b|\bgreen\b/g, ' treated '],
+  [/\bcarcassing\b|\btimber\b/g, ' timber '],
+  [/\badhesive\b|\bglue\b/g, ' adhesive '],
+  [/\bmulti\s*finish\b|\bmultifinish\b/g, ' multifinish '],
+  // Remove imperial sizes like (8' x 4') or 8'x4'
+  [/\(\s*\d+'\s*x\s*\d+'\s*\)|\b\d+'\s*x\s*\d+'\b/g, ' '],
+  // Imperial timber aliases
+  [/\b4\s*x\s*2\b/g, ' 47 100 '],
+  [/\b6\s*x\s*2\b/g, ' 47 150 '],
+  [/\b8\s*x\s*2\b/g, ' 47 200 '],
+  [/\b3\s*x\s*2\b/g, ' 47 75 '],
+  [/\b2\s*x\s*1\b/g, ' 25 50 ']
 ];
 
 function normalizeName(name) {
   let s = String(name || '').toLowerCase();
-  // Convert mm lengths like 2400mm / 3600mm / 4800mm -> 2.4m / 3.6m / 4.8m
-  s = s.replace(/\b(1200|1800|2400|2700|3000|3600|4200|4800|5400|6000)\s*mm\b/g, (_, mm) => `${(Number(mm)/1000).toFixed(1)}m`);
-  // Remove spaces around 'x' in dimensions: "47 x 100" -> "47x100"
-  s = s.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/g, '$1x$2');
+  // Insert space between glued words like "T/EPlasterboard" or "BoardS/E"
+  s = s.replace(/([a-z])(s\/e|t\/e)/g, '$1 $2').replace(/(s\/e|t\/e)([a-z])/g, '$1 $2');
   // Apply synonyms
   for (const [re, rep] of SYNONYMS) s = s.replace(re, rep);
+  // Split dimensions like "2400x1200x12.5mm" -> "2400 1200 12.5mm"
+  s = s.replace(/x/g, ' ');
+  // Normalize units: "2400mm" -> "2400", "2.4m" -> "2400", "12.5mm" -> "12.5"
+  s = s.replace(/(\d+(?:\.\d+)?)\s*m\b/g, (_, m) => String(Math.round(Number(m) * 1000)));
+  s = s.replace(/(\d+(?:\.\d+)?)\s*mm\b/g, '$1');
   // Extract tokens
   const tokens = s
     .replace(/[^a-z0-9.]+/g, ' ')
     .split(/\s+/)
     .filter(t => t && !STOP_WORDS.has(t));
-  // Unique sorted tokens
   return [...new Set(tokens)];
 }
 
 function getNumbers(tokens) {
-  return tokens.filter(t => /\d/.test(t));
+  return tokens.filter(t => /^\d+(\.\d+)?$/.test(t));
+}
+
+function getWords(tokens) {
+  return tokens.filter(t => !/^\d+(\.\d+)?$/.test(t));
 }
 
 function similarityScore(tokensA, tokensB) {
   if (!tokensA.length || !tokensB.length) return 0;
-  // Numbers (dimensions/thickness/length) must largely agree to avoid matching 2.4m with 3.6m
-  const numsA = getNumbers(tokensA);
-  const numsB = getNumbers(tokensB);
-  if (numsA.length && numsB.length) {
-    const numInter = numsA.filter(n => numsB.includes(n)).length;
-    if (numInter === 0) return 0;
-    const numRatio = numInter / Math.max(numsA.length, numsB.length);
-    if (numRatio < 0.6) return 0;
+
+  // 1) All numbers (sizes, thickness, length) must match exactly if both sides have numbers
+  const numsA = getNumbers(tokensA).sort().join('|');
+  const numsB = getNumbers(tokensB).sort().join('|');
+  if (numsA && numsB && numsA !== numsB) return 0;
+
+  // 2) Compare key words (e.g. plasterboard, fire, moisture, te, se)
+  const wordsA = new Set(getWords(tokensA));
+  const wordsB = new Set(getWords(tokensB));
+  if (!wordsA.size || !wordsB.size) return 0;
+
+  // Prevent matching Square Edge (se) with Tapered Edge (te)
+  if ((wordsA.has('te') && wordsB.has('se')) || (wordsA.has('se') && wordsB.has('te'))) return 0;
+  // Prevent matching Fire with Moisture or Standard
+  for (const spec of ['fire', 'moisture', 'vapour']) {
+    if (wordsA.has(spec) !== wordsB.has(spec)) return 0;
   }
 
-  const setA = new Set(tokensA);
-  const setB = new Set(tokensB);
   let inter = 0;
-  setA.forEach(t => { if (setB.has(t)) inter++; });
-  const union = new Set([...setA, ...setB]).size;
+  wordsA.forEach(w => { if (wordsB.has(w)) inter++; });
+  const union = new Set([...wordsA, ...wordsB]).size;
   return union ? inter / union : 0;
 }
 
@@ -298,7 +311,7 @@ function mergeSimilarItems(list) {
       }
     });
 
-    if (bestIdx !== -1 && bestScore >= 0.52) {
+    if (bestIdx !== -1 && bestScore >= 0.5) {
       usedMgn.add(bestIdx);
       const mItem = mgnOnly[bestIdx];
       const cheaper = lItem.lawsonsPrice < mItem.mgnPrice
