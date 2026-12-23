@@ -234,6 +234,39 @@
       border-radius: 99px;
     }
 
+    /* Alert Badges */
+    .alert-pill {
+      display: none;
+      align-items: center;
+      gap: 0.28rem;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.18rem 0.55rem;
+      border-radius: 99px;
+      line-height: 1.2;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+    .alert-pill.show { display: inline-flex; }
+
+    .alert-circle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border-radius: 99px;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
+    }
+    .alert-circle.show { display: inline-flex; }
+
     .chevron {
       font-size: 0.72rem;
       color: var(--text-secondary);
@@ -281,6 +314,12 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 0.85rem;
+    }
+
+    .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .icon-box {
@@ -654,6 +693,7 @@
             <span class="cat-desc">Annual leave, sick days &amp; staff requests</span>
           </div>
           <div class="cat-right">
+            <span class="alert-pill" id="hrAlertBadge" title="Pending leave requests">🔔 <span id="hrAlertCount">0</span></span>
             <span class="cat-count">1 module</span>
             <span class="chevron">&#9662;</span>
           </div>
@@ -664,7 +704,10 @@
               <div>
                 <div class="card-top">
                   <div class="icon-box">🏖️</div>
-                  <span class="module-code">MOD-11</span>
+                  <div class="card-top-right">
+                    <span class="alert-circle" id="leaveAlertBadge" title="Pending leave requests">0</span>
+                    <span class="module-code">MOD-11</span>
+                  </div>
                 </div>
                 <h2>LEAVE / HOLIDAY</h2>
                 <p>Track staff annual leave, sick days, and unpaid time off with automatic day counts and sheet sync.</p>
@@ -687,18 +730,52 @@
     const ALLOWED_USERS = ['Park', 'Mal', 'Young', 'Bomi', 'Jungbo'];
     const USER_KEY = 'joi_mate_user_name';
     const LOG_KEY = 'joi_mate_login_logs';
+    const LEAVE_KEY = 'joi_mate_leave_records_v2';
     const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
 
-    async function pullLogsFromSheet() {
+    function updateLeaveBadges(records) {
+      const pendingCount = Array.isArray(records)
+        ? records.filter(r => r && r.status === 'Pending').length
+        : 0;
+
+      const hrBadge = document.getElementById('hrAlertBadge');
+      const hrCount = document.getElementById('hrAlertCount');
+      const leaveBadge = document.getElementById('leaveAlertBadge');
+
+      if (pendingCount > 0) {
+        hrCount.textContent = pendingCount;
+        hrBadge.classList.add('show');
+        leaveBadge.textContent = pendingCount;
+        leaveBadge.classList.add('show');
+      } else {
+        hrBadge.classList.remove('show');
+        leaveBadge.classList.remove('show');
+      }
+    }
+
+    function loadLocalLeaveBadges() {
+      try {
+        const raw = localStorage.getItem(LEAVE_KEY);
+        if (raw) updateLeaveBadges(JSON.parse(raw));
+      } catch {}
+    }
+
+    async function pullLogsAndBadgesFromSheet() {
       try {
         const res = await fetch(API_URL);
         const json = await res.json();
-        if (json && json.ok && json.data && Array.isArray(json.data.loginLogs)) {
-          localStorage.setItem(LOG_KEY, JSON.stringify(json.data.loginLogs.slice(0, 50)));
-          if (logModalBg.classList.contains('open')) renderLogs();
+        if (json && json.ok && json.data) {
+          if (Array.isArray(json.data.loginLogs)) {
+            localStorage.setItem(LOG_KEY, JSON.stringify(json.data.loginLogs.slice(0, 50)));
+            if (logModalBg.classList.contains('open')) renderLogs();
+          }
+          if (Array.isArray(json.data.leaveRecords)) {
+            localStorage.setItem(LEAVE_KEY, JSON.stringify(json.data.leaveRecords));
+            updateLeaveBadges(json.data.leaveRecords);
+          }
         }
       } catch (e) {
-        console.warn('Login logs load failed:', e);
+        console.warn('Sheet background sync failed:', e);
       }
     }
 
@@ -794,12 +871,13 @@
       localStorage.setItem(USER_KEY, matchedUser);
       addLog(matchedUser);
       applyAuth();
+      pullLogsAndBadgesFromSheet();
     });
 
     document.getElementById('userPill').addEventListener('click', () => {
       renderLogs();
       logModalBg.classList.add('open');
-      pullLogsFromSheet();
+      pullLogsAndBadgesFromSheet();
     });
     document.getElementById('closeLogBtn').addEventListener('click', () => logModalBg.classList.remove('open'));
     logModalBg.addEventListener('click', (e) => { if (e.target === logModalBg) logModalBg.classList.remove('open'); });
@@ -811,6 +889,8 @@
     });
 
     applyAuth();
+    loadLocalLeaveBadges();
+    setTimeout(pullLogsAndBadgesFromSheet, 600);
   </script>
 
 </body>
