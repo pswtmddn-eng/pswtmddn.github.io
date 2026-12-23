@@ -25,9 +25,11 @@ body{background:#e5e7eb;color:#111827;min-height:100vh;padding-bottom:60px}
 /* Toolbar */
 .wrap{max-width:1400px;margin:0 auto;padding:18px 14px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:12px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .toolbar label{font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.05em}
 .toolbar input,.toolbar select{background:#f8fafc;border:1px solid #cbd5e1;color:#0f172a;padding:7px 10px;border-radius:6px;font-size:13px;font-weight:600;outline:none}
+.date-nav-btn{background:#f1f5f9;border:1px solid #cbd5e1;color:#0f172a;padding:7px 11px;border-radius:6px;font-size:12px;font-weight:900;cursor:pointer;line-height:1}
+.date-nav-btn:hover{background:#0f172a;border-color:#0f172a;color:#fbbf24}
 .saved-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfce7;color:#166534}
 .saved-badge.empty{background:#fef9c3;color:#854d0e}
 .saved-badge.syncing{background:#dbeafe;color:#1e40af}
@@ -89,6 +91,14 @@ table.excel tbody tr.site-top td{border-top:2px solid #111827}
 .capturing .no-cap{display:none !important}
 .capturing .in-sel{-webkit-appearance:none;appearance:none;border:none !important;background:transparent !important}
 .capturing .in-ta{border:none !important;background:transparent !important}
+
+/* Admin Lock Gate */
+.admin-gate{background:#0f172a;color:#f8fafc;border-radius:10px;padding:14px 18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.admin-gate:hover{background:#1e293b}
+.admin-gate-title{font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.admin-gate-sub{font-size:11px;color:#94a3b8;font-weight:600}
+.admin-content{display:none}
+.admin-content.unlocked{display:block}
 
 /* Cards */
 .card{background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:20px}
@@ -162,7 +172,10 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
   <div class="toolbar">
     <div class="toolbar-left">
       <label for="planDate">Date</label>
-      <input type="date" id="planDate" value="2026-12-21">
+      <button type="button" class="date-nav-btn" id="prevDayBtn" title="Previous day">◀</button>
+      <input type="date" id="planDate">
+      <button type="button" class="date-nav-btn" id="nextDayBtn" title="Next day">▶</button>
+      <button type="button" class="btn" id="todayBtn" style="padding:6px 10px;font-size:11px;">Today</button>
       <span class="saved-badge" id="savedBadge">Saved</span>
       <span class="saved-badge syncing" id="cloudBadge">☁ Loading...</span>
       <button class="btn primary" id="copyPrevBtn" type="button" style="padding:6px 10px;font-size:11px;">Copy from Previous Day</button>
@@ -208,73 +221,84 @@ table.data-tbl tbody tr:hover{background:#f8fafc}
     </div>
   </div>
 
-  <!-- Selected Day Cost by Site -->
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <h2>Selected Day Cost by Site (Admin Only)</h2>
-        <p>Auto-calculated from the Labour Rate Table below. Excluded from PNG capture.</p>
-      </div>
-      <div class="total-badge">
-        <div class="t-lbl">Total This Day</div>
-        <div class="t-val" id="totalCostVal">£0.00</div>
-      </div>
+  <!-- Admin Only Lock Gate -->
+  <div class="admin-gate" id="adminGate">
+    <div>
+      <div class="admin-gate-title">🔒 Admin Only — Cost, Payroll &amp; Rates</div>
+      <div class="admin-gate-sub" id="adminGateSub">Locked. Click to enter password and expand.</div>
     </div>
-    <div class="cost-grid" id="costGrid"></div>
+    <button type="button" class="btn primary" id="adminToggleBtn" style="padding:6px 12px;font-size:11px;">Unlock</button>
   </div>
 
-  <!-- Weekly Payroll Summary -->
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <h2>Weekly Payroll Summary (Admin Only)</h2>
-        <p>Aggregates all saved daily logs within the selected date range.</p>
+  <div class="admin-content" id="adminContent">
+    <!-- Selected Day Cost by Site -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Selected Day Cost by Site (Admin Only)</h2>
+          <p>Auto-calculated from the Labour Rate Table below. Excluded from PNG capture.</p>
+        </div>
+        <div class="total-badge">
+          <div class="t-lbl">Total This Day</div>
+          <div class="t-val" id="totalCostVal">£0.00</div>
+        </div>
       </div>
-      <div class="range-bar">
-        <input type="date" id="payStart">
-        <span style="font-size:12px;font-weight:800;color:#64748b;">to</span>
-        <input type="date" id="payEnd">
-        <button type="button" class="btn dark" id="exportCsvBtn">Export CSV</button>
-      </div>
+      <div class="cost-grid" id="costGrid"></div>
     </div>
-    <div style="overflow-x:auto;">
-      <table class="data-tbl">
-        <thead>
-          <tr>
-            <th>Worker</th><th>Days Worked</th><th>Daily Rate (£)</th><th>Total Pay (£)</th><th>Dates</th>
-          </tr>
-        </thead>
-        <tbody id="payrollBody"></tbody>
-        <tfoot>
-          <tr style="background:#f8fafc;font-weight:900;">
-            <td>TOTAL</td><td id="payTotalDays">0</td><td>—</td><td id="payTotalAmt">£0.00</td><td></td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
-  </div>
 
-  <!-- Labour Rate Table -->
-  <div class="card">
-    <div class="card-head">
-      <div>
-        <h2>Labour Rate Table (Admin Only)</h2>
-        <p>Daily rates and trade reference for weekly payroll.</p>
+    <!-- Weekly Payroll Summary -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Weekly Payroll Summary (Admin Only)</h2>
+          <p>Aggregates all saved daily logs within the selected date range.</p>
+        </div>
+        <div class="range-bar">
+          <input type="date" id="payStart">
+          <span style="font-size:12px;font-weight:800;color:#64748b;">to</span>
+          <input type="date" id="payEnd">
+          <button type="button" class="btn dark" id="exportCsvBtn">Export CSV</button>
+        </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn dark" id="sortRateHighBtn">Sort: Rate (High)</button>
-        <button type="button" class="btn primary" id="addRateBtn">+ Add Labour</button>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Worker</th><th>Days Worked</th><th>Daily Rate (£)</th><th>Total Pay (£)</th><th>Dates</th>
+            </tr>
+          </thead>
+          <tbody id="payrollBody"></tbody>
+          <tfoot>
+            <tr style="background:#f8fafc;font-weight:900;">
+              <td>TOTAL</td><td id="payTotalDays">0</td><td>—</td><td id="payTotalAmt">£0.00</td><td></td>
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
-    <div style="overflow-x:auto;">
-      <table class="data-tbl">
-        <thead>
-          <tr>
-            <th>Name</th><th>Trade / Skill</th><th>Daily Rate (£)</th><th>Experience</th><th>Today Status</th><th style="width:130px;text-align:right;">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="rateBody"></tbody>
-      </table>
+
+    <!-- Labour Rate Table -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Labour Rate Table (Admin Only)</h2>
+          <p>Daily rates and trade reference for weekly payroll.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn dark" id="sortRateHighBtn">Sort: Rate (High)</button>
+          <button type="button" class="btn primary" id="addRateBtn">+ Add Labour</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Name</th><th>Trade / Skill</th><th>Daily Rate (£)</th><th>Experience</th><th>Today Status</th><th style="width:130px;text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rateBody"></tbody>
+        </table>
+      </div>
     </div>
   </div>
 </div>
@@ -367,6 +391,7 @@ const API_URL     = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2
 const HISTORY_KEY = 'joi_mate_daily_history_v2';
 const RATE_KEY    = 'joi_mate_labour_rates_v2';
 const OFF_KEY     = 'joi_mate_daily_off_v1';
+const ADMIN_PASS  = 'joijoi';
 const MANAGERS    = ['MAL', 'YOUNG', 'JINO', 'JUNGBO', 'PARK'];
 const TIME_OPTS   = ['', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM', '1 PM', '2 PM', '3 PM'];
 
@@ -428,24 +453,68 @@ const DEFAULT_ROWS = [
   { time:'', name:'OFF', title:'', site:'70 Meadowcourt Road, SE3 9DP', work:'OFF', managers:[], note:'', color:'white' }
 ];
 
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function shiftDateStr(dateStr, deltaDays) {
+  const d = new Date(dateStr + 'T12:00:00');
+  d.setDate(d.getDate() + deltaDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
 let labourRates = [];
 try { const sr = JSON.parse(localStorage.getItem(RATE_KEY)); labourRates = Array.isArray(sr) && sr.length ? sr : structuredClone(DEFAULT_RATES); } catch { labourRates = structuredClone(DEFAULT_RATES); }
 
 let historyMap = {};
 try { const sh = JSON.parse(localStorage.getItem(HISTORY_KEY)); historyMap = sh && typeof sh === 'object' ? sh : {}; } catch { historyMap = {}; }
-if (!Object.keys(historyMap).length) { historyMap['2026-12-21'] = structuredClone(DEFAULT_ROWS); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); }
+if (!Object.keys(historyMap).length) { historyMap[getTodayStr()] = structuredClone(DEFAULT_ROWS); localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap)); }
 
 let offExtrasMap = {};
 try { const so = JSON.parse(localStorage.getItem(OFF_KEY)); offExtrasMap = so && typeof so === 'object' ? so : {}; } catch { offExtrasMap = {}; }
 
 const $ = id => document.getElementById(id);
-const curDate = () => $('planDate').value || '2026-12-21';
+const TODAY_STR = getTodayStr();
+$('planDate').value = TODAY_STR;
+
+const curDate = () => $('planDate').value || TODAY_STR;
 let rows = structuredClone(historyMap[curDate()] || []);
 let activeMgrSite = '';
 let selectedManagers = [];
 let editRateIdx = -1;
 let colorTargetIdx = -1;
 let syncTimer = null;
+let adminUnlocked = false;
+
+function toggleAdminSection() {
+  if (adminUnlocked) {
+    adminUnlocked = false;
+    $('adminContent').classList.remove('unlocked');
+    $('adminGateSub').textContent = 'Locked. Click to enter password and expand.';
+    $('adminToggleBtn').textContent = 'Unlock';
+    return;
+  }
+  const input = prompt('Enter Admin password:');
+  if (input === null) return;
+  if (input === ADMIN_PASS) {
+    adminUnlocked = true;
+    $('adminContent').classList.add('unlocked');
+    $('adminGateSub').textContent = 'Unlocked — Cost, Payroll & Rates visible.';
+    $('adminToggleBtn').textContent = 'Lock';
+    renderSideCards();
+  } else {
+    alert('Incorrect password.');
+  }
+}
+
+$('adminGate').onclick = toggleAdminSection;
 
 function setCloudStatus(text, cls) {
   const el = $('cloudBadge');
@@ -829,6 +898,7 @@ function renderRateTable() {
 }
 
 function renderSideCards() {
+  if (!adminUnlocked) return;
   renderCostSummary();
   renderPayroll();
   renderRateTable();
@@ -970,6 +1040,9 @@ function render() {
 
 /* Events */
 $('planDate').onchange = () => loadDate(curDate());
+$('prevDayBtn').onclick = () => loadDate(shiftDateStr(curDate(), -1));
+$('nextDayBtn').onclick = () => loadDate(shiftDateStr(curDate(), 1));
+$('todayBtn').onclick = () => loadDate(getTodayStr());
 $('filterSite').onchange = render;
 $('payStart').onchange = renderPayroll;
 $('payEnd').onchange = renderPayroll;
@@ -1098,8 +1171,8 @@ $('copyTextBtn').onclick = () => {
   navigator.clipboard.writeText(out).then(() => { const b = $('copyTextBtn'); b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy Text', 1300); });
 };
 
-$('payStart').value = '2026-12-21';
-$('payEnd').value   = '2026-12-26';
+$('payStart').value = shiftDateStr(TODAY_STR, -5);
+$('payEnd').value   = TODAY_STR;
 render();
 pullFromSheet();
 </script>
