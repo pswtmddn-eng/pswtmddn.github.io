@@ -15,32 +15,50 @@ body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1
 .brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;text-transform:uppercase}
 .brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
 .topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 14px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
+.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .top-btn:hover{border-color:#f59e0b;color:#f59e0b}
+.top-btn.green{background:#10b981;border-color:#10b981;color:#052e16}
+.top-btn.green:hover{background:#34d399}
 .top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
 .top-btn.primary:hover{background:#fbbf24}
 
-.wrap{max-width:1360px;margin:0 auto;padding:20px 16px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.cloud-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfce7;color:#166534}
+.cloud-badge.syncing{background:#dbeafe;color:#1e40af}
+.cloud-badge.err{background:#fee2e2;color:#991b1b}
+
+.wrap{max-width:1420px;margin:0 auto;padding:18px 14px}
+
+/* Site + Week Calendar Nav */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;margin-bottom:14px}
 .toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .toolbar label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
 input,select,textarea{background:#0b111c;border:1px solid #263348;color:#f8fafc;padding:7px 10px;border-radius:7px;font-size:12px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#f59e0b}
 
+.week-nav{display:flex;align-items:center;gap:8px;background:#131c2b;border:1px solid #263348;border-radius:99px;padding:4px 6px}
+.week-arrow{background:#0f1622;border:1px solid #2a3950;color:#f8fafc;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.week-arrow:hover{border-color:#f59e0b;color:#f59e0b}
+.week-title{font-size:13px;font-weight:800;color:#fbbf24;padding:0 10px;min-width:210px;text-align:center}
+.today-btn{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
+.today-btn:hover{border-color:#f59e0b;color:#f59e0b}
+
 .table-wrap{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
 .table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1080px}
-thead th{background:#131c2b;color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:11px 10px;border-bottom:1px solid #263348;border-right:1px solid #1e293b}
+table{width:100%;border-collapse:collapse;min-width:1120px;table-layout:fixed}
+thead th{background:#131c2b;color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:10px;border-bottom:1px solid #263348;border-right:1px solid #1e293b}
 thead th:last-child{border-right:none}
-tbody td{padding:8px;border-bottom:1px solid #192231;border-right:1px solid #162030;vertical-align:top}
+.day-sub{display:block;font-size:10px;font-weight:600;color:#94a3b8;margin-top:2px;text-transform:none}
+.today-col{background:rgba(245,158,11,.12) !important;color:#fbbf24 !important}
+
+tbody td{padding:7px;border-bottom:1px solid #192231;border-right:1px solid #162030;vertical-align:top}
 tbody td:last-child{border-right:none}
-.row-label{background:#111827;font-size:11px;font-weight:800;color:#cbd5e1;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;width:130px;padding:12px 10px}
-.cell-ta{width:100%;min-height:74px;background:#0b111c;border:1px solid #1f2937;color:#f1f5f9;font-size:12px;line-height:1.4;resize:vertical;padding:7px}
+.row-label{background:#111827;font-size:11px;font-weight:800;color:#cbd5e1;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;width:130px;padding:11px 10px}
+.cell-ta{width:100%;min-height:76px;background:#0b111c;border:1px solid #1f2937;color:#f1f5f9;font-size:12px;line-height:1.4;resize:vertical;padding:7px}
 .cell-ta:focus{border-color:#f59e0b}
 .cell-in{width:100%;background:#0b111c;border:1px solid #1f2937;color:#cbd5e1;font-size:12px;padding:6px 8px}
-.save-hint{font-size:11px;color:#22c55e;font-weight:700}
+.hint-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11px;color:#94a3b8}
 </style>
-  <link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 
@@ -53,6 +71,8 @@ tbody td:last-child{border-right:none}
     </div>
   </div>
   <div class="topbar-right">
+    <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
+    <button class="top-btn green" id="syncDailyBtn" type="button" title="Push Labour column to Daily Labour">→ Sync to Daily Labour</button>
     <button class="top-btn" id="clearBtn" type="button">Clear Week</button>
     <button class="top-btn primary" id="copyBtn" type="button">Copy Weekly Plan</button>
   </div>
@@ -72,49 +92,87 @@ tbody td:last-child{border-right:none}
         <option>16 Enmore Road, SW15 6LL</option>
         <option>11 Bemish Rd, SW15 1DG</option>
         <option>115 Grand Drive, SW20 9EB</option>
+        <option>19 Kirkley Road, SW19 3AZ</option>
+        <option>24 Holtwhite Hill, EN2</option>
+        <option>70 Meadowcourt Road, SE3 9DP</option>
       </select>
-      <label for="weekLabel">Week</label>
-      <input type="text" id="weekLabel" value="WEEK 52 (21 Dec – 26 Dec)" style="width:220px;">
     </div>
-    <span class="save-hint" id="saveStatus">Auto-saved</span>
+
+    <!-- Centered Week Calendar Navigation -->
+    <div class="week-nav">
+      <button type="button" class="week-arrow" id="prevWeekBtn" title="Previous Week">◀</button>
+      <span class="week-title" id="weekTitle">WEEK 52 · 21–26 Dec</span>
+      <button type="button" class="week-arrow" id="nextWeekBtn" title="Next Week">▶</button>
+      <button type="button" class="today-btn" id="thisWeekBtn">This Week</button>
+    </div>
+
+    <span style="font-size:11px;color:#22c55e;font-weight:700;" id="saveStatus">Auto-saved</span>
   </div>
 
   <div class="table-wrap">
     <div class="table-scroll">
       <table>
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Monday</th>
-            <th>Tuesday</th>
-            <th>Wednesday</th>
-            <th>Thursday</th>
-            <th>Friday</th>
-            <th>Saturday</th>
-          </tr>
-        </thead>
+        <thead id="gridHead"></thead>
         <tbody id="gridBody"></tbody>
       </table>
     </div>
   </div>
+
+  <div class="hint-bar">
+    <span>💡 <strong>Labour</strong> 칸에 작업자 이름(예: <code>JAY, MING, SSOON</code> 또는 줄바꿈)을 적은 뒤 <strong>→ Sync to Daily Labour</strong>를 누르면 Daily Labour 일정에 자동 반영됩니다.</span>
+    <span>Changes sync with Google Sheets across all devices.</span>
+  </div>
 </div>
 
 <script>
-const STORE_KEY = 'joi_mate_weekly_schedule_v1';
+const API_URL     = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
+const STORE_KEY   = 'joi_mate_weekly_schedule_v2';
+const HISTORY_KEY = 'joi_mate_daily_history_v2';
+
 const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat'];
 const ROWS = [
-  { key:'weather', label:'Weather', type:'input', ph:'e.g. Cloudy / Sunny' },
-  { key:'work', label:'Work', type:'textarea', ph:'Work description...' },
-  { key:'labour', label:'Labour', type:'textarea', ph:'Workers assigned...' },
+  { key:'weather',   label:'Weather',           type:'input',    ph:'e.g. Cloudy / Sunny' },
+  { key:'work',      label:'Work',              type:'textarea', ph:'Work description...' },
+  { key:'labour',    label:'Labour',            type:'textarea', ph:'JAY, MING, SSOON...' },
   { key:'materials', label:'Materials & Tools', type:'textarea', ph:'Order / deliver...' },
-  { key:'note', label:'Notes', type:'textarea', ph:'Survey / inspection...' }
+  { key:'note',      label:'Notes',             type:'textarea', ph:'Survey / inspection...' }
 ];
 
+const $ = id => document.getElementById(id);
+
+function getMonday(d) {
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const day = x.getDay();
+  const diff = x.getDate() - day + (day === 0 ? -6 : 1);
+  x.setDate(diff);
+  return x;
+}
+
+function fmtISO(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function getISOWeek(d) {
+  const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = tmp.getUTCDay() || 7;
+  tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+  return Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+}
+
+let activeMonday = getMonday(new Date());
 let store = {};
 try { store = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
+let syncTimer = null;
 
-const $ = id => document.getElementById(id);
-const curKey = () => `${$('siteSelect').value}::${$('weekLabel').value.trim()}`;
+function setCloudStatus(text, cls) {
+  const el = $('cloudBadge');
+  el.textContent = text;
+  el.className = 'cloud-badge' + (cls ? ' ' + cls : '');
+}
+
+const weekKey = () => fmtISO(activeMonday);
+const curKey = () => `${$('siteSelect').value}::${weekKey()}`;
 
 function getData() {
   const k = curKey();
@@ -124,37 +182,138 @@ function getData() {
 
 function saveStore() {
   localStorage.setItem(STORE_KEY, JSON.stringify(store));
-  const st = $('saveStatus');
-  st.textContent = 'Saved ✓';
-  setTimeout(() => st.textContent = 'Auto-saved', 1000);
+  $('saveStatus').textContent = 'Saved ✓';
+  setTimeout(() => $('saveStatus').textContent = 'Auto-saved', 1000);
+
+  setCloudStatus('☁ Syncing...', 'syncing');
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => {
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ weeklySchedule: store })
+    })
+    .then(r => r.json())
+    .then(json => setCloudStatus(json && json.ok ? '☁ Synced' : '☁ Sync Error', json && json.ok ? '' : 'err'))
+    .catch(() => setCloudStatus('☁ Offline', 'err'));
+  }, 600);
+}
+
+async function pullFromSheet() {
+  setCloudStatus('☁ Loading...', 'syncing');
+  try {
+    const res = await fetch(API_URL);
+    const json = await res.json();
+    if (json && json.ok && json.data && json.data.weeklySchedule && typeof json.data.weeklySchedule === 'object') {
+      store = json.data.weeklySchedule;
+      localStorage.setItem(STORE_KEY, JSON.stringify(store));
+      render();
+    }
+    setCloudStatus('☁ Synced', '');
+  } catch {
+    setCloudStatus('☁ Offline', 'err');
+  }
+}
+
+function getWeekDates() {
+  return DAYS.map((day, idx) => {
+    const d = new Date(activeMonday);
+    d.setDate(activeMonday.getDate() + idx);
+    return { day, date: d, iso: fmtISO(d), label: d.toLocaleDateString('en-GB', { day:'2-digit', month:'short' }) };
+  });
 }
 
 function render() {
+  const dates = getWeekDates();
+  const wk = getISOWeek(activeMonday);
+  $('weekTitle').textContent = `WEEK ${wk} · ${dates[0].label} – ${dates[5].label}`;
+
+  const todayISO = fmtISO(new Date());
+  $('gridHead').innerHTML = `<tr>
+    <th style="width:130px;">Category</th>
+    ${dates.map(x => `<th class="${x.iso===todayISO?'today-col':''}">${x.day}<span class="day-sub">${x.label}</span></th>`).join('')}
+  </tr>`;
+
   const data = getData();
   $('gridBody').innerHTML = ROWS.map(r => `
     <tr>
       <td class="row-label">${r.label}</td>
-      ${DAYS.map(d => {
-        const val = (data[`${r.key}_${d}`] || '').replace(/"/g, '&quot;');
+      ${dates.map(x => {
+        const key = `${r.key}_${x.day}`;
+        const val = data[key] || '';
+        const esc = val.replace(/"/g, '&quot;');
         if (r.type === 'input') {
-          return `<td><input class="cell-in" data-f="${r.key}_${d}" value="${val}" placeholder="${r.ph}"></td>`;
+          return `<td><input class="cell-in" data-f="${key}" value="${esc}" placeholder="${r.ph}"></td>`;
         }
-        return `<td><textarea class="cell-ta" data-f="${r.key}_${d}" placeholder="${r.ph}">${data[`${r.key}_${d}`] || ''}</textarea></td>`;
+        return `<td><textarea class="cell-ta" data-f="${key}" placeholder="${r.ph}">${val}</textarea></td>`;
       }).join('')}
     </tr>
   `).join('');
 
   document.querySelectorAll('[data-f]').forEach(el => {
     el.addEventListener('input', () => {
-      const d = getData();
-      d[el.dataset.f] = el.value;
+      getData()[el.dataset.f] = el.value;
       saveStore();
     });
   });
 }
 
+// Push current site's week Labour entries to Daily Labour historyMap
+$('syncDailyBtn').onclick = () => {
+  const site = $('siteSelect').value;
+  const data = getData();
+  const dates = getWeekDates();
+
+  let historyMap = {};
+  try { historyMap = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); } catch {}
+
+  let syncedDays = 0;
+  dates.forEach(x => {
+    const rawLabour = (data[`labour_${x.day}`] || '').trim();
+    if (!rawLabour) return;
+    const workers = rawLabour.split(/[\n,]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+    if (!workers.length) return;
+
+    const work = (data[`work_${x.day}`] || '').trim();
+    const note = (data[`note_${x.day}`] || '').trim();
+    const existing = Array.isArray(historyMap[x.iso]) ? historyMap[x.iso] : [];
+    const kept = existing.filter(r => (r.site || '').toLowerCase() !== site.toLowerCase());
+
+    workers.forEach(w => {
+      kept.push({
+        time: '8 AM',
+        name: w,
+        title: '',
+        site,
+        work,
+        managers: [],
+        note,
+        color: w === 'SUBCONTRACTOR' ? 'blue' : 'orange'
+      });
+    });
+    historyMap[x.iso] = kept;
+    syncedDays++;
+  });
+
+  if (!syncedDays) {
+    alert('No Labour names entered for this week yet.');
+    return;
+  }
+
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ historyMap })
+  })
+  .then(() => alert(`Synced ${syncedDays} day(s) of "${site}" to Daily Labour!`))
+  .catch(() => alert('Saved locally. Open Daily Labour when online to sync.'));
+};
+
+$('prevWeekBtn').onclick = () => { activeMonday.setDate(activeMonday.getDate() - 7); render(); };
+$('nextWeekBtn').onclick = () => { activeMonday.setDate(activeMonday.getDate() + 7); render(); };
+$('thisWeekBtn').onclick = () => { activeMonday = getMonday(new Date()); render(); };
 $('siteSelect').onchange = render;
-$('weekLabel').onchange = render;
 
 $('clearBtn').onclick = () => {
   if (!confirm('Clear all entries for this site & week?')) return;
@@ -165,15 +324,16 @@ $('clearBtn').onclick = () => {
 
 $('copyBtn').onclick = () => {
   const data = getData();
-  let out = `📆 *WEEKLY SCHEDULE — ${$('weekLabel').value.trim()}*\n📍 *${$('siteSelect').value}*\n`;
-  DAYS.forEach(d => {
-    const w = data[`weather_${d}`] || '';
-    const wk = data[`work_${d}`] || '';
-    const lb = data[`labour_${d}`] || '';
-    const mt = data[`materials_${d}`] || '';
-    const nt = data[`note_${d}`] || '';
+  const dates = getWeekDates();
+  let out = `📆 *WEEKLY SCHEDULE — ${$('weekTitle').textContent}*\n📍 *${$('siteSelect').value}*\n`;
+  dates.forEach(x => {
+    const w = data[`weather_${x.day}`] || '';
+    const wk = data[`work_${x.day}`] || '';
+    const lb = data[`labour_${x.day}`] || '';
+    const mt = data[`materials_${x.day}`] || '';
+    const nt = data[`note_${x.day}`] || '';
     if (!w && !wk && !lb && !mt && !nt) return;
-    out += `\n*${d}*${w ? ` (${w})` : ''}\n`;
+    out += `\n*${x.day} (${x.label})*${w ? ` — ${w}` : ''}\n`;
     if (wk) out += `• Work: ${wk.replace(/\n/g, ', ')}\n`;
     if (lb) out += `• Labour: ${lb.replace(/\n/g, ', ')}\n`;
     if (mt) out += `• Mat/Tools: ${mt.replace(/\n/g, ', ')}\n`;
@@ -187,6 +347,7 @@ $('copyBtn').onclick = () => {
 };
 
 render();
+pullFromSheet();
 </script>
 </body>
 </html>
