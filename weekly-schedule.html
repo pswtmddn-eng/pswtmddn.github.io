@@ -5,144 +5,389 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Weekly Schedule | JOI MATE</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;min-height:100vh;padding-bottom:60px}
-
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
-.topbar-left{display:flex;align-items:center;gap:14px}
-.hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
-.hub-btn:hover{border-color:#f59e0b;color:#f59e0b}
-.brand-title{font-size:16px;font-weight:900;color:#f8fafc;letter-spacing:.04em;text-transform:uppercase}
-.brand-sub{font-size:10px;font-weight:700;color:#f59e0b;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
-.topbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.top-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;padding:8px 13px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
-.top-btn:hover{border-color:#f59e0b;color:#f59e0b}
-.top-btn.green{background:#10b981;border-color:#10b981;color:#052e16}
-.top-btn.green:hover{background:#34d399}
-.top-btn.primary{background:#f59e0b;border-color:#f59e0b;color:#0b0f17}
-.top-btn.primary:hover{background:#fbbf24}
-
-.cloud-badge{font-size:11px;font-weight:800;padding:4px 9px;border-radius:99px;background:#dcfce7;color:#166534}
-.cloud-badge.syncing{background:#dbeafe;color:#1e40af}
-.cloud-badge.err{background:#fee2e2;color:#991b1b}
-
-.wrap{max-width:1440px;margin:0 auto;padding:18px 14px}
-
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#0f1622;border:1px solid #1e293b;border-radius:10px;padding:12px 16px;margin-bottom:14px}
-.toolbar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.toolbar label{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em}
-input,select,textarea{background:#0b111c;border:1px solid #263348;color:#f8fafc;padding:7px 9px;border-radius:6px;font-size:12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#f59e0b}
-
-/* Centered Week Calendar Navigation */
-.week-nav{display:flex;align-items:center;gap:8px;background:#131c2b;border:1px solid #263348;border-radius:99px;padding:4px 6px}
-.week-arrow{background:#0f1622;border:1px solid #2a3950;color:#f8fafc;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.week-arrow:hover{border-color:#f59e0b;color:#f59e0b}
-.week-title{font-size:13px;font-weight:800;color:#fbbf24;padding:0 10px;min-width:210px;text-align:center}
-.today-btn{background:#1e293b;border:1px solid #334155;color:#cbd5e1;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
-.today-btn:hover{border-color:#f59e0b;color:#f59e0b}
-
-.table-wrap{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1160px;table-layout:fixed}
-
-/* First Row: Centered & High Contrast */
-thead th{
-  background:#131c2b;
-  color:#fbbf24;
-  font-size:13px;
-  font-weight:900;
-  letter-spacing:.05em;
-  text-transform:uppercase;
-  text-align:center;
-  padding:12px 8px;
-  border-bottom:2px solid #334155;
-  border-right:1px solid #1e293b;
-  vertical-align:middle;
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --nav: #14213d;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-sub: #475569;
+  --accent: #d97706;
+  --accent-bg: #fef3c7;
+  --today-bg: #fffbeb;
+  --today-border: #f59e0b;
 }
-thead th:last-child{border-right:none}
-.day-sub{display:block;font-size:11px;font-weight:700;color:#e2e8f0;margin-top:3px;text-transform:none}
-.today-col{background:rgba(245,158,11,.16) !important;color:#fde047 !important}
 
-tbody td{padding:7px;border-bottom:1px solid #1f2a3a;border-right:1px solid #192231;vertical-align:top}
-tbody td:last-child{border-right:none}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
 
-.row-label{
-  background:#111827;
-  font-size:12px;
-  font-weight:900;
-  color:#f8fafc;
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  text-align:center;
-  vertical-align:middle;
-  width:136px;
-  padding:12px 8px;
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
 }
-.row-label .bbc-link{
-  display:inline-block;
-  margin-top:5px;
-  font-size:10px;
-  font-weight:700;
-  color:#38bdf8;
-  text-decoration:none;
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 22px;
+  background: var(--nav);
+  color: #f8fafc;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
 }
-.row-label .bbc-link:hover{text-decoration:underline}
+
+.topbar-left { display: flex; align-items: center; gap: 14px; }
+.hub-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.hub-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.brand-title { font-size: 17px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+.brand-sub { font-size: 11px; font-weight: 700; color: #fbbf24; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.top-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.top-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.top-btn.green { background: #10b981; border-color: #10b981; color: #052e16; }
+.top-btn.green:hover { background: #34d399; }
+.top-btn.primary { background: #f59e0b; border-color: #f59e0b; color: #0f172a; }
+.top-btn.primary:hover { background: #fbbf24; }
+
+.cloud-badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #166534;
+}
+.cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
+.cloud-badge.err { background: #fee2e2; color: #991b1b; }
+
+.wrap { max-width: 1680px; margin: 0 auto; padding: 18px 14px; }
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+}
+
+.toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.toolbar label { font-size: 12px; font-weight: 800; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.05em; }
+.toolbar select {
+  background: #f8fafc;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+
+/* Week Navigation */
+.week-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.week-arrow {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.week-arrow:hover { background: var(--nav); border-color: var(--nav); color: #fbbf24; }
+.week-title { font-size: 14px; font-weight: 900; color: var(--nav); padding: 0 12px; min-width: 220px; text-align: center; }
+.today-btn {
+  background: var(--nav);
+  border: none;
+  color: #fbbf24;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.today-btn:hover { opacity: 0.9; }
+
+.sun-toggle-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-sub);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sun-toggle-btn:hover { border-color: #b91c1c; color: #b91c1c; }
+.sun-toggle-btn.active {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #b91c1c;
+}
+
+.save-status { font-size: 12px; color: #16a34a; font-weight: 800; }
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 1180px; table-layout: fixed; }
+table.with-sun { min-width: 1380px; }
+
+thead th {
+  background: #e2e8f0;
+  color: var(--nav);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 13px 8px;
+  border-bottom: 2px solid var(--border-strong);
+  border-right: 1px solid var(--border);
+  vertical-align: middle;
+}
+thead th:last-child { border-right: none; }
+.day-sub { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-top: 3px; text-transform: none; }
+.today-col {
+  background: var(--accent-bg) !important;
+  color: #92400e !important;
+  border-bottom: 2px solid var(--today-border) !important;
+}
+.sun-col { color: #b91c1c; }
+
+tbody td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+tbody td:last-child { border-right: none; }
+
+/* Left Category Labels - High Contrast */
+.row-label {
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  vertical-align: middle;
+  width: 142px;
+  padding: 14px 8px;
+}
+.bbc-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7dd3fc;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+.bbc-link:hover { background: rgba(255, 255, 255, 0.2); text-decoration: none; }
+
+/* Cell Header with Color Dot */
+.cell-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 5px;
+}
+.color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #64748b;
+  cursor: pointer;
+  display: inline-block;
+}
+.color-dot:hover { transform: scale(1.2); border-color: #0f172a; }
 
 /* Weather Box */
-.wx-box{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  padding:4px;
-  text-align:center;
+.wx-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  text-align: center;
 }
-.wx-cond{font-size:12px;font-weight:700;color:#f1f5f9}
-.wx-rain{
-  font-size:11px;
-  font-weight:800;
-  padding:2px 8px;
-  border-radius:99px;
-  background:#1e293b;
-  color:#cbd5e1;
+.wx-cond { font-size: 14px; font-weight: 800; color: var(--text); }
+.wx-rain {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #e2e8f0;
+  color: #1e293b;
 }
-.wx-rain.warn{background:#f97316;color:#fff}   /* 50% ~ 60% Orange */
-.wx-rain.danger{background:#ef4444;color:#fff} /* 61% ~ 100% Red */
+.wx-rain.warn { background: #f97316; color: #ffffff; }   /* 50% ~ 60% Orange */
+.wx-rain.danger { background: #dc2626; color: #ffffff; } /* 61% ~ 100% Red */
 
-/* Multi-Row Work & Labour Items */
-.item-stack{display:flex;flex-direction:column;gap:5px}
-.item-row{display:flex;align-items:center;gap:4px}
-.item-row input, .item-row select{flex:1;min-width:0;padding:5px 7px;font-size:12px;background:#0b111c;border:1px solid #263348;color:#f8fafc;border-radius:5px}
-.item-del{
-  background:transparent;
-  border:none;
-  color:#64748b;
-  font-size:12px;
-  font-weight:900;
-  cursor:pointer;
-  padding:2px 4px;
-  border-radius:4px;
+/* Multi-Row Inputs */
+.item-stack { display: flex; flex-direction: column; gap: 6px; }
+.item-row { display: flex; align-items: center; gap: 4px; }
+.item-row input,
+.item-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #cbd5e1;
+  color: var(--text);
+  border-radius: 6px;
+  outline: none;
 }
-.item-del:hover{color:#ef4444;background:rgba(239,68,68,.15)}
-.add-row-btn{
-  width:100%;
-  margin-top:4px;
-  padding:4px;
-  border-radius:5px;
-  border:1px dashed #334155;
-  background:transparent;
-  color:#94a3b8;
-  font-size:11px;
-  font-weight:700;
-  cursor:pointer;
-}
-.add-row-btn:hover{border-color:#f59e0b;color:#fbbf24;background:rgba(245,158,11,.06)}
+.item-row input:focus,
+.item-row select:focus { border-color: var(--accent); background: #ffffff; }
 
-.cell-ta{width:100%;min-height:70px;background:#0b111c;border:1px solid #263348;color:#f1f5f9;font-size:12px;line-height:1.4;resize:vertical;padding:7px;border-radius:6px}
-.hint-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11px;color:#94a3b8}
+.item-del {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  padding: 3px 5px;
+  border-radius: 4px;
+}
+.item-del:hover { color: #dc2626; background: #fee2e2; }
+
+.add-row-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px dashed #94a3b8;
+  background: rgba(255, 255, 255, 0.65);
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.add-row-btn:hover { border-color: var(--accent); color: #92400e; background: #fffbeb; }
+
+.hint-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+/* Color Picker Modal */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.modal h3 { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
+.modal-sub { font-size: 12px; color: var(--text-sub); margin-bottom: 12px; }
+.swatch-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+.swatch {
+  height: 38px;
+  border-radius: 8px;
+  border: 2px solid #94a3b8;
+  cursor: pointer;
+}
+.swatch:hover { transform: scale(1.06); border-color: #0f172a; }
+.swatch.active { border: 3px solid #0f172a; }
+.modal-actions { display: flex; justify-content: flex-end; }
+.m-btn {
+  background: #e2e8f0;
+  border: none;
+  color: var(--text);
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 </style>
-<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 
@@ -182,20 +427,20 @@ tbody td:last-child{border-right:none}
       </select>
     </div>
 
-    <!-- Centered Per-Site Week Navigation -->
     <div class="week-nav">
       <button type="button" class="week-arrow" id="prevWeekBtn" title="Previous Week">◀</button>
       <span class="week-title" id="weekTitle">WEEK 52 · 21–26 Dec</span>
       <button type="button" class="week-arrow" id="nextWeekBtn" title="Next Week">▶</button>
       <button type="button" class="today-btn" id="thisWeekBtn">This Week</button>
+      <button type="button" class="sun-toggle-btn" id="toggleSunBtn" title="Show or hide Sunday">+ Sun</button>
     </div>
 
-    <span style="font-size:11px;color:#22c55e;font-weight:700;" id="saveStatus">Auto-saved</span>
+    <span class="save-status" id="saveStatus">Auto-saved</span>
   </div>
 
   <div class="table-wrap">
     <div class="table-scroll">
-      <table>
+      <table id="scheduleTable">
         <thead id="gridHead"></thead>
         <tbody id="gridBody"></tbody>
       </table>
@@ -203,8 +448,20 @@ tbody td:last-child{border-right:none}
   </div>
 
   <div class="hint-bar">
-    <span>💡 강수확률 색상: <strong style="color:#f97316;">50%~60% 주황색</strong> · <strong style="color:#ef4444;">61%~100% 빨간색</strong> · Labour 드롭다운 배정 후 <strong>→ Sync to Daily Labour</strong> 클릭 시 일일 인원표에 반영됩니다.</span>
+    <span>💡 Rain chance: <strong style="color:#ea580c;">50%–60% Orange</strong> · <strong style="color:#dc2626;">61%–100% Red</strong> · Click <strong>+ Sun</strong> to show Sunday · Click <strong>●</strong> in any cell to pick a colour · Assign workers via Labour dropdown, then click <strong>→ Sync to Daily Labour</strong>.</span>
     <span>Changes sync with Google Sheets across all devices.</span>
+  </div>
+</div>
+
+<!-- Cell Colour Picker Modal -->
+<div class="modal-bg" id="colorModalBg">
+  <div class="modal">
+    <h3>Pick Cell Colour</h3>
+    <div class="modal-sub" id="colorModalSub">—</div>
+    <div class="swatch-grid" id="swatchGrid"></div>
+    <div class="modal-actions">
+      <button type="button" class="m-btn" id="closeColorBtn">Close</button>
+    </div>
   </div>
 </div>
 
@@ -214,9 +471,26 @@ const STORE_KEY   = 'joi_mate_weekly_schedule_v3';
 const HISTORY_KEY = 'joi_mate_daily_history_v2';
 const RATE_KEY    = 'joi_mate_labour_rates_v2';
 
-const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+const BASE_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const ALL_DAYS  = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+let showSunday = false;
 
-// UK Postcode approximate lat/lon for instant real-time weather (Open-Meteo)
+const getActiveDays = () => showSunday ? ALL_DAYS : BASE_DAYS;
+
+const CELL_COLORS = [
+  { key: 'white',  hex: '#ffffff' },
+  { key: 'yellow', hex: '#fef9c3' },
+  { key: 'mint',   hex: '#dcfce7' },
+  { key: 'sky',    hex: '#e0f2fe' },
+  { key: 'purple', hex: '#ede9fe' },
+  { key: 'orange', hex: '#ffedd5' },
+  { key: 'pink',   hex: '#fce7f3' },
+  { key: 'red',    hex: '#fee2e2' },
+  { key: 'teal',   hex: '#ccfbf1' },
+  { key: 'gray',   hex: '#f1f5f9' }
+];
+const COLOR_HEX = Object.fromEntries(CELL_COLORS.map(c => [c.key, c.hex]));
+
 const SITE_COORDS = {
   'KT3 5BB':  { lat: 51.399, lon: -0.256 },
   'W13 8AR':  { lat: 51.515, lon: -0.320 },
@@ -284,12 +558,12 @@ function getWorkerOptions(selected) {
   return opts.join('');
 }
 
-// Per-site active week storage
 const siteActiveMonday = {};
 let store = {};
 try { store = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
 let wxCache = {};
 let syncTimer = null;
+let activeColorKey = '';
 
 function getActiveMonday() {
   const site = $('siteSelect').value;
@@ -316,9 +590,15 @@ function getData() {
 }
 
 function toArray(val) {
-  if (Array.isArray(val)) return val;
+  if (Array.isArray(val)) return val.length ? val : [''];
   if (typeof val === 'string' && val.trim()) return val.split('\n').map(s => s.trim()).filter(Boolean);
   return [''];
+}
+
+function getCellColor(field, day) {
+  const data = getData();
+  const key = data[`color_${field}_${day}`] || 'white';
+  return COLOR_HEX[key] || '#ffffff';
 }
 
 function saveStore() {
@@ -358,7 +638,7 @@ async function pullFromSheet() {
 
 function getWeekDates() {
   const mon = getActiveMonday();
-  return DAYS.map((day, idx) => {
+  return getActiveDays().map((day, idx) => {
     const d = new Date(mon);
     d.setDate(mon.getDate() + idx);
     return {
@@ -385,9 +665,11 @@ async function loadWeatherForWeek() {
   const site = $('siteSelect').value;
   const pc = extractPostcode(site);
   const coord = SITE_COORDS[pc] || { lat: 51.507, lon: -0.127 };
-  const dates = getWeekDates();
-  const start = dates[0].iso;
-  const end = dates[5].iso;
+  const mon = getActiveMonday();
+  const sun = new Date(mon);
+  sun.setDate(mon.getDate() + 6);
+  const start = fmtISO(mon);
+  const end = fmtISO(sun);
   const cacheKey = `${pc}_${start}`;
   if (wxCache[cacheKey]) return wxCache[cacheKey];
 
@@ -404,7 +686,7 @@ async function loadWeatherForWeek() {
         };
       });
       wxCache[cacheKey] = map;
-      renderWeatherCells(map, dates);
+      renderWeatherCells(map, getWeekDates());
     }
   } catch (e) {
     console.warn('Weather fetch failed:', e);
@@ -462,6 +744,55 @@ window.updateListItem = (field, day, idx, val) => {
   saveStore();
 };
 
+window.openCellColor = (field, day) => {
+  activeColorKey = `color_${field}_${day}`;
+  const cur = getData()[activeColorKey] || 'white';
+  $('colorModalSub').textContent = `${field.toUpperCase()} — ${day}`;
+  $('swatchGrid').innerHTML = CELL_COLORS.map(c => `
+    <div class="swatch ${cur===c.key?'active':''}" style="background:${c.hex};" title="${c.key}"
+      onclick="pickCellColor('${c.key}')"></div>
+  `).join('');
+  $('colorModalBg').classList.add('open');
+};
+
+window.pickCellColor = (colorKey) => {
+  if (!activeColorKey) return;
+  getData()[activeColorKey] = colorKey;
+  saveStore();
+  $('colorModalBg').classList.remove('open');
+  render();
+};
+
+$('closeColorBtn').onclick = () => $('colorModalBg').classList.remove('open');
+$('colorModalBg').onclick = (e) => { if (e.target === $('colorModalBg')) $('colorModalBg').classList.remove('open'); };
+
+function renderListRow(field, label, placeholder, dates, isDropdown = false) {
+  return `<tr>
+    <td class="row-label">${label}</td>
+    ${dates.map(x => {
+      const arr = toArray(getData()[`${field}_${x.day}`]);
+      const bg = getCellColor(field, x.day);
+      return `<td style="background:${bg};">
+        <div class="cell-top">
+          <span class="color-dot" style="background:${bg};" title="Pick cell colour" onclick="openCellColor('${field}','${x.day}')"></span>
+        </div>
+        <div class="item-stack">
+          ${arr.map((val, i) => `
+            <div class="item-row">
+              ${isDropdown
+                ? `<select onchange="updateListItem('${field}','${x.day}',${i},this.value)">${getWorkerOptions(val)}</select>`
+                : `<input type="text" value="${String(val).replace(/"/g,'&quot;')}" placeholder="${placeholder}" oninput="updateListItem('${field}','${x.day}',${i},this.value)">`
+              }
+              <button type="button" class="item-del" onclick="delListItem('${field}','${x.day}',${i})" title="Remove">✕</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="add-row-btn" onclick="addListItem('${field}','${x.day}')">+ Add</button>
+      </td>`;
+    }).join('')}
+  </tr>`;
+}
+
 function render() {
   const mon = getActiveMonday();
   const dates = getWeekDates();
@@ -470,92 +801,51 @@ function render() {
   const pc = extractPostcode(site);
   const bbcUrl = `https://www.bbc.co.uk/weather/${encodeURIComponent(pc.toLowerCase().replace(/\s+/g,''))}`;
 
-  $('weekTitle').textContent = `WEEK ${wk} · ${dates[0].label} – ${dates[5].label}`;
+  $('scheduleTable').classList.toggle('with-sun', showSunday);
+  const sunBtn = $('toggleSunBtn');
+  sunBtn.textContent = showSunday ? '− Sun' : '+ Sun';
+  sunBtn.classList.toggle('active', showSunday);
+
+  $('weekTitle').textContent = `WEEK ${wk} · ${dates[0].label} – ${dates[dates.length - 1].label}`;
 
   const todayISO = fmtISO(new Date());
   $('gridHead').innerHTML = `<tr>
-    <th style="width:136px;">Category</th>
-    ${dates.map(x => `<th class="${x.iso===todayISO?'today-col':''}">${x.day}<span class="day-sub">${x.label}</span></th>`).join('')}
+    <th style="width:142px;">Category</th>
+    ${dates.map(x => {
+      const cls = x.iso === todayISO ? 'today-col' : (x.day === 'Sun' ? 'sun-col' : '');
+      return `<th class="${cls}">${x.day}<span class="day-sub">${x.label}</span></th>`;
+    }).join('')}
   </tr>`;
 
-  const data = getData();
-
-  // Fixed Order: WEATHER -> WORK -> LABOUR -> MATERIAL & TOOLS -> NOTE
   let html = '';
 
   // 1. WEATHER
   html += `<tr>
     <td class="row-label">WEATHER<br><a class="bbc-link" href="${bbcUrl}" target="_blank" rel="noopener">🌤 BBC (${pc||'UK'})</a></td>
-    ${dates.map(x => `<td><div class="wx-box" id="wx-${x.day}"><span class="wx-cond">Loading...</span></div></td>`).join('')}
-  </tr>`;
-
-  // 2. WORK (Multi-row)
-  html += `<tr>
-    <td class="row-label">WORK</td>
     ${dates.map(x => {
-      const arr = toArray(data[`work_${x.day}`]);
-      return `<td>
-        <div class="item-stack">
-          ${arr.map((val, i) => `
-            <div class="item-row">
-              <input type="text" value="${String(val).replace(/"/g,'&quot;')}" placeholder="Task..."
-                oninput="updateListItem('work','${x.day}',${i},this.value)">
-              <button type="button" class="item-del" onclick="delListItem('work','${x.day}',${i})" title="Remove">✕</button>
-            </div>
-          `).join('')}
+      const bg = getCellColor('weather', x.day);
+      return `<td style="background:${bg};">
+        <div class="cell-top">
+          <span class="color-dot" style="background:${bg};" title="Pick cell colour" onclick="openCellColor('weather','${x.day}')"></span>
         </div>
-        <button type="button" class="add-row-btn" onclick="addListItem('work','${x.day}')">+ Add Work</button>
+        <div class="wx-box" id="wx-${x.day}"><span class="wx-cond">Loading...</span></div>
       </td>`;
     }).join('')}
   </tr>`;
 
-  // 3. LABOUR (Multi-row Dropdown)
-  html += `<tr>
-    <td class="row-label">LABOUR</td>
-    ${dates.map(x => {
-      const arr = toArray(data[`labour_${x.day}`]);
-      return `<td>
-        <div class="item-stack">
-          ${arr.map((val, i) => `
-            <div class="item-row">
-              <select onchange="updateListItem('labour','${x.day}',${i},this.value)">
-                ${getWorkerOptions(val)}
-              </select>
-              <button type="button" class="item-del" onclick="delListItem('labour','${x.day}',${i})" title="Remove">✕</button>
-            </div>
-          `).join('')}
-        </div>
-        <button type="button" class="add-row-btn" onclick="addListItem('labour','${x.day}')">+ Add Labour</button>
-      </td>`;
-    }).join('')}
-  </tr>`;
+  // 2. WORK
+  html += renderListRow('work', 'WORK', 'Task...', dates, false);
 
-  // 4. MATERIAL & TOOLS
-  html += `<tr>
-    <td class="row-label">MATERIAL &amp; TOOLS</td>
-    ${dates.map(x => {
-      const val = data[`materials_${x.day}`] || '';
-      return `<td><textarea class="cell-ta" data-f="materials_${x.day}" placeholder="Order / deliver...">${val}</textarea></td>`;
-    }).join('')}
-  </tr>`;
+  // 3. LABOUR (Dropdown)
+  html += renderListRow('labour', 'LABOUR', '', dates, true);
 
-  // 5. NOTE
-  html += `<tr>
-    <td class="row-label">NOTE</td>
-    ${dates.map(x => {
-      const val = data[`note_${x.day}`] || '';
-      return `<td><textarea class="cell-ta" data-f="note_${x.day}" placeholder="Survey / note...">${val}</textarea></td>`;
-    }).join('')}
-  </tr>`;
+  // 4. MATERIAL & TOOLS (Multi-row)
+  html += renderListRow('materials', 'MATERIAL &amp; TOOLS', 'Order / deliver...', dates, false);
+
+  // 5. NOTE (Multi-row)
+  html += renderListRow('note', 'NOTE', 'Survey / note...', dates, false);
 
   $('gridBody').innerHTML = html;
-
-  document.querySelectorAll('[data-f]').forEach(el => {
-    el.addEventListener('input', () => {
-      getData()[el.dataset.f] = el.value;
-      saveStore();
-    });
-  });
 
   const cacheKey = `${pc}_${dates[0].iso}`;
   if (wxCache[cacheKey]) renderWeatherCells(wxCache[cacheKey], dates);
@@ -577,7 +867,7 @@ $('syncDailyBtn').onclick = () => {
     if (!workers.length) return;
 
     const workText = toArray(data[`work_${x.day}`]).filter(Boolean).join('\n');
-    const noteText = (data[`note_${x.day}`] || '').trim();
+    const noteText = toArray(data[`note_${x.day}`]).filter(Boolean).join('\n');
     const existing = Array.isArray(historyMap[x.iso]) ? historyMap[x.iso] : [];
     const kept = existing.filter(r => (r.site || '').toLowerCase() !== site.toLowerCase());
 
@@ -628,6 +918,10 @@ $('thisWeekBtn').onclick = () => {
   setActiveMonday(new Date());
   render();
 };
+$('toggleSunBtn').onclick = () => {
+  showSunday = !showSunday;
+  render();
+};
 $('siteSelect').onchange = render;
 
 $('clearBtn').onclick = () => {
@@ -644,14 +938,14 @@ $('copyBtn').onclick = () => {
   dates.forEach(x => {
     const wk = toArray(data[`work_${x.day}`]).filter(Boolean).join(', ');
     const lb = toArray(data[`labour_${x.day}`]).filter(Boolean).join(', ');
-    const mt = (data[`materials_${x.day}`] || '').trim();
-    const nt = (data[`note_${x.day}`] || '').trim();
+    const mt = toArray(data[`materials_${x.day}`]).filter(Boolean).join(', ');
+    const nt = toArray(data[`note_${x.day}`]).filter(Boolean).join(', ');
     if (!wk && !lb && !mt && !nt) return;
     out += `\n*${x.day} (${x.label})*\n`;
     if (wk) out += `• Work: ${wk}\n`;
     if (lb) out += `• Labour: ${lb}\n`;
-    if (mt) out += `• Material & Tools: ${mt.replace(/\n/g, ', ')}\n`;
-    if (nt) out += `• Note: ${nt.replace(/\n/g, ', ')}\n`;
+    if (mt) out += `• Material & Tools: ${mt}\n`;
+    if (nt) out += `• Note: ${nt}\n`;
   });
   navigator.clipboard.writeText(out).then(() => {
     const btn = $('copyBtn');
