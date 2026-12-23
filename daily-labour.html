@@ -627,6 +627,17 @@ function getSiteOrder() {
   return seen;
 }
 
+function sortGroupsActiveFirst(groups) {
+  const active = [];
+  const off = [];
+  groups.forEach(g => {
+    const hasActive = g.items.some(r => !isRowOff(r));
+    if (hasActive) active.push(g);
+    else off.push(g);
+  });
+  return [...active, ...off];
+}
+
 function pickUniqueActiveColor(excludeSite) {
   const used = new Set();
   rows.forEach(r => {
@@ -932,8 +943,11 @@ function render() {
     seen.get(r.site).items.push(r);
   });
 
+  // Always place active (assigned) sites ABOVE OFF sites
+  const orderedGroups = sortGroupsActiveFirst(groups);
+
   let html = '';
-  groups.forEach(g => {
+  orderedGroups.forEach(g => {
     const span = g.items.length, first = g.items[0];
     const mgrText = (first.managers || []).join(' / ') || 'Select';
     const isWhite = first.color === 'white';
