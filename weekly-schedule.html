@@ -702,18 +702,26 @@ $('excelFileInput').addEventListener('change', async (e) => {
     const curYear = new Date().getFullYear();
     const existingSites = new Set([...$('siteSelect').options].map(o => o.value.trim().toLowerCase()));
 
-    let importedWeeks = 0;
+    const siteCounts = {};
+    let totalImported = 0;
     let firstImportedSite = null;
     let firstImportedMonday = null;
 
     // Scan rows for WEEK headers in col 1 (e.g. "WEEK 13")
     for (let r = 0; r < rows.length; r++) {
-      const col1 = String(rows[r][1] || '').trim();
+      const col1 = String((rows[r] && rows[r][1]) || '').trim();
       if (!/^WEEK\s+\d+/i.test(col1)) continue;
 
-      // Find the site name in row r-1 (e.g. "115 Grand Drive, SW20 9EB")
-      const siteName = String((rows[r - 1] && rows[r - 1][1]) || '').trim();
-      if (!siteName || siteName.toUpperCase() === 'NOTE') continue;
+      // Look up up to 3 rows above to find the site name reliably
+      let siteName = '';
+      for (let up = 1; up <= 3; up++) {
+        const cand = String((rows[r - up] && rows[r - up][1]) || '').trim();
+        if (cand && cand.toUpperCase() !== 'NOTE' && !/^WEEK\s+\d+/i.test(cand)) {
+          siteName = cand;
+          break;
+        }
+      }
+      if (!siteName) continue;
 
       // Add site to dropdown if missing
       if (!existingSites.has(siteName.toLowerCase())) {
@@ -726,8 +734,8 @@ $('excelFileInput').addEventListener('change', async (e) => {
 
       // Find category row indices below this WEEK header
       let workStart = -1, labourStart = -1, matStart = -1, noteStart = -1;
-      for (let rr = r + 1; rr < Math.min(rows.length, r + 40); rr++) {
-        const lbl = String(rows[rr][1] || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      for (let rr = r + 1; rr < Math.min(rows.length, r + 45); rr++) {
+        const lbl = String((rows[rr] && rows[rr][1]) || '').trim().toLowerCase().replace(/\s+/g, ' ');
         if (lbl === 'work' && workStart === -1) workStart = rr;
         else if (lbl === 'labour' && labourStart === -1) labourStart = rr;
         else if (lbl.startsWith('materials') && matStart === -1) matStart = rr;
@@ -779,7 +787,8 @@ $('excelFileInput').addEventListener('change', async (e) => {
         });
 
         if (hasAny) {
-          importedWeeks++;
+          totalImported++;
+          siteCounts[siteName] = (siteCounts[siteName] || 0) + 1;
           if (!firstImportedSite) {
             firstImportedSite = siteName;
             firstImportedMonday = mon;
@@ -788,12 +797,13 @@ $('excelFileInput').addEventListener('change', async (e) => {
       }
     }
 
-    if (importedWeeks > 0) {
+    if (totalImported > 0) {
       if (firstImportedSite) $('siteSelect').value = firstImportedSite;
       if (firstImportedMonday) setActiveMonday(firstImportedMonday);
       saveStore();
       render();
-      alert(`Successfully imported ${importedWeeks} site-week schedule(s) from "${sheetName}"!`);
+      const summary = Object.entries(siteCounts).map(([s, cnt]) => `• ${s}: ${cnt} week(s)`).join('\n');
+      alert(`Imported ${totalImported} schedule(s) from "${sheetName}":\n\n${summary}`);
     } else {
       alert('No WEEK blocks found in the uploaded Excel file.');
       setCloudStatus('☁ Ready', '');
@@ -806,7 +816,6 @@ $('excelFileInput').addEventListener('change', async (e) => {
     e.target.value = '';
   }
 });
-
 function getWeekDates() {
   const mon = getActiveMonday();
   return getActiveDays().map((day, idx) => {
