@@ -10,12 +10,12 @@
   --surface: #ffffff;
   --nav: #14213d;
   --border: #cbd5e1;
-  --border-strong: #94a3b8;
+  --border-strong: #64748b;
+  --cat-divider: #475569;
   --text: #0f172a;
   --text-sub: #475569;
   --accent: #d97706;
   --accent-bg: #fef3c7;
-  --today-bg: #fffbeb;
   --today-border: #f59e0b;
 }
 
@@ -184,7 +184,7 @@ body {
 /* Table */
 .table-wrap {
   background: var(--surface);
-  border: 1.5px solid var(--border-strong);
+  border: 2px solid var(--cat-divider);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
@@ -201,13 +201,13 @@ thead th {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   text-align: center;
-  padding: 13px 8px;
-  border-bottom: 2px solid var(--border-strong);
+  padding: 12px 8px 10px;
+  border-bottom: 2px solid var(--cat-divider);
   border-right: 1px solid var(--border);
   vertical-align: middle;
 }
 thead th:last-child { border-right: none; }
-.day-sub { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-top: 3px; text-transform: none; }
+.day-sub { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-top: 2px; text-transform: none; }
 .today-col {
   background: var(--accent-bg) !important;
   color: #92400e !important;
@@ -215,9 +215,34 @@ thead th:last-child { border-right: none; }
 }
 .sun-col { color: #b91c1c; }
 
+.day-sync-btn {
+  margin-top: 6px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid #059669;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.day-sync-btn:hover {
+  background: #10b981;
+  color: #052e16;
+}
+
+/* Strong Horizontal Dividers Between Categories */
+tbody tr {
+  border-bottom: 2px solid #94a3b8;
+}
+tbody tr:last-child {
+  border-bottom: none;
+}
+
 tbody td {
   padding: 8px;
-  border-bottom: 1px solid var(--border);
   border-right: 1px solid var(--border);
   vertical-align: top;
   position: relative;
@@ -225,7 +250,7 @@ tbody td {
 }
 tbody td:last-child { border-right: none; }
 
-/* Left Category Labels - High Contrast */
+/* Left Category Labels - Clear Dividers & High Contrast */
 .row-label {
   background: #1e293b;
   color: #ffffff;
@@ -235,8 +260,10 @@ tbody td:last-child { border-right: none; }
   letter-spacing: 0.05em;
   text-align: center;
   vertical-align: middle;
-  width: 142px;
+  width: 146px;
   padding: 14px 8px;
+  border-right: 2px solid var(--cat-divider);
+  border-bottom: 2px solid #475569;
 }
 .bbc-link {
   display: inline-block;
@@ -251,17 +278,13 @@ tbody td:last-child { border-right: none; }
 }
 .bbc-link:hover { background: rgba(255, 255, 255, 0.2); text-decoration: none; }
 
-/* Cell Header with Color Dot */
-.cell-top {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 5px;
-}
+/* Color Dot */
 .color-dot {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
   border-radius: 50%;
-  border: 1.5px solid #64748b;
+  border: 1.5px solid #475569;
   cursor: pointer;
   display: inline-block;
 }
@@ -288,24 +311,34 @@ tbody td:last-child { border-right: none; }
 .wx-rain.warn { background: #f97316; color: #ffffff; }   /* 50% ~ 60% Orange */
 .wx-rain.danger { background: #dc2626; color: #ffffff; } /* 61% ~ 100% Red */
 
-/* Multi-Row Inputs */
+/* Multi-Row Inputs with Individual Color */
 .item-stack { display: flex; flex-direction: column; gap: 6px; }
-.item-row { display: flex; align-items: center; gap: 4px; }
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  transition: background-color 0.15s ease;
+}
 .item-row input,
 .item-row select {
   flex: 1;
   min-width: 0;
-  padding: 7px 8px;
+  padding: 6px 6px;
   font-size: 13px;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid #cbd5e1;
+  background: transparent;
+  border: none;
   color: var(--text);
-  border-radius: 6px;
+  border-radius: 5px;
   outline: none;
 }
 .item-row input:focus,
-.item-row select:focus { border-color: var(--accent); background: #ffffff; }
+.item-row select:focus {
+  background: rgba(255, 255, 255, 0.7);
+}
 
 .item-del {
   background: transparent;
@@ -314,7 +347,7 @@ tbody td:last-child { border-right: none; }
   font-size: 13px;
   font-weight: 900;
   cursor: pointer;
-  padding: 3px 5px;
+  padding: 2px 4px;
   border-radius: 4px;
 }
 .item-del:hover { color: #dc2626; background: #fee2e2; }
@@ -335,11 +368,9 @@ tbody td:last-child { border-right: none; }
 
 .hint-bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 12px;
   color: var(--text-sub);
   font-weight: 600;
@@ -401,7 +432,7 @@ tbody td:last-child { border-right: none; }
   </div>
   <div class="topbar-right">
     <span class="cloud-badge syncing" id="cloudBadge">☁ Loading...</span>
-    <button class="top-btn green" id="syncDailyBtn" type="button" title="Push Labour rows to Daily Labour">→ Sync to Daily Labour</button>
+    <button class="top-btn green" id="syncDailyBtn" type="button" title="Push entire week's Labour rows to Daily Labour">→ Sync Week to Daily</button>
     <button class="top-btn" id="clearBtn" type="button">Clear Week</button>
     <button class="top-btn primary" id="copyBtn" type="button">Copy Weekly Plan</button>
   </div>
@@ -448,15 +479,14 @@ tbody td:last-child { border-right: none; }
   </div>
 
   <div class="hint-bar">
-    <span>💡 Rain chance: <strong style="color:#ea580c;">50%–60% Orange</strong> · <strong style="color:#dc2626;">61%–100% Red</strong> · Click <strong>+ Sun</strong> to show Sunday · Click <strong>●</strong> in any cell to pick a colour · Assign workers via Labour dropdown, then click <strong>→ Sync to Daily Labour</strong>.</span>
     <span>Changes sync with Google Sheets across all devices.</span>
   </div>
 </div>
 
-<!-- Cell Colour Picker Modal -->
+<!-- Item Colour Picker Modal -->
 <div class="modal-bg" id="colorModalBg">
   <div class="modal">
-    <h3>Pick Cell Colour</h3>
+    <h3>Pick Colour</h3>
     <div class="modal-sub" id="colorModalSub">—</div>
     <div class="swatch-grid" id="swatchGrid"></div>
     <div class="modal-actions">
@@ -479,15 +509,15 @@ const getActiveDays = () => showSunday ? ALL_DAYS : BASE_DAYS;
 
 const CELL_COLORS = [
   { key: 'white',  hex: '#ffffff' },
-  { key: 'yellow', hex: '#fef9c3' },
-  { key: 'mint',   hex: '#dcfce7' },
-  { key: 'sky',    hex: '#e0f2fe' },
-  { key: 'purple', hex: '#ede9fe' },
-  { key: 'orange', hex: '#ffedd5' },
-  { key: 'pink',   hex: '#fce7f3' },
-  { key: 'red',    hex: '#fee2e2' },
-  { key: 'teal',   hex: '#ccfbf1' },
-  { key: 'gray',   hex: '#f1f5f9' }
+  { key: 'yellow', hex: '#fef08a' },
+  { key: 'mint',   hex: '#bbf7d0' },
+  { key: 'sky',    hex: '#bae6fd' },
+  { key: 'purple', hex: '#ddd6fe' },
+  { key: 'orange', hex: '#fed7aa' },
+  { key: 'pink',   hex: '#fbcfe8' },
+  { key: 'red',    hex: '#fecaca' },
+  { key: 'teal',   hex: '#99f6e4' },
+  { key: 'gray',   hex: '#e2e8f0' }
 ];
 const COLOR_HEX = Object.fromEntries(CELL_COLORS.map(c => [c.key, c.hex]));
 
@@ -563,7 +593,7 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch {}
 let wxCache = {};
 let syncTimer = null;
-let activeColorKey = '';
+let colorTarget = null; // { field, day, idx }
 
 function getActiveMonday() {
   const site = $('siteSelect').value;
@@ -589,16 +619,20 @@ function getData() {
   return store[k];
 }
 
-function toArray(val) {
-  if (Array.isArray(val)) return val.length ? val : [''];
-  if (typeof val === 'string' && val.trim()) return val.split('\n').map(s => s.trim()).filter(Boolean);
-  return [''];
-}
-
-function getCellColor(field, day) {
-  const data = getData();
-  const key = data[`color_${field}_${day}`] || 'white';
-  return COLOR_HEX[key] || '#ffffff';
+// Convert legacy string / array of strings to array of { text, color }
+function toItems(val) {
+  if (Array.isArray(val) && val.length) {
+    return val.map(item => {
+      if (item && typeof item === 'object') {
+        return { text: String(item.text || ''), color: item.color || 'white' };
+      }
+      return { text: String(item || ''), color: 'white' };
+    });
+  }
+  if (typeof val === 'string' && val.trim()) {
+    return val.split('\n').map(s => ({ text: s.trim(), color: 'white' })).filter(x => x.text);
+  }
+  return [{ text: '', color: 'white' }];
 }
 
 function saveStore() {
@@ -718,8 +752,8 @@ function renderWeatherCells(wxMap, dates) {
 window.addListItem = (field, day) => {
   const data = getData();
   const key = `${field}_${day}`;
-  const arr = toArray(data[key]);
-  arr.push('');
+  const arr = toItems(data[key]);
+  arr.push({ text: '', color: 'white' });
   data[key] = arr;
   saveStore();
   render();
@@ -728,9 +762,9 @@ window.addListItem = (field, day) => {
 window.delListItem = (field, day, idx) => {
   const data = getData();
   const key = `${field}_${day}`;
-  const arr = toArray(data[key]);
+  const arr = toItems(data[key]);
   arr.splice(idx, 1);
-  data[key] = arr.length ? arr : [''];
+  data[key] = arr.length ? arr : [{ text: '', color: 'white' }];
   saveStore();
   render();
 };
@@ -738,26 +772,32 @@ window.delListItem = (field, day, idx) => {
 window.updateListItem = (field, day, idx, val) => {
   const data = getData();
   const key = `${field}_${day}`;
-  const arr = toArray(data[key]);
-  arr[idx] = val;
+  const arr = toItems(data[key]);
+  arr[idx].text = val;
   data[key] = arr;
   saveStore();
 };
 
-window.openCellColor = (field, day) => {
-  activeColorKey = `color_${field}_${day}`;
-  const cur = getData()[activeColorKey] || 'white';
-  $('colorModalSub').textContent = `${field.toUpperCase()} — ${day}`;
+window.openItemColor = (field, day, idx) => {
+  colorTarget = { field, day, idx };
+  const arr = toItems(getData()[`${field}_${day}`]);
+  const cur = arr[idx]?.color || 'white';
+  $('colorModalSub').textContent = `${field.toUpperCase()} — ${day} (Row ${idx + 1})`;
   $('swatchGrid').innerHTML = CELL_COLORS.map(c => `
     <div class="swatch ${cur===c.key?'active':''}" style="background:${c.hex};" title="${c.key}"
-      onclick="pickCellColor('${c.key}')"></div>
+      onclick="pickItemColor('${c.key}')"></div>
   `).join('');
   $('colorModalBg').classList.add('open');
 };
 
-window.pickCellColor = (colorKey) => {
-  if (!activeColorKey) return;
-  getData()[activeColorKey] = colorKey;
+window.pickItemColor = (colorKey) => {
+  if (!colorTarget) return;
+  const { field, day, idx } = colorTarget;
+  const data = getData();
+  const key = `${field}_${day}`;
+  const arr = toItems(data[key]);
+  if (arr[idx]) arr[idx].color = colorKey;
+  data[key] = arr;
   saveStore();
   $('colorModalBg').classList.remove('open');
   render();
@@ -766,26 +806,84 @@ window.pickCellColor = (colorKey) => {
 $('closeColorBtn').onclick = () => $('colorModalBg').classList.remove('open');
 $('colorModalBg').onclick = (e) => { if (e.target === $('colorModalBg')) $('colorModalBg').classList.remove('open'); };
 
+// Sync a single day (or array of days) for the active site to Daily Labour
+function syncDaysToDaily(targetDates, labelText) {
+  const site = $('siteSelect').value;
+  const data = getData();
+
+  let historyMap = {};
+  try { historyMap = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); } catch {}
+
+  let syncedDays = 0;
+  targetDates.forEach(x => {
+    const labourItems = toItems(data[`labour_${x.day}`])
+      .map(it => ({ text: it.text.trim().toUpperCase(), color: it.color }))
+      .filter(it => it.text);
+    if (!labourItems.length) return;
+
+    const workText = toItems(data[`work_${x.day}`]).map(it => it.text.trim()).filter(Boolean).join('\n');
+    const noteText = toItems(data[`note_${x.day}`]).map(it => it.text.trim()).filter(Boolean).join('\n');
+    const existing = Array.isArray(historyMap[x.iso]) ? historyMap[x.iso] : [];
+    const kept = existing.filter(r => (r.site || '').toLowerCase() !== site.toLowerCase());
+
+    labourItems.forEach(it => {
+      const mappedColor = it.color && it.color !== 'white'
+        ? it.color
+        : (it.text === 'SUBCONTRACTOR' ? 'blue' : (it.text === 'OFF' ? 'white' : 'orange'));
+      kept.push({
+        time: '8 AM',
+        name: it.text,
+        title: '',
+        site,
+        work: workText,
+        managers: [],
+        note: noteText,
+        color: mappedColor
+      });
+    });
+    historyMap[x.iso] = kept;
+    syncedDays++;
+  });
+
+  if (!syncedDays) {
+    alert(`No Labour selected for ${labelText}.`);
+    return;
+  }
+
+  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+  fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ historyMap })
+  })
+  .then(() => alert(`Synced ${labelText} of "${site}" to Daily Labour!`))
+  .catch(() => alert('Saved locally. Open Daily Labour when online to sync.'));
+}
+
+window.syncSingleDay = (dayName) => {
+  const target = getWeekDates().filter(x => x.day === dayName);
+  if (target.length) syncDaysToDaily(target, `${target[0].day} (${target[0].label})`);
+};
+
 function renderListRow(field, label, placeholder, dates, isDropdown = false) {
   return `<tr>
     <td class="row-label">${label}</td>
     ${dates.map(x => {
-      const arr = toArray(getData()[`${field}_${x.day}`]);
-      const bg = getCellColor(field, x.day);
-      return `<td style="background:${bg};">
-        <div class="cell-top">
-          <span class="color-dot" style="background:${bg};" title="Pick cell colour" onclick="openCellColor('${field}','${x.day}')"></span>
-        </div>
+      const arr = toItems(getData()[`${field}_${x.day}`]);
+      return `<td>
         <div class="item-stack">
-          ${arr.map((val, i) => `
-            <div class="item-row">
+          ${arr.map((item, i) => {
+            const bg = COLOR_HEX[item.color] || '#ffffff';
+            return `
+            <div class="item-row" style="background:${bg};">
+              <span class="color-dot" style="background:${bg};" title="Pick row colour" onclick="openItemColor('${field}','${x.day}',${i})"></span>
               ${isDropdown
-                ? `<select onchange="updateListItem('${field}','${x.day}',${i},this.value)">${getWorkerOptions(val)}</select>`
-                : `<input type="text" value="${String(val).replace(/"/g,'&quot;')}" placeholder="${placeholder}" oninput="updateListItem('${field}','${x.day}',${i},this.value)">`
+                ? `<select onchange="updateListItem('${field}','${x.day}',${i},this.value)">${getWorkerOptions(item.text)}</select>`
+                : `<input type="text" value="${item.text.replace(/"/g,'&quot;')}" placeholder="${placeholder}" oninput="updateListItem('${field}','${x.day}',${i},this.value)">`
               }
               <button type="button" class="item-del" onclick="delListItem('${field}','${x.day}',${i})" title="Remove">✕</button>
-            </div>
-          `).join('')}
+            </div>`;
+          }).join('')}
         </div>
         <button type="button" class="add-row-btn" onclick="addListItem('${field}','${x.day}')">+ Add</button>
       </td>`;
@@ -810,10 +908,13 @@ function render() {
 
   const todayISO = fmtISO(new Date());
   $('gridHead').innerHTML = `<tr>
-    <th style="width:142px;">Category</th>
+    <th style="width:146px;">Category</th>
     ${dates.map(x => {
       const cls = x.iso === todayISO ? 'today-col' : (x.day === 'Sun' ? 'sun-col' : '');
-      return `<th class="${cls}">${x.day}<span class="day-sub">${x.label}</span></th>`;
+      return `<th class="${cls}">
+        ${x.day}<span class="day-sub">${x.label}</span>
+        <button type="button" class="day-sync-btn" onclick="syncSingleDay('${x.day}')" title="Sync only ${x.day} to Daily Labour">↻ Sync</button>
+      </th>`;
     }).join('')}
   </tr>`;
 
@@ -822,15 +923,7 @@ function render() {
   // 1. WEATHER
   html += `<tr>
     <td class="row-label">WEATHER<br><a class="bbc-link" href="${bbcUrl}" target="_blank" rel="noopener">🌤 BBC (${pc||'UK'})</a></td>
-    ${dates.map(x => {
-      const bg = getCellColor('weather', x.day);
-      return `<td style="background:${bg};">
-        <div class="cell-top">
-          <span class="color-dot" style="background:${bg};" title="Pick cell colour" onclick="openCellColor('weather','${x.day}')"></span>
-        </div>
-        <div class="wx-box" id="wx-${x.day}"><span class="wx-cond">Loading...</span></div>
-      </td>`;
-    }).join('')}
+    ${dates.map(x => `<td><div class="wx-box" id="wx-${x.day}"><span class="wx-cond">Loading...</span></div></td>`).join('')}
   </tr>`;
 
   // 2. WORK
@@ -852,55 +945,7 @@ function render() {
   else loadWeatherForWeek();
 }
 
-// Sync Labour & Work to Daily Labour
-$('syncDailyBtn').onclick = () => {
-  const site = $('siteSelect').value;
-  const data = getData();
-  const dates = getWeekDates();
-
-  let historyMap = {};
-  try { historyMap = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); } catch {}
-
-  let syncedDays = 0;
-  dates.forEach(x => {
-    const workers = toArray(data[`labour_${x.day}`]).map(s => s.trim().toUpperCase()).filter(Boolean);
-    if (!workers.length) return;
-
-    const workText = toArray(data[`work_${x.day}`]).filter(Boolean).join('\n');
-    const noteText = toArray(data[`note_${x.day}`]).filter(Boolean).join('\n');
-    const existing = Array.isArray(historyMap[x.iso]) ? historyMap[x.iso] : [];
-    const kept = existing.filter(r => (r.site || '').toLowerCase() !== site.toLowerCase());
-
-    workers.forEach(w => {
-      kept.push({
-        time: '8 AM',
-        name: w,
-        title: '',
-        site,
-        work: workText,
-        managers: [],
-        note: noteText,
-        color: w === 'SUBCONTRACTOR' ? 'blue' : (w === 'OFF' ? 'white' : 'orange')
-      });
-    });
-    historyMap[x.iso] = kept;
-    syncedDays++;
-  });
-
-  if (!syncedDays) {
-    alert('No Labour selected for this week yet.');
-    return;
-  }
-
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
-  fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ historyMap })
-  })
-  .then(() => alert(`Synced ${syncedDays} day(s) of "${site}" to Daily Labour!`))
-  .catch(() => alert('Saved locally. Open Daily Labour when online to sync.'));
-};
+$('syncDailyBtn').onclick = () => syncDaysToDaily(getWeekDates(), 'this week');
 
 $('prevWeekBtn').onclick = () => {
   const d = new Date(getActiveMonday());
@@ -936,10 +981,10 @@ $('copyBtn').onclick = () => {
   const dates = getWeekDates();
   let out = `📆 *WEEKLY SCHEDULE — ${$('weekTitle').textContent}*\n📍 *${$('siteSelect').value}*\n`;
   dates.forEach(x => {
-    const wk = toArray(data[`work_${x.day}`]).filter(Boolean).join(', ');
-    const lb = toArray(data[`labour_${x.day}`]).filter(Boolean).join(', ');
-    const mt = toArray(data[`materials_${x.day}`]).filter(Boolean).join(', ');
-    const nt = toArray(data[`note_${x.day}`]).filter(Boolean).join(', ');
+    const wk = toItems(data[`work_${x.day}`]).map(i => i.text).filter(Boolean).join(', ');
+    const lb = toItems(data[`labour_${x.day}`]).map(i => i.text).filter(Boolean).join(', ');
+    const mt = toItems(data[`materials_${x.day}`]).map(i => i.text).filter(Boolean).join(', ');
+    const nt = toItems(data[`note_${x.day}`]).map(i => i.text).filter(Boolean).join(', ');
     if (!wk && !lb && !mt && !nt) return;
     out += `\n*${x.day} (${x.label})*\n`;
     if (wk) out += `• Work: ${wk}\n`;
