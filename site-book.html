@@ -6,53 +6,281 @@
   <title>Site Address Book | JOI MATE</title>
   <style>
     :root {
-      --bg-base: #0b0f14; --bg-panel: #121820; --bg-input: #0e1319;
-      --border: #232d3b; --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.14);
-      --green: #10b981; --red: #ef4444; --text-primary: #f8fafc;
-      --text-secondary: #94a3b8; --text-muted: #64748b;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --nav: #14213d;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --accent: #f59e0b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
     body {
-      background-color: var(--bg-base);
-      background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
-      background-size: 32px 32px; color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
+
+    /* Top Bar */
     .topbar {
-      background: rgba(18,24,32,0.94); border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 20; flex-wrap: wrap;
+      background: var(--nav);
+      color: #ffffff;
+      padding: 13px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
     }
-    .topbar-left { display: flex; align-items: center; gap: 1rem; }
-    .topbar-right { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .back-btn { color: var(--text-secondary); text-decoration: none; font-size: 0.82rem; font-weight: 700; padding: 0.45rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-base); }
-    .back-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .page-title { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; }
-    .page-sub { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
-    .cloud-badge { font-size: 0.72rem; font-weight: 800; padding: 0.35rem 0.7rem; border-radius: 99px; background: #dcfce7; color: #166534; }
+
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .back-btn {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .back-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .page-title { font-size: 16px; font-weight: 900; letter-spacing: 0.04em; }
+    .page-sub { font-size: 11px; font-weight: 700; color: #fbbf24; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .cloud-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: #dcfce7;
+      color: #166534;
+    }
     .cloud-badge.syncing { background: #dbeafe; color: #1e40af; }
     .cloud-badge.err { background: #fee2e2; color: #991b1b; }
-    main { flex: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; }
-    .btn { padding: 0.5rem 0.9rem; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-primary); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #0b0f14; }
-    .btn-primary:hover { background: #fbbf24; color: #0b0f14; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.25rem; }
-    .card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; }
-    .card-head { display: flex; justify-content: space-between; align-items: start; gap: 0.5rem; margin-bottom: 0.25rem; }
-    .site-name { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
-    .postcode { display: inline-block; margin-top: 0.25rem; font-family: ui-monospace, monospace; font-size: 0.78rem; color: var(--accent); background: var(--accent-soft); padding: 0.15rem 0.45rem; border-radius: 4px; }
-    .info-line { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.45; }
-    .info-line strong { color: var(--text-primary); }
-    .code-badge { font-family: ui-monospace, monospace; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 0.1rem 0.45rem; border-radius: 4px; }
-    .card-actions { display: flex; gap: 0.45rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border); }
-    .form-panel { background: var(--bg-panel); border: 1px solid var(--accent); border-radius: 10px; padding: 1.25rem; display: none; margin-top: 1rem; }
+
+    .btn {
+      padding: 8px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn:hover { background: #e2e8f0; }
+
+    .btn-primary {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-primary:hover { background: #fbbf24; }
+
+    .btn-del {
+      margin-left: auto;
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .btn-del:hover { background: #fee2e2; }
+
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 48px;
+    }
+
+    /* Form Panel */
+    .form-panel {
+      background: var(--surface);
+      border: 2px solid var(--nav);
+      border-radius: 12px;
+      padding: 18px;
+      display: none;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
     .form-panel.open { display: block; }
-    .form-title { font-size: 0.78rem; font-weight: 800; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.85rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem; }
-    .field label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.3rem; text-transform: uppercase; }
-    .field input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary); padding: 0.55rem 0.75rem; border-radius: 6px; font-size: 0.85rem; outline: none; }
-    .field input:focus { border-color: var(--accent); }
+
+    .form-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--nav);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--nav);
+      background: #ffffff;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Site Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-head {
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .site-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--nav);
+      line-height: 1.3;
+    }
+
+    .postcode {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      background: #1e293b;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+    .info-row strong {
+      color: var(--text);
+      min-width: 96px;
+      font-weight: 800;
+    }
+
+    /* High-Contrast Badges */
+    .loc-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.03em;
+    }
+    .loc-badge.client {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    .loc-badge.keybox {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    .loc-badge.custom {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    .code-badge {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 900;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      padding: 2px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .note-box {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.45;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .note-box strong { color: var(--text); }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
   </style>
-  <link rel="stylesheet" href="./theme.css">
 </head>
 <body>
   <header class="topbar">
@@ -75,11 +303,22 @@
       <div class="form-grid">
         <div class="field"><label for="fAddr">Site Address</label><input id="fAddr" placeholder="e.g. 12 High Street"></div>
         <div class="field"><label for="fPost">Postcode</label><input id="fPost" placeholder="e.g. KT3 5BB"></div>
-        <div class="field"><label for="fKeyLoc">Key Location</label><input id="fKeyLoc" placeholder="e.g. Front porch wall, left side"></div>
-        <div class="field"><label for="fLockCode">Lock Code</label><input id="fLockCode" placeholder="e.g. 1234"></div>
+        <div class="field">
+          <label for="fKeyLocSel">Key Location</label>
+          <select id="fKeyLocSel">
+            <option value="CLIENT">CLIENT</option>
+            <option value="KEY BOX">KEY BOX</option>
+            <option value="CUSTOM">Custom (Type manually)</option>
+          </select>
+        </div>
+        <div class="field hidden" id="customKeyLocWrap">
+          <label for="fKeyLocCustom">Custom Key Location</label>
+          <input id="fKeyLocCustom" placeholder="e.g. Front porch wall, left">
+        </div>
+        <div class="field"><label for="fLockCode">Lock Code</label><input id="fLockCode" placeholder="e.g. 0131"></div>
         <div class="field" style="grid-column: 1 / -1;"><label for="fNote">Parking / Delivery Notes</label><input id="fNote" placeholder="e.g. Permit needed 10am-12pm"></div>
       </div>
-      <div style="margin-top:0.85rem; display:flex; gap:0.5rem;">
+      <div style="margin-top:14px; display:flex; gap:8px;">
         <button class="btn btn-primary" id="saveSiteBtn">Save Site</button>
         <button class="btn" id="cancelFormBtn">Cancel</button>
       </div>
@@ -92,12 +331,12 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbyKz0CvMRsxIw0s_cT2-04VTbwy18guLpI_muXAYJsyahICuyvtXWDTV6PQJcXEZ688/exec';
     const KEY = 'joi_site_book_v2';
     const DEFAULTS = [
-      { addr: '37 ALBERMARLE GARDEN', post: 'KT3 5BB', keyLoc: '-', lockCode: '-', note: 'Check front driveway access for pallet delivery' },
-      { addr: '51 LOFTUS ROAD', post: 'W12 7EH', keyLoc: '-', lockCode: '-', note: 'Confirm parking restriction times' },
-      { addr: '37 THE DOWNS', post: 'SW20 8HG', keyLoc: '-', lockCode: '-', note: '-' },
-      { addr: '38 CLEVELAND ROAD', post: 'W13 8AR', keyLoc: '-', lockCode: '-', note: '-' },
-      { addr: '58 THE MALL', post: 'N14 6LN', keyLoc: '-', lockCode: '-', note: '-' },
-      { addr: '16 Enmore Road', post: 'SW15 6LL', keyLoc: '-', lockCode: '-', note: '-' }
+      { addr: '37 ALBERMARLE GARDEN', post: 'KT3 5BB', keyLoc: 'CLIENT', lockCode: 'CLIENT', note: '-' },
+      { addr: '51 LOFTUS ROAD', post: 'W12 7EH', keyLoc: 'KEY BOX', lockCode: 'B1972', note: '7777 to open the box 1471 followed by arm/disarm to turn on and off 1 beep is on 2 beeps is off' },
+      { addr: '37 THE DOWNS', post: 'SW20 8HG', keyLoc: 'KEY BOX', lockCode: '0131', note: '-' },
+      { addr: '38 CLEVELAND ROAD', post: 'W13 8AR', keyLoc: 'KEY BOX', lockCode: '0131', note: '-' },
+      { addr: '58 THE MALL', post: 'N14 6LN', keyLoc: 'KEY BOX', lockCode: '0131', note: '-' },
+      { addr: '16 Enmore Road', post: 'SW15 6LL', keyLoc: 'KEY BOX', lockCode: '0131', note: '7777 Alarm code 1471' }
     ];
 
     let sites = loadSites();
@@ -162,22 +401,33 @@
       pushSitesToSheet();
     }
 
+    function getLocBadgeClass(loc) {
+      const u = String(loc || '').trim().toUpperCase();
+      if (u === 'CLIENT') return 'client';
+      if (u === 'KEY BOX') return 'keybox';
+      return 'custom';
+    }
+
     function render() {
       document.getElementById('siteGrid').innerHTML = sites.map((s, i) => `
         <div class="card">
           <div class="card-head">
-            <div>
-              <div class="site-name">${s.addr}</div>
-              <span class="postcode">${s.post}</span>
-            </div>
+            <div class="site-name">${s.addr}</div>
+            <span class="postcode">${s.post}</span>
           </div>
-          <div class="info-line"><strong>Key Location:</strong> ${s.keyLoc || '-'}</div>
-          <div class="info-line"><strong>Lock Code:</strong> <span class="code-badge">${s.lockCode || '-'}</span></div>
-          <div class="info-line"><strong>Notes:</strong> ${s.note || '-'}</div>
+          <div class="info-row">
+            <strong>Key Location:</strong>
+            <span class="loc-badge ${getLocBadgeClass(s.keyLoc)}">${s.keyLoc || '-'}</span>
+          </div>
+          <div class="info-row">
+            <strong>Lock Code:</strong>
+            <span class="code-badge">${s.lockCode || '-'}</span>
+          </div>
+          <div class="note-box"><strong>Notes:</strong> ${s.note || '-'}</div>
           <div class="card-actions">
             <button class="btn" onclick="copyAddr('${s.addr.replace(/'/g, "\\'")}, ${s.post.replace(/'/g, "\\'")}')">Copy</button>
             <button class="btn" onclick="openEdit(${i})">Edit</button>
-            <button class="btn" onclick="delSite(${i})" style="margin-left:auto;color:#ef4444;">Delete</button>
+            <button class="btn btn-del" onclick="delSite(${i})">Delete</button>
           </div>
         </div>
       `).join('');
@@ -185,12 +435,27 @@
 
     const panel = document.getElementById('formPanel');
     const formTitle = document.getElementById('formTitle');
-    const fields = ['fAddr', 'fPost', 'fKeyLoc', 'fLockCode', 'fNote'];
+    const fKeyLocSel = document.getElementById('fKeyLocSel');
+    const customWrap = document.getElementById('customKeyLocWrap');
+    const fKeyLocCustom = document.getElementById('fKeyLocCustom');
+
+    function syncCustomKeyInput() {
+      const isCustom = fKeyLocSel.value === 'CUSTOM';
+      customWrap.classList.toggle('hidden', !isCustom);
+      if (isCustom) fKeyLocCustom.focus();
+    }
+    fKeyLocSel.addEventListener('change', syncCustomKeyInput);
 
     function openAddForm() {
       editIdx = null;
       formTitle.textContent = 'Add New Site';
-      fields.forEach(id => document.getElementById(id).value = '');
+      document.getElementById('fAddr').value = '';
+      document.getElementById('fPost').value = '';
+      fKeyLocSel.value = 'KEY BOX';
+      fKeyLocCustom.value = '';
+      document.getElementById('fLockCode').value = '';
+      document.getElementById('fNote').value = '';
+      syncCustomKeyInput();
       panel.classList.add('open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -201,7 +466,17 @@
       formTitle.textContent = 'Edit Site Info';
       document.getElementById('fAddr').value = s.addr;
       document.getElementById('fPost').value = s.post;
-      document.getElementById('fKeyLoc').value = s.keyLoc === '-' ? '' : s.keyLoc;
+
+      const curLoc = (s.keyLoc || '').trim().toUpperCase();
+      if (curLoc === 'CLIENT' || curLoc === 'KEY BOX') {
+        fKeyLocSel.value = curLoc;
+        fKeyLocCustom.value = '';
+      } else {
+        fKeyLocSel.value = 'CUSTOM';
+        fKeyLocCustom.value = s.keyLoc === '-' ? '' : s.keyLoc;
+      }
+      syncCustomKeyInput();
+
       document.getElementById('fLockCode').value = s.lockCode === '-' ? '' : s.lockCode;
       document.getElementById('fNote').value = s.note === '-' ? '' : s.note;
       panel.classList.add('open');
@@ -236,7 +511,9 @@
     document.getElementById('saveSiteBtn').addEventListener('click', () => {
       const addr = document.getElementById('fAddr').value.trim();
       const post = document.getElementById('fPost').value.trim().toUpperCase();
-      const keyLoc = document.getElementById('fKeyLoc').value.trim() || '-';
+      const keyLoc = fKeyLocSel.value === 'CUSTOM'
+        ? (fKeyLocCustom.value.trim() || '-')
+        : fKeyLocSel.value;
       const lockCode = document.getElementById('fLockCode').value.trim() || '-';
       const note = document.getElementById('fNote').value.trim() || '-';
       if (!addr || !post) {
@@ -254,7 +531,6 @@
       save();
       render();
       panel.classList.remove('open');
-      fields.forEach(id => document.getElementById(id).value = '');
     });
 
     render();
