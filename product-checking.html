@@ -8,7 +8,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:32px 32px;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
 
-/* Top Header Bar (Site Tool Tracker Style) */
+/* Top Header Bar */
 .topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;background:#0d131f;border-bottom:1px solid #1e293b;gap:16px;flex-wrap:wrap}
 .topbar-left{display:flex;align-items:center;gap:14px}
 .hub-btn{background:#131a26;border:1px solid #2a3950;color:#e2e8f0;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700}
@@ -25,7 +25,7 @@ body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1
 
 .wrap{max-width:1160px;margin:0 auto;padding:24px 16px 60px}
 
-/* Quick Price Finder Box (Site Tool Tracker Style) */
+/* Quick Price Finder Box */
 .finder-box{background:#0f1622;border:1.5px solid #f59e0b;border-radius:12px;padding:18px 20px;margin-bottom:18px}
 .finder-label{font-size:12px;font-weight:800;color:#f59e0b;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .finder-hint{font-size:11px;color:#94a3b8;font-weight:500;text-transform:none;letter-spacing:0}
@@ -47,20 +47,23 @@ body{background:#0b0f17;background-image:linear-gradient(rgba(255,255,255,.03) 1
 
 /* Filter Row */
 .filter-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
-.filter-btns{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .fbtn{background:#131a26;border:1px solid #243044;color:#cbd5e1;padding:7px 12px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer}
 .fbtn.active{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.08)}
+.fbtn.match-on{border-color:#f59e0b;color:#fbbf24;background:rgba(245,158,11,.12)}
 
 /* Table */
 .card{background:#0f1622;border:1px solid #1e293b;border-radius:12px;overflow:hidden}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1e293b}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #1e293b;vertical-align:top}
 th{font-size:11px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;background:#0b111c}
 tr:hover td{background:rgba(255,255,255,.02)}
 .price{font-variant-numeric:tabular-nums;font-weight:700}
 .win{color:#22c55e}
 .date{display:block;font-size:10px;color:#64748b;font-weight:500;margin-top:2px}
+.sub-alias{display:block;font-size:10px;color:#94a3b8;font-weight:500;margin-top:3px;line-height:1.35}
+.match-tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;font-size:9px;font-weight:800;background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.4);vertical-align:middle}
 .badge{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.04em}
 .b-law{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}
 .b-mgn{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
@@ -82,7 +85,6 @@ textarea:focus{border-color:#f59e0b}
 </head>
 <body>
 
-<!-- Top Header Bar (Matches Site Tool Tracker) -->
 <header class="topbar">
   <div class="topbar-left">
     <a class="hub-btn" href="index.html">← Hub</a>
@@ -100,7 +102,6 @@ textarea:focus{border-color:#f59e0b}
 </header>
 
 <main class="wrap">
-  <!-- Quick Price Finder -->
   <section class="finder-box">
     <div class="finder-label">
       <span>🔎 QUICK PRICE FINDER (LAWSONS &amp; MGN)</span>
@@ -122,7 +123,6 @@ textarea:focus{border-color:#f59e0b}
     </div>
   </section>
 
-  <!-- Summary Stats -->
   <div class="stats">
     <div class="stat"><div class="sl">Total Items</div><div class="sv" id="stTotal">0</div></div>
     <div class="stat"><div class="sl">LAWSONS Cheaper</div><div class="sv" id="stLaw" style="color:#60a5fa">0</div></div>
@@ -130,17 +130,16 @@ textarea:focus{border-color:#f59e0b}
     <div class="stat"><div class="sl">Avg Price Diff</div><div class="sv" id="stDiff">£0.00</div></div>
   </div>
 
-  <!-- Supplier Filter -->
   <div class="filter-row">
     <div class="filter-btns">
       <button class="fbtn active" data-filter="ALL">All Items</button>
       <button class="fbtn" data-filter="LAWSONS">LAWSONS Cheaper</button>
       <button class="fbtn" data-filter="MGN">MGN Cheaper</button>
+      <button class="fbtn match-on" id="autoMatchBtn" type="button" title="Automatically group similar product names from LAWSONS and MGN">✨ Auto-Match: ON</button>
     </div>
     <div class="finder-hint" id="matchCount">0 shown</div>
   </div>
 
-  <!-- Results Table -->
   <div class="card">
     <div class="table-wrap">
       <table>
@@ -160,7 +159,7 @@ textarea:focus{border-color:#f59e0b}
       </table>
     </div>
   </div>
-  <div class="hint">Tip: You don't need to type full product names. Space-separated keywords like <code>47 3.6</code> match any item containing both terms.</div>
+  <div class="hint">Tip: Toggle <strong>✨ Auto-Match</strong> to automatically pair products with different supplier names (e.g. <code>3600mm</code> vs <code>3.6m</code>, <code>PB</code> vs <code>Plasterboard</code>).</div>
 </main>
 
 <!-- Bulk Paste Modal -->
@@ -179,7 +178,8 @@ textarea:focus{border-color:#f59e0b}
 <script>
 const PRICE_API_URL = 'https://script.google.com/macros/s/AKfycbzOcAxdbwSNXE4RacJSBQsA6T0AQhsEJNatZS40DSrdX_zoCEcFJ5HsXVbyFypRKSq0wg/exec';
 
-let allItems = [];
+let rawItems = [];
+let autoMatchOn = true;
 let currentFilter = 'ALL';
 
 const $ = id => document.getElementById(id);
@@ -196,6 +196,140 @@ function fmtDate(val) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
+/* ---- Smart Name Normalization & Similarity Matcher ---- */
+const STOP_WORDS = new Set([
+  'the','and','for','with','x','per','ea','each','of','in','to','a','std','standard','pack','pk','single'
+]);
+
+const SYNONYMS = [
+  [/\bplaster\s*board\b|\bpb\b/g, 'plasterboard'],
+  [/\bmoisture\s*resistant\b|\bmr\b/g, 'moisture'],
+  [/\bfire\s*line\b|\bfire\s*rated\b|\bfr\b/g, 'fire'],
+  [/\bplywood\b|\bply\b/g, 'plywood'],
+  [/\bt\s*&\s*g\b|\btng\b|\btongue\s+and\s+groove\b/g, 'tg'],
+  [/\bchip\s*board\b/g, 'chipboard'],
+  [/\bregularised\b|\breg\b/g, 'reg'],
+  [/\btreated\b|\btan\b|\btanalised\b|\bgreen\b/g, 'treated'],
+  [/\bcarcassing\b|\btimber\b/g, 'timber'],
+  [/\bsquare\s*edge\b|\bse\b/g, 'se'],
+  [/\btapered\s*edge\b|\bte\b/g, 'te'],
+  [/\badhesive\b|\bglue\b/g, 'adhesive'],
+  [/\bmulti\s*finish\b|\bmultifinish\b/g, 'multifinish'],
+  [/\b2440\s*x\s*1220\b|\b2\.44\s*x\s*1\.22\b/g, '2440x1220'],
+  [/\b2400\s*x\s*1200\b|\b2\.4\s*x\s*1\.2\b|\b8\s*x\s*4\b/g, '2400x1200'],
+  [/\b2400\s*x\s*600\b|\b2\.4\s*x\s*0\.6\b/g, '2400x600'],
+  [/\b1800\s*x\s*900\b/g, '1800x900'],
+  [/\b4\s*x\s*2\b/g, '47x100'],
+  [/\b6\s*x\s*2\b/g, '47x150'],
+  [/\b8\s*x\s*2\b/g, '47x200'],
+  [/\b3\s*x\s*2\b/g, '47x75'],
+  [/\b2\s*x\s*1\b/g, '25x50']
+];
+
+function normalizeName(name) {
+  let s = String(name || '').toLowerCase();
+  // Convert mm lengths like 2400mm / 3600mm / 4800mm -> 2.4m / 3.6m / 4.8m
+  s = s.replace(/\b(1200|1800|2400|2700|3000|3600|4200|4800|5400|6000)\s*mm\b/g, (_, mm) => `${(Number(mm)/1000).toFixed(1)}m`);
+  // Remove spaces around 'x' in dimensions: "47 x 100" -> "47x100"
+  s = s.replace(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/g, '$1x$2');
+  // Apply synonyms
+  for (const [re, rep] of SYNONYMS) s = s.replace(re, rep);
+  // Extract tokens
+  const tokens = s
+    .replace(/[^a-z0-9.]+/g, ' ')
+    .split(/\s+/)
+    .filter(t => t && !STOP_WORDS.has(t));
+  // Unique sorted tokens
+  return [...new Set(tokens)];
+}
+
+function getNumbers(tokens) {
+  return tokens.filter(t => /\d/.test(t));
+}
+
+function similarityScore(tokensA, tokensB) {
+  if (!tokensA.length || !tokensB.length) return 0;
+  // Numbers (dimensions/thickness/length) must largely agree to avoid matching 2.4m with 3.6m
+  const numsA = getNumbers(tokensA);
+  const numsB = getNumbers(tokensB);
+  if (numsA.length && numsB.length) {
+    const numInter = numsA.filter(n => numsB.includes(n)).length;
+    if (numInter === 0) return 0;
+    const numRatio = numInter / Math.max(numsA.length, numsB.length);
+    if (numRatio < 0.6) return 0;
+  }
+
+  const setA = new Set(tokensA);
+  const setB = new Set(tokensB);
+  let inter = 0;
+  setA.forEach(t => { if (setB.has(t)) inter++; });
+  const union = new Set([...setA, ...setB]).size;
+  return union ? inter / union : 0;
+}
+
+function mergeSimilarItems(list) {
+  if (!autoMatchOn) return list;
+
+  const lawOnly = [];
+  const mgnOnly = [];
+  const both = [];
+
+  list.forEach(it => {
+    const hasL = it.lawsonsPrice !== null;
+    const hasM = it.mgnPrice !== null;
+    if (hasL && hasM) both.push(it);
+    else if (hasL) lawOnly.push({ ...it, _tokens: normalizeName(it.name) });
+    else if (hasM) mgnOnly.push({ ...it, _tokens: normalizeName(it.name) });
+    else both.push(it);
+  });
+
+  const usedMgn = new Set();
+  const merged = [...both];
+
+  lawOnly.forEach(lItem => {
+    let bestIdx = -1;
+    let bestScore = 0;
+    mgnOnly.forEach((mItem, mIdx) => {
+      if (usedMgn.has(mIdx)) return;
+      const score = similarityScore(lItem._tokens, mItem._tokens);
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = mIdx;
+      }
+    });
+
+    if (bestIdx !== -1 && bestScore >= 0.52) {
+      usedMgn.add(bestIdx);
+      const mItem = mgnOnly[bestIdx];
+      const cheaper = lItem.lawsonsPrice < mItem.mgnPrice
+        ? 'LAWSONS'
+        : (mItem.mgnPrice < lItem.lawsonsPrice ? 'MGN' : 'SAME');
+      const diff = Number(Math.abs(lItem.lawsonsPrice - mItem.mgnPrice).toFixed(2));
+      merged.push({
+        name: lItem.name,
+        lawAlias: lItem.name,
+        mgnAlias: mItem.name,
+        isAutoMatched: lItem.name.trim().toLowerCase() !== mItem.name.trim().toLowerCase(),
+        unit: lItem.unit || mItem.unit || 'ea',
+        lawsonsPrice: lItem.lawsonsPrice,
+        lawsonsDate: lItem.lawsonsDate,
+        mgnPrice: mItem.mgnPrice,
+        mgnDate: mItem.mgnDate,
+        cheaper,
+        diff
+      });
+    } else {
+      merged.push(lItem);
+    }
+  });
+
+  mgnOnly.forEach((mItem, mIdx) => {
+    if (!usedMgn.has(mIdx)) merged.push(mItem);
+  });
+
+  return merged;
+}
+
 async function loadFromSheet() {
   const badge = $('statusBadge');
   badge.textContent = 'Syncing...';
@@ -208,7 +342,7 @@ async function loadFromSheet() {
       : (data.items || data.data || data.rows || null);
 
     if (Array.isArray(list)) {
-      allItems = list.map(it => {
+      rawItems = list.map(it => {
         const lp = it.lawsonsPrice ?? it.lawsons ?? null;
         const mp = it.mgnPrice ?? it.mgn ?? null;
         const validL = (lp === '' || lp === null || isNaN(lp)) ? null : Number(lp);
@@ -233,11 +367,10 @@ async function loadFromSheet() {
           diff
         };
       });
-      badge.textContent = `Synced (${allItems.length})`;
+      badge.textContent = `Synced (${rawItems.length})`;
       badge.className = 'status ok';
     } else {
       badge.textContent = 'No data returned';
-      console.log('Raw API response:', data);
     }
   } catch (err) {
     badge.textContent = 'API Offline';
@@ -247,23 +380,23 @@ async function loadFromSheet() {
 }
 
 function render() {
+  const displayItems = mergeSimilarItems(rawItems);
   const rawQ = $('searchInput').value.trim().toLowerCase();
-  // Multi-keyword partial matching: "c24 3.6" matches any item containing both "c24" and "3.6"
   const tokens = rawQ ? rawQ.split(/\s+/).filter(Boolean) : [];
 
-  const filtered = allItems.filter(it => {
-    const hay = `${it.name || ''} ${it.unit || ''}`.toLowerCase();
+  const filtered = displayItems.filter(it => {
+    const hay = `${it.name || ''} ${it.lawAlias || ''} ${it.mgnAlias || ''} ${it.unit || ''}`.toLowerCase();
     const matchText = tokens.every(tk => hay.includes(tk));
     const matchFilter = currentFilter === 'ALL' || String(it.cheaper || '').toUpperCase() === currentFilter;
     return matchText && matchFilter;
   });
 
-  const lawCnt = allItems.filter(i => i.cheaper === 'LAWSONS').length;
-  const mgnCnt = allItems.filter(i => i.cheaper === 'MGN').length;
-  const diffs = allItems.map(i => Number(i.diff)).filter(n => !isNaN(n) && n > 0);
+  const lawCnt = displayItems.filter(i => i.cheaper === 'LAWSONS').length;
+  const mgnCnt = displayItems.filter(i => i.cheaper === 'MGN').length;
+  const diffs = displayItems.map(i => Number(i.diff)).filter(n => !isNaN(n) && n > 0);
   const avgDiff = diffs.length ? diffs.reduce((a, b) => a + b, 0) / diffs.length : 0;
 
-  $('stTotal').textContent = allItems.length;
+  $('stTotal').textContent = displayItems.length;
   $('stLaw').textContent = lawCnt;
   $('stMgn').textContent = mgnCnt;
   $('stDiff').textContent = fmtGBP(avgDiff);
@@ -283,18 +416,32 @@ function render() {
     else if (mgnWin) badge = '<span class="badge b-mgn">MGN</span>';
     else if (it.cheaper === 'SAME') badge = '<span class="badge b-same">SAME</span>';
 
+    const aliasHtml = it.isAutoMatched
+      ? `<span class="sub-alias">L: ${it.lawAlias}<br>M: ${it.mgnAlias}</span>`
+      : '';
+    const matchTag = it.isAutoMatched ? '<span class="match-tag">AUTO-MATCHED</span>' : '';
+
     return `
       <tr>
-        <td><strong>${it.name}</strong></td>
+        <td><strong>${it.name}</strong>${matchTag}${aliasHtml}</td>
         <td style="color:#94a3b8">${it.unit || 'ea'}</td>
         <td class="price ${lawWin ? 'win' : ''}">${fmtGBP(it.lawsonsPrice)}<span class="date">${fmtDate(it.lawsonsDate)}</span></td>
-<td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(it.mgnPrice)}<span class="date">${fmtDate(it.mgnDate)}</span></td>
+        <td class="price ${mgnWin ? 'win' : ''}">${fmtGBP(it.mgnPrice)}<span class="date">${fmtDate(it.mgnDate)}</span></td>
         <td>${badge}</td>
         <td class="price">${fmtGBP(it.diff)}</td>
       </tr>
     `;
   }).join('');
 }
+
+// Auto-Match Toggle
+$('autoMatchBtn').addEventListener('click', () => {
+  autoMatchOn = !autoMatchOn;
+  const btn = $('autoMatchBtn');
+  btn.textContent = autoMatchOn ? '✨ Auto-Match: ON' : 'Auto-Match: OFF';
+  btn.classList.toggle('match-on', autoMatchOn);
+  render();
+});
 
 // Search & Quick Chips
 $('searchInput').addEventListener('input', () => {
@@ -327,8 +474,9 @@ $('refreshBtn').addEventListener('click', loadFromSheet);
 
 // Export CSV
 $('exportBtn').addEventListener('click', () => {
+  const displayItems = mergeSimilarItems(rawItems);
   const rows = [['Item Name','Unit','LAWSONS (Ex VAT)','LAWSONS Date','MGN (Ex VAT)','MGN Date','Cheaper','Diff (£)']];
-  allItems.forEach(it => rows.push([it.name, it.unit||'', it.lawsonsPrice??'', it.lawsonsDate||'', it.mgnPrice??'', it.mgnDate||'', it.cheaper||'', it.diff??'']));
+  displayItems.forEach(it => rows.push([it.name, it.unit||'', it.lawsonsPrice??'', it.lawsonsDate||'', it.mgnPrice??'', it.mgnDate||'', it.cheaper||'', it.diff??'']));
   const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
@@ -356,7 +504,7 @@ $('applyBulk').addEventListener('click', () => {
       cheaper = validL < validM ? 'LAWSONS' : (validM < validL ? 'MGN' : 'SAME');
       diff = Math.abs(validL - validM);
     }
-    allItems.unshift({ name, unit, lawsonsPrice: validL, lawsonsDate: 'manual', mgnPrice: validM, mgnDate: 'manual', cheaper, diff });
+    rawItems.unshift({ name, unit, lawsonsPrice: validL, lawsonsDate: 'manual', mgnPrice: validM, mgnDate: 'manual', cheaper, diff });
   });
   $('bulkText').value = '';
   $('modalBg').classList.remove('open');
