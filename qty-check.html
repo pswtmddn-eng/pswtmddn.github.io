@@ -155,9 +155,13 @@ const panels = {
   },
   sheet: {
     t: 'Plywood / Chipboard Calculator', rt: 'Sheet Material Estimate',
-    note: 'Standard UK sizes: Plywood 2440×1220mm (2.98 m²), T&G Chipboard Flooring 2400×600mm (1.44 m²).',
+    note: 'Standard UK sizes: Plywood 2440×1220mm (2.98 m²), T&G Plywood Flooring 2400×600mm (1.44 m²), T&G Chipboard Flooring 2400×600mm (1.44 m²).',
     fields: [
-      ['shType','Board Type','select',[['ply','Plywood (2440 × 1220 mm · 2.98 m²)'],['chip','Chipboard Flooring (2400 × 600 mm · 1.44 m²)']],'ply'],
+      ['shType','Board Type','select',[
+        ['ply','Plywood (2440 × 1220 mm · 2.98 m²)'],
+        ['plytg','Plywood T&G Flooring (2400 × 600 mm · 1.44 m²)'],
+        ['chip','Chipboard Flooring (2400 × 600 mm · 1.44 m²)']
+      ],'ply'],
       ['shMode','Input Mode','select',MODE_OPTS,'area'],
       ['shA','Area (m²)','number',20,0.5,'mode-area-sheet'],
       ['shLen','Length (m)','number',5.0,0.1,'mode-lw-sheet hidden'],
@@ -491,20 +495,27 @@ function calcAll(){
   // 4. PLYWOOD / CHIPBOARD
   const shIn = getArea('sheet','shMode','shA','shLen','shWid');
   const shType=$('shType').value, shA=shIn.area, shLay=num('shLay'), shW=num('shW');
+  const isTG = shType === 'chip' || shType === 'plytg';
   const shSize = shType === 'ply' ? 2.9768 : 1.44;
-  const shName = shType === 'ply' ? 'Plywood (2440×1220)' : 'Chipboard T&G (2400×600)';
+  const shName = shType === 'ply'
+    ? 'Plywood (2440×1220)'
+    : (shType === 'plytg' ? 'Plywood T&G Flooring (2400×600)' : 'Chipboard T&G (2400×600)');
   const shTotArea = shA * shLay * (1 + shW / 100);
   const shSheets = Math.max(1, Math.ceil(shTotArea / shSize));
   const shScrews = shSheets * (shType === 'ply' ? 36 : 24);
-  const shGlue = shType === 'chip' ? Math.max(1, Math.ceil(shSheets / 4)) : 0;
+  const shGlue = isTG ? Math.max(1, Math.ceil(shSheets / 4)) : 0;
   $('st-sheet').innerHTML =
-    box(shType === 'ply' ? 'Plywood Sheets' : 'Chipboard Sheets', `${shSheets} sheets`, `adjust ${fmtPct(shW)}`)+
+    box(
+      shType === 'ply' ? 'Plywood Sheets' : (shType === 'plytg' ? 'Plywood T&G Sheets' : 'Chipboard Sheets'),
+      `${shSheets} sheets`,
+      `adjust ${fmtPct(shW)}`
+    )+
     box('Adjusted Area', `${shTotArea.toFixed(2)} m²`, `${shIn.label} × ${shLay} layer(s)`)+
     box('Flooring / Wood Screws', `~${shScrews} pcs`, `≈ ${Math.ceil(shScrews/200)} box(es) of 200`)+
-    (shType === 'chip'
+    (isTG
       ? box('D4 T&G Adhesive', `~${shGlue} bottle(s)`, '~4 sheets per 1L bottle')
       : box('Sheet Coverage', `2.98 m²`, '2440 × 1220 mm standard'));
-  sums.sheet = `[${shName.toUpperCase()}] ${shIn.label} x ${shLay} (${fmtPct(shW)}) | ${shSheets} sheets | ~${shScrews} screws` + (shType === 'chip' ? ` | ~${shGlue} glue bottle(s)` : '');
+  sums.sheet = `[${shName.toUpperCase()}] ${shIn.label} x ${shLay} (${fmtPct(shW)}) | ${shSheets} sheets | ~${shScrews} screws` + (isTG ? ` | ~${shGlue} glue bottle(s)` : '');
 
   // 5. INSULATION
   const iType=$('iType').value, iL=Math.max(.5,num('iL')), iW=Math.max(.5,num('iW'));
